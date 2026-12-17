@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"Simulation library record","type":"object","additionalProperties":false,
+  "required":["id","tool","namespace","record_type","name","version_scope","evidence","source_ids","status"],
+  "properties":{"id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},"tool":{"enum":["matlab","simulink","simscape-electrical","dpsim","paraemt","pyspice","meep","openems","mufem"]},"namespace":{"type":"string","minLength":1},"record_type":{"enum":["api","model","component","solver","format","example","environment","issue"]},"name":{"type":"string","minLength":1},"signature_or_shape":{"type":["string","object","null"]},"units_and_conventions":{"type":"string"},"version_scope":{"type":"string","minLength":1},"evidence":{"enum":["Official-current","Official-versioned","Observed-working","Observed-export","Example-only","Inferred","Unverified"]},"source_ids":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},"status":{"enum":["verified-source","unverified","gap"]},"notes":{"type":"string"},"validation_run":{"type":"string","minLength":1}}
+}

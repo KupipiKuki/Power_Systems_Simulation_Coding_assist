@@ -1,0 +1,399 @@
+{
+  "schema_version": "0.1.0-draft",
+  "accessed": "2026-12-17",
+  "sources": [
+    {
+      "id": "matlab-docs",
+      "title": "MATLAB Documentation",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/matlab/",
+      "version_scope": "Current online documentation; select installed release",
+      "topics": [
+        "MATLAB language",
+        "scripts",
+        "data"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simulink-docs",
+      "title": "Simulink Documentation",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simulink/",
+      "version_scope": "Current online documentation; select installed release",
+      "topics": [
+        "models",
+        "simulation",
+        "programmatic construction"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-electrical-docs",
+      "title": "Simscape Electrical Documentation",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape-electrical/",
+      "version_scope": "Online page observed R2026b; confirm installed release",
+      "topics": [
+        "physical networks",
+        "electrical components",
+        "solvers"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-migration",
+      "title": "Upgrade Specialized Power Systems Models",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape-electrical/ug/upgrade-sps-models-to-use-simscape-blocks.html",
+      "version_scope": "Online documentation observed 2026-12-17",
+      "topics": [
+        "release boundaries",
+        "migration"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "dpsim-docs",
+      "title": "DPsim Documentation",
+      "publisher": "SOGNO / DPsim contributors",
+      "url": "https://dpsim.fein-aachen.org/",
+      "version_scope": "Current website; release not pinned",
+      "topics": [
+        "EMT",
+        "dynamic phasors",
+        "Python"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "dpsim-source",
+      "title": "DPsim source",
+      "publisher": "SOGNO",
+      "url": "https://github.com/sogno-platform/dpsim",
+      "version_scope": "Repository; revision not pinned",
+      "topics": [
+        "source",
+        "build",
+        "examples"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "paraemt-source",
+      "title": "ParaEMT public repository",
+      "publisher": "National Laboratory of the Rockies",
+      "url": "https://github.com/NatLabRockies/ParaEMT_public",
+      "version_scope": "Repository; revision not pinned",
+      "topics": [
+        "EMT",
+        "parallel simulation",
+        "examples"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "pyspice-docs",
+      "title": "PySpice documentation",
+      "publisher": "PySpice contributors",
+      "url": "https://pyspice.fabrice-salvaire.fr/",
+      "version_scope": "Documentation and backend versions require confirmation",
+      "topics": [
+        "Python circuit interface",
+        "SPICE",
+        "installation"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "pyspice-source",
+      "title": "PySpice source",
+      "publisher": "PySpice contributors",
+      "url": "https://github.com/PySpice-org/PySpice",
+      "version_scope": "Repository URL requires confirmation",
+      "topics": [
+        "source",
+        "examples"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "meep-docs",
+      "title": "Meep documentation",
+      "publisher": "Meep contributors",
+      "url": "https://meep.readthedocs.io/en/stable/",
+      "version_scope": "Stable documentation; exact version not pinned",
+      "topics": [
+        "FDTD",
+        "Python",
+        "boundary conditions"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "openems-docs",
+      "title": "openEMS documentation",
+      "publisher": "openEMS contributors",
+      "url": "https://docs.openems.de/",
+      "version_scope": "Current documentation; exact runtime not tested",
+      "topics": [
+        "FDTD",
+        "Python",
+        "MATLAB"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "mufem-docs",
+      "title": "mufem documentation and examples",
+      "publisher": "Raiden Numerics",
+      "url": "https://raiden-numerics.github.io/mufem/",
+      "version_scope": "Current documentation; exact runtime not tested",
+      "topics": [
+        "finite elements",
+        "electromagnetics",
+        "multiphysics"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "mufem-source",
+      "title": "mufem source and validation cases",
+      "publisher": "Raiden Numerics",
+      "url": "https://github.com/Raiden-Numerics/mufem",
+      "version_scope": "Repository; revision not pinned",
+      "topics": [
+        "source",
+        "TEAM validation cases"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "companion-library",
+      "title": "Power Systems Coding Assistant",
+      "publisher": "KupipiKuki",
+      "url": "https://github.com/KupipiKuki/Power_Systems_Coding_Assist",
+      "version_scope": "Companion repository; audit revision a6c1f736701f5bf7aa5f670a19c2cdef6d27610b",
+      "topics": [
+        "power flow",
+        "optimization",
+        "initialization"
+      ],
+      "accessed": "2026-12-17",
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-addconnection",
+      "title": "simscape.addConnection - Connect physical modeling ports",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/simscape.addconnection.html",
+      "version_scope": "R2026b online documentation; API introduced R2025a; verify against target release",
+      "accessed": "2026-12-17",
+      "topics": [
+        "programmatic physical port connections",
+        "port names"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-capacitor",
+      "title": "Capacitor - Linear capacitor in electrical systems",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/capacitor.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "Foundation Electrical Capacitor",
+        "parameter c",
+        "ports p n"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-resistor",
+      "title": "Resistor - Linear resistor in electrical systems",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/resistor.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "Foundation Electrical Resistor",
+        "parameter R",
+        "ports p n"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-electrical-reference",
+      "title": "Electrical Reference - Connection to electrical ground",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/electricalreference.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "Electrical Reference",
+        "port V"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-solver-configuration",
+      "title": "Solver Configuration - Physical network environment and solver configuration",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/solverconfiguration.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "Solver Configuration",
+        "port port"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-controlled-voltage-source",
+      "title": "Controlled Voltage Source - Ideal voltage source driven by input signal",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/controlledvoltagesource.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "controlled voltage source",
+        "ports p n vT"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-voltage-sensor",
+      "title": "Voltage Sensor - Voltage sensor in electrical systems",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/voltagesensor.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "Voltage Sensor",
+        "ports p n V"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-converters",
+      "title": "Simulink-PS Converter and PS-Simulink Converter",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/modeling-environment-and-interface.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "physical signal conversion",
+        "converter ports"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-electrical-network-setup",
+      "title": "Essential Electrical Modeling Techniques",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape-electrical/ug/essential-electrical-modeling-techniques.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "required Solver Configuration and Electrical Reference"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simulink-programmatic-modeling",
+      "title": "Programmatic Modeling Basics",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simulink/ug/approach-modeling-programmatically.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "new_system",
+        "add_block",
+        "Simulink.connectBlocks"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simulink-logged-output",
+      "title": "View and Access Logged Simulation Data",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simulink/ug/view-and-access-logged-simulation-data.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "SimulationOutput",
+        "logged signals"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simulink-to-workspace",
+      "title": "To Workspace - Log data to workspace from Simulink model",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simulink/slref/toworkspace.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "To Workspace",
+        "VariableName",
+        "SaveFormat"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simulink-step-block",
+      "title": "Step - Generate step function",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simulink/slref/step.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-17",
+      "topics": [
+        "Step block",
+        "step time",
+        "initial and final values"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    }
+  ]
+}

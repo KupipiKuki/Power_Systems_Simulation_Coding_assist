@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.1.0",
+  "records": [
+    {
+      "id": "simscape.addconnection",
+      "tool": "simscape-electrical",
+      "namespace": "simscape",
+      "record_type": "api",
+      "name": "addConnection",
+      "signature_or_shape": "simscape.addConnection(block1,port1,block2,port2[,\"autorouting\",autoOption])",
+      "units_and_conventions": "Connect compatible conserving or physical-signal ports; connections are nondirectional for conserving ports.",
+      "version_scope": "Introduced R2025a; cited online docs R2026b. Confirm target release.",
+      "evidence": "Official-current",
+      "source_ids": [
+        "simscape-addconnection"
+      ],
+      "status": "verified-source",
+      "notes": "Block path/port names in pilot are taken from block reference pages."
+    },
+    {
+      "id": "simscape.foundation-electrical-rc-components",
+      "tool": "simscape-electrical",
+      "namespace": "fl_lib/Electrical/Electrical Elements",
+      "record_type": "component",
+      "name": "Foundation Resistor and Capacitor",
+      "signature_or_shape": {
+        "resistor_library_path": "fl_lib/Electrical/Electrical Elements/Resistor",
+        "resistor_parameter": "R",
+        "capacitor_library_path": "fl_lib/Electrical/Electrical Elements/Capacitor",
+        "capacitor_parameter": "c",
+        "conserving_ports": [
+          "p",
+          "n"
+        ]
+      },
+      "units_and_conventions": "R in ohms; c in farads; capacitor current I=C*dV/dt; resistor passive sign convention voltage V(p)-V(n).",
+      "version_scope": "R2026b online documentation; Foundation blocks documented as longstanding.",
+      "evidence": "Official-current",
+      "source_ids": [
+        "simscape-resistor",
+        "simscape-capacitor"
+      ],
+      "status": "verified-source",
+      "notes": "No runtime verification in target MATLAB."
+    },
+    {
+      "id": "simscape.rc-network-required-blocks",
+      "tool": "simscape-electrical",
+      "namespace": "Simscape physical electrical network",
+      "record_type": "model",
+      "name": "RC network reference and solver configuration requirements",
+      "signature_or_shape": {
+        "solver_configuration_library_path": "nesl_utility/Solver Configuration",
+        "solver_port": "port",
+        "electrical_reference_library_path": "fl_lib/Electrical/Electrical Elements/Electrical Reference",
+        "electrical_reference_port": "V"
+      },
+      "units_and_conventions": "One Solver Configuration per topologically distinct physical network; electrical network requires Electrical Reference.",
+      "version_scope": "R2026b online documentation.",
+      "evidence": "Official-current",
+      "source_ids": [
+        "simscape-solver-configuration",
+        "simscape-electrical-reference",
+        "simscape-electrical-network-setup"
+      ],
+      "status": "verified-source",
+      "notes": "Required blocks are instantiated in the pilot model."
+    },
+    {
+      "id": "simscape.rc-pilot-workflow",
+      "tool": "simscape-electrical",
+      "namespace": "MATLAB/Simulink/Simscape",
+      "record_type": "example",
+      "name": "Programmatic first-order RC step transient",
+      "signature_or_shape": "run_simscape_rc(outputDir)",
+      "units_and_conventions": "R=1e3 ohm; C=1e-6 F; 1 V step at 1 ms; tau=1 ms; Vc measured positive from capacitor p to n/ground; tolerance 20 mV absolute.",
+      "version_scope": "R2025a or later due simscape.addConnection; source pages online R2026b.",
+      "evidence": "Example-only",
+      "source_ids": [
+        "simscape-addconnection",
+        "simscape-capacitor",
+        "simscape-resistor",
+        "simscape-controlled-voltage-source",
+        "simscape-voltage-sensor",
+        "simscape-converters",
+        "simulink-programmatic-modeling",
+        "simulink-to-workspace"
+      ],
+      "status": "unverified",
+      "notes": "Script source reviewed only. MATLAB/Simulink/Simscape products and licenses not detected in available PATH/common locations; target run pending. Analytic reference Vc=0 for t<tStep and Vin*(1-exp(-(t-tStep)/(R*C))) afterward."
+    },
+    {
+      "id": "simulink.sim-output-logging",
+      "tool": "simulink",
+      "namespace": "Simulink.SimulationOutput",
+      "record_type": "api",
+      "name": "SimulationOutput logged data access",
+      "signature_or_shape": "out = sim(model); out.get(variableName)",
+      "units_and_conventions": "Logged timeseries retains time in seconds and signal values in configured units.",
+      "version_scope": "R2026b online documentation.",
+      "evidence": "Official-current",
+      "source_ids": [
+        "simulink-logged-output",
+        "simulink-to-workspace"
+      ],
+      "status": "verified-source",
+      "notes": "Pilot reads To Workspace timeseries using SimulationOutput.get."
+    }
+  ],
+  "note": "No API signatures, solver defaults, models, or runtime behavior are asserted yet. Add records only with source_ids resolving to references/sources.json."
+}

@@ -1,0 +1,62 @@
+{
+  "name": "power_systems_simulation_library",
+  "status": "pilot-source-reviewed",
+  "schema_version": "0.1.0",
+  "source_check_date": "2026-12-17",
+  "plan": "docs/implementation_plan.md",
+  "source_inventory": "references/sources.json",
+  "targets": {
+    "mathworks": {
+      "products": [
+        "MATLAB",
+        "Simulink",
+        "Simscape",
+        "Simscape Electrical"
+      ],
+      "tested_versions": [],
+      "version_scope": "Pilot targets MATLAB/Simulink/Simscape R2025a or later because simscape.addConnection was introduced in R2025a; current online sources consulted were R2026b. Installed release/products/license unknown."
+    },
+    "dpsim": {
+      "tested_versions": [],
+      "version_scope": "Release not yet selected"
+    },
+    "paraemt": {
+      "tested_versions": [],
+      "version_scope": "Repository revision not yet selected"
+    },
+    "pyspice": {
+      "tested_versions": [],
+      "version_scope": "Release and backend not yet selected"
+    },
+    "meep": {
+      "tested_versions": [],
+      "version_scope": "Release not yet selected"
+    },
+    "openems": {
+      "tested_versions": [],
+      "version_scope": "Release not yet selected"
+    },
+    "mufem": {
+      "tested_versions": [],
+      "version_scope": "Release not yet selected"
+    }
+  },
+  "validation": {
+    "source_inventory": "Official MathWorks API/component/solver/logging sources added; accessed 2026-12-17",
+    "package_checker": "passed with WinPython 3.14.7; see pilot validation report",
+    "catalog": "5 schema-compatible records; checker pending final run",
+    "runtime": "MATLAB not found in PATH or C:\\Program Files\\MATLAB; target application validation not performed",
+    "examples": "Simscape RC function source-reviewed, not executed"
+  },
+  "known_gaps": [
+    "MATLAB executable, release, installed products and licenses not confirmed.",
+    "Simscape RC pilot has not been built or run; target release API, port wiring, default initial condition, solver settings, and numerical tolerance remain unverified.",
+    "DPsim, ParaEMT, PySpice, Meep, openEMS and mufem target versions/environments and examples remain open.",
+    "No cross-tool workflow is implemented."
+  ],
+  "next_actions": [
+    "Run simulation_library/examples/simscape_rc/run_simscape_rc.m on MATLAB/Simulink/Simscape R2025a or later and save its model, results, and validation record.",
+    "Confirm generated model diagnostics and compare voltage output against analytic baseline.",
+    "Continue DPsim and ParaEMT pilots after pinning target releases/revisions and environments."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Simulation source inventory","type":"object","required":["schema_version","accessed","sources"],"additionalProperties":false,
+  "properties":{"schema_version":{"type":"string"},"accessed":{"type":"string","format":"date"},"sources":{"type":"array","items":{"type":"object","required":["id","title","publisher","url","version_scope","accessed","topics","evidence","redistribution"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},"title":{"type":"string","minLength":1},"publisher":{"type":"string","minLength":1},"url":{"type":"string","format":"uri"},"version_scope":{"type":"string","minLength":1},"accessed":{"type":"string","format":"date"},"topics":{"type":"array","items":{"type":"string","minLength":1}},"evidence":{"enum":["Official-current","Official-versioned","Example-only","Unverified"]},"redistribution":{"type":"string","minLength":1}}}}}
+}

@@ -1,0 +1,83 @@
+"""Validate package against the supported subset of schemas/record.schema.json and source.schema.json.
+The checker intentionally uses no third-party jsonschema dependency. The subset is documented in schemas/README.md.
+"""
+import datetime,json,pathlib,re,sys
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+def check():
+ errors=[]
+ def load(path):
+  try:return json.loads(path.read_text(encoding='utf-8-sig'))
+  except (OSError,json.JSONDecodeError) as exc:errors.append(f'{path.relative_to(ROOT)}: cannot load JSON: {exc}');return None
+ def obj(value):return isinstance(value,dict)
+ def nonempty(value):return isinstance(value,str) and bool(value.strip())
+ def date(value):
+  try:datetime.date.fromisoformat(value);return True
+  except (TypeError,ValueError):return False
+ src_schema=load(ROOT/'schemas'/'source.schema.json'); rec_schema=load(ROOT/'schemas'/'record.schema.json')
+ source_doc=load(ROOT/'references'/'sources.json'); catalog=load(ROOT/'catalogs'/'records.json'); manifest=load(ROOT/'manifest.json')
+ if not all(obj(x) for x in (src_schema,rec_schema,source_doc,catalog,manifest)):return errors,0,0
+ # Ensure schemas themselves are readable and carry the supported contract markers.
+ for path,schema in (('source.schema.json',src_schema),('record.schema.json',rec_schema)):
+  if schema.get('type')!='object' or schema.get('additionalProperties') is not False or not isinstance(schema.get('required'),list) or not isinstance(schema.get('properties'),dict):errors.append(f'{path}: unsupported schema contract')
+ if not nonempty(source_doc.get('schema_version')) or not date(source_doc.get('accessed')):errors.append('sources.json: schema_version/accessed invalid')
+ sources=source_doc.get('sources');records=catalog.get('records')
+ if not isinstance(sources,list):errors.append('sources.json: sources must be array');sources=[]
+ if not isinstance(records,list):errors.append('records.json: records must be array');records=[]
+ allowed_source=set(src_schema.get('properties',{}));required_source=set(src_schema.get('required',[]));props=src_schema.get('properties',{}).get('sources',{}).get('items',{}).get('properties',{});req_source_item=set(src_schema.get('properties',{}).get('sources',{}).get('items',{}).get('required',[]))
+ ids=set()
+ for i,s in enumerate(sources):
+  label=f'sources[{i}]'
+  if not obj(s):errors.append(f'{label} must be object');continue
+  extra=set(s)-set(props)
+  if extra:errors.append(f'{label} additional properties forbidden: {sorted(extra)}')
+  for k in req_source_item:
+   if k not in s:errors.append(f'{label} missing {k}')
+  for k,v in s.items():
+   spec=props.get(k,{})
+   if spec.get('type')=='string' and not isinstance(v,str):errors.append(f'{label}.{k} must be string')
+   if spec.get('type')=='string' and isinstance(v,str) and spec.get('minLength',0)>0 and len(v)<spec['minLength']:errors.append(f'{label}.{k} too short')
+   if 'enum' in spec and v not in spec['enum']:errors.append(f'{label}.{k} outside enum')
+   if k=='topics' and (not isinstance(v,list) or not all(nonempty(x) for x in v)):errors.append(f'{label}.topics must be nonempty string array')
+   if k=='accessed' and not date(v):errors.append(f'{label}.accessed invalid date')
+   if k=='url' and (not isinstance(v,str) or not re.match(r'^https?://[^\s]+$',v)):errors.append(f'{label}.url invalid URI')
+   if k=='id' and isinstance(v,str) and not re.fullmatch(spec.get('pattern','.*'),v):errors.append(f'{label}.id violates pattern')
+  sid=s.get('id')
+  if sid in ids:errors.append(f'duplicate source id {sid}')
+  ids.add(sid)
+ for field in set(source_doc)-allowed_source:
+  errors.append(f'sources.json additional property forbidden: {field}')
+ for field in required_source:
+  if field not in source_doc:errors.append(f'sources.json missing {field}')
+ # Validate each record against schema-described required/properties/enum/types and source integrity.
+ record_props=rec_schema.get('properties',{});required=set(rec_schema.get('required',[]));seen=set()
+ for i,r in enumerate(records):
+  label=f'records[{i}]'
+  if not obj(r):errors.append(f'{label} must be object');continue
+  extra=set(r)-set(record_props)
+  if extra:errors.append(f'{label} additional properties forbidden: {sorted(extra)}')
+  for k in required-set(r):errors.append(f'{label} missing {k}')
+  for k,v in r.items():
+   spec=record_props.get(k,{})
+   typ=spec.get('type')
+   ok=(typ is None or (typ=='string' and isinstance(v,str)) or (typ=='array' and isinstance(v,list)) or (isinstance(typ,list) and any((t=='null' and v is None) or (t=='string' and isinstance(v,str)) or (t=='object' and isinstance(v,dict)) for t in typ)))
+   if not ok:errors.append(f'{label}.{k} wrong type')
+   if typ=='string' and isinstance(v,str) and spec.get('minLength',0)>0 and len(v)<spec['minLength']:errors.append(f'{label}.{k} too short')
+   if typ=='array' and isinstance(v,list) and len(v)<spec.get('minItems',0):errors.append(f'{label}.{k} too few items')
+   if 'enum' in spec and v not in spec['enum']:errors.append(f'{label}.{k} outside enum')
+   if k=='id' and isinstance(v,str) and not re.fullmatch(spec.get('pattern','.*'),v):errors.append(f'{label}.id violates pattern')
+  rid=r.get('id')
+  if rid in seen:errors.append(f'duplicate record id {rid}')
+  seen.add(rid)
+  refs=r.get('source_ids',[])
+  if isinstance(refs,list):
+   for sid in refs:
+    if sid not in ids:errors.append(f'{label} references unknown source {sid}')
+  if r.get('evidence')=='Observed-working' and not nonempty(r.get('validation_run')):errors.append(f'{label} Observed-working requires validation_run')
+ if not isinstance(manifest.get('targets'),dict) or not manifest['targets']:errors.append('manifest.targets must be non-empty object')
+ return errors,len(ids),len(records)
+def main():
+ errors,source_count,record_count=check()
+ if errors:print('\n'.join(errors));return 1
+ print(f'Package check passed: {source_count} sources, {record_count} records. Supported schema constraints enforced; runtime compatibility not inferred.');return 0
+if __name__=='__main__':sys.exit(main())
+
