@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "meep": "1.29.0",
+  "platform": "Ubuntu in WSL x86-64",
+  "python": "3.14.4",
+  "tolerance_relative": 0.01,
+  "runs": [
+    {
+      "resolution_per_length": 20,
+      "near_flux": 0.6962360313416653,
+      "far_flux": 0.6962362667414494,
+      "relative_imbalance": 3.381034210381273e-07
+    },
+    {
+      "resolution_per_length": 40,
+      "near_flux": 0.6948886293656522,
+      "far_flux": 0.6948888983211561,
+      "relative_imbalance": 3.870483593626517e-07
+    }
+  ]
+}

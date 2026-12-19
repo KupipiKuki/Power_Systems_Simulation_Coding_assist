@@ -72,7 +72,14 @@ def check():
   if isinstance(refs,list):
    for sid in refs:
     if sid not in ids:errors.append(f'{label} references unknown source {sid}')
-  if r.get('evidence')=='Observed-working' and not nonempty(r.get('validation_run')):errors.append(f'{label} Observed-working requires validation_run')
+  if r.get('evidence') == 'Observed-working':
+   validation_run = r.get('validation_run')
+   if not nonempty(validation_run):
+    errors.append(f'{label} Observed-working requires validation_run')
+   else:
+    record_path = (ROOT / validation_run).resolve()
+    if not record_path.is_relative_to(ROOT) or not record_path.is_file():
+     errors.append(f'{label} validation_run must refer to an existing package file')
  if not isinstance(manifest.get('targets'),dict) or not manifest['targets']:errors.append('manifest.targets must be non-empty object')
  return errors,len(ids),len(records)
 def main():

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "Upstream case execution and regression observable; no mesh-refinement claim",
+  "version": "mufem 0.8.63 Community",
+  "platform": "Windows x64",
+  "python": "3.14.0",
+  "upstream_revision": "e4f953c5e39cb8e32a25bc8edee52884a144082a",
+  "upstream_case": "Examples/Quick_Start_Charged_Cube",
+  "elements": 1195,
+  "vertices": 350,
+  "electric_energy_J": 4.4270939064000097e-13
+}

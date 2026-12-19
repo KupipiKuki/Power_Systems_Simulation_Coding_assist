@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "openems": "0.37.0",
+  "csxcad": "0.7.0",
+  "platform": "Windows x64 MSVC bundle, CPython 3.14.0",
+  "tutorial_sha256": "0ceb3c94e8f95a54e9aeb70d440507ac5d5d03e7f90cd3f97cdef6b162a116dc",
+  "bundle_sha256": "e4f14fd6e9be7d0c1fd9c244768c21c1c2b62b8aa81f08253ebf6e06040cda5a",
+  "runs": [
+    {
+      "cells_per_wavelength": 20,
+      "cells": 103635,
+      "dip_Hz": 2435000000.0,
+      "dip_dB": -26.889871395546745
+    },
+    {
+      "cells_per_wavelength": 26,
+      "cells": 190320,
+      "dip_Hz": 2445000000.0,
+      "dip_dB": -28.308837121650456
+    }
+  ],
+  "relative_dip_shift": 0.00408997955010225,
+  "tolerance_relative_dip_shift": 0.05,
+  "scope": "In-band input reflection at two mesh resolutions; far-field validation is outside this fixture."
+}

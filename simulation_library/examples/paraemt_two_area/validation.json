@@ -1,0 +1,27 @@
+{
+  "status": "passed-with-scope-limit",
+  "upstream_commit": "d79d735a4a587d56c5b88187d1a499195b6b2b84",
+  "runtime": "CPython 3.11.18, Windows x64, upstream Python dependency pins",
+  "driver": "main_step1_simulation.py",
+  "network": "system 6 two-area; 11 buses, 33 voltage channels",
+  "solver": "serial LU",
+  "trip_time_s": 1.0,
+  "base_run": {
+    "step_s": 5e-05,
+    "stop_s": 10,
+    "samples": 20001
+  },
+  "refined_run": {
+    "step_s": 2.5e-05,
+    "stop_s": 2,
+    "samples": 4001
+  },
+  "output_interval_s": 0.0005,
+  "all_voltage_samples_finite": true,
+  "comparison": {
+    "pre_event_max_relative_peak_delta": 0.0006304978538472711,
+    "post_settling_max_relative_peak_delta": 0.0019370656205250655,
+    "near_event_max_relative_peak_delta": 0.7754802794652879,
+    "scope": "Observed agreement away from the trip (before 0.999 s and after 1.05 s). Near-event waveform precision remains unresolved."
+  }
+}

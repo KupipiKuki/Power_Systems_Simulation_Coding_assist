@@ -106,7 +106,104 @@
       ],
       "status": "verified-source",
       "notes": "Pilot reads To Workspace timeseries using SimulationOutput.get."
+    },
+    {
+      "id": "dpsim.emt-rc",
+      "tool": "dpsim",
+      "namespace": "dpsim",
+      "record_type": "example",
+      "name": "Single-phase EMT RC sinusoidal response",
+      "version_scope": "DPsim 1.3.0",
+      "evidence": "Observed-working",
+      "source_ids": [
+        "dpsim-130",
+        "dpsim-130-python"
+      ],
+      "status": "verified-source",
+      "notes": "Both 20 us and 10 us steps pass the analytic steady-state reference on Windows x64. Dynamic phasors are a separate formulation.",
+      "validation_run": "examples/dpsim_rc/validation.json"
+    },
+    {
+      "id": "pyspice.ngspice-rc",
+      "tool": "pyspice",
+      "namespace": "pyspice",
+      "record_type": "example",
+      "name": "Finite-rise RC transient with analytic voltage check",
+      "version_scope": "PySpice 1.5 and ngspice 45.2",
+      "evidence": "Observed-working",
+      "source_ids": [
+        "pyspice-15",
+        "ngspice-45"
+      ],
+      "status": "verified-source",
+      "notes": "The original RC fixture passed in Ubuntu WSL. PySpice emitted a backend compatibility warning; the result is scoped to this fixture.",
+      "validation_run": "examples/pyspice_rc/validation.json"
+    },
+    {
+      "id": "paraemt.serial-two-area",
+      "tool": "paraemt",
+      "namespace": "paraemt",
+      "record_type": "example",
+      "name": "Serial two-area EMT replay and time-step comparison",
+      "version_scope": "d79d735a4a587d56c5b88187d1a499195b6b2b84",
+      "evidence": "Observed-working",
+      "source_ids": [
+        "paraemt-d79d735",
+        "paraemt-source"
+      ],
+      "status": "verified-source",
+      "notes": "Full 50 us replay and a 25 us comparison completed. Voltage traces tallied 33 channels, matched away from the generator trip, and differed during the event transient.",
+      "validation_run": "examples/paraemt_two_area/validation.json"
+    },
+    {
+      "id": "meep.flux-normalization",
+      "tool": "meep",
+      "namespace": "meep",
+      "record_type": "example",
+      "name": "Vacuum flux normalization at two monitor planes",
+      "version_scope": "Meep 1.29.0 on Ubuntu WSL",
+      "evidence": "Observed-working",
+      "source_ids": [
+        "meep-136",
+        "meep-docs"
+      ],
+      "status": "verified-source",
+      "notes": "Two resolutions passed the 1% flux balance threshold. The 1.36.0 distribution is a reference target without a validated run here.",
+      "validation_run": "examples/meep_vacuum/validation.json"
+    },
+    {
+      "id": "openems.patch-regression",
+      "tool": "openems",
+      "namespace": "openems",
+      "record_type": "example",
+      "name": "Patch tutorial mesh refinement",
+      "version_scope": "openEMS 0.37.0 / CSXCAD 0.7.0",
+      "evidence": "Observed-working",
+      "source_ids": [
+        "openems-037",
+        "openems-docs"
+      ],
+      "status": "verified-source",
+      "notes": "The bundled patch tutorial passed the input reflection comparison at 20 and 26 cells per wavelength on Windows x64.",
+      "validation_run": "examples/openems_patch/validation.json"
+    },
+    {
+      "id": "mufem.electrostatics",
+      "tool": "mufem",
+      "namespace": "mufem",
+      "record_type": "example",
+      "name": "Charged-cube electrostatics example",
+      "version_scope": "mufem 0.8.63",
+      "evidence": "Observed-working",
+      "source_ids": [
+        "mufem-0863",
+        "mufem-docs",
+        "mufem-source"
+      ],
+      "status": "verified-source",
+      "notes": "Pinned upstream case completed and exported a field. Observed energy is a regression reference and mesh convergence remains open.",
+      "validation_run": "examples/mufem_charged_cube/validation.json"
     }
   ],
-  "note": "No API signatures, solver defaults, models, or runtime behavior are asserted yet. Add records only with source_ids resolving to references/sources.json."
+  "note": "Records retain target-version scope and source IDs. Observed-working examples link to their validation evidence."
 }

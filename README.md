@@ -17,4 +17,4 @@ An evidence-led assistant library for electrical system simulation, from power-s
 - PySpice circuit simulation through its supported simulator backends.
 - Meep and openEMS field simulation, and mufem finite-element multiphysics.
 
-This is a planning and source-inventory foundation. Tool versions, installation compatibility, API catalogs, examples, and runtime results require separate verification. The related MATPOWER, pandapower, and PyPSA assistant is at https://github.com/KupipiKuki/Power_Systems_Coding_Assist.
+Release 0.1.0 records a scoped target-runtime workflow for each backend and the limits of each result. Use the [validation and reproduction guide](docs/backend_validation.md) and [feeder-to-transient mapping](docs/workflows/feeder_to_transient.md). The related MATPOWER, pandapower, and PyPSA assistant is at https://github.com/KupipiKuki/Power_Systems_Coding_Assist.
