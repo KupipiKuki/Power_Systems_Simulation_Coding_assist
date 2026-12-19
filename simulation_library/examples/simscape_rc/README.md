@@ -20,14 +20,19 @@ For ideal R and C, KCL gives `C*dVc/dt = (Vin - Vc)/R` after the step. Thus `Vc(
 
 ## Run
 
-In MATLAB R2025a or later with Simulink and Simscape licenses, add this directory to the MATLAB path and call:
+In MATLAB R2025a or later with Simulink and Simscape licenses, switch to this example directory and record the output of the preflight commands.
 
 ```matlab
-result = run_simscape_rc();
+ver
+which simscape.addConnection -all
+checkcode('run_simscape_rc.m', '-id')
+outputDir = tempname;
+result = run_simscape_rc(outputDir);
+disp(jsonencode(result));
 ```
 
-The function writes `simscape_rc_pilot.slx` and `simscape_rc_results.mat` beside the function. It stops before creating anything if the products/license are missing or either output file already exists. Inspect/revise the output directory argument to choose a fresh location.
+The function writes the model and results to the fresh output directory. If verification passes, retain the model, the MAT results, the printed result, and the preflight output together. On failure, capture the MATLAB error identifier and message.
 
 ## Evidence and status
 
-Source review confirms library paths, port names, parameter names, required network reference/configuration blocks, programmatic construction/connection APIs, and data logging approach in official MathWorks docs. Static inspection confirms the function and evidence metadata are present. MATLAB was not found in PATH or `C:\Program Files\MATLAB`; no MATLAB installation, release, or license was established. The model has not been built or executed. This is an `Example-only` source-reviewed pilot, not observed-working. Exact target release compatibility, initial target behavior, solver behavior, and numerical tolerance remain unverified until the MATLAB run produces its validation record.
+The owner ran the corrected example in MATLAB R2026a Update 2 after changing the PS-Simulink Converter port from `PS` to `input`. The 605-sample waveform passed the 20 mV tolerance. An independent check of the saved MAT arrays reproduced a maximum error of 9.923 µV. The observed-working result applies to the tested release. [Validation record](validation.json)

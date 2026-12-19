@@ -1,1 +1,33 @@
-{"inventory_date":"2026-12-17","method":"Interpreter executable invoked directly and version queried; product availability was not inferred.","host_os":"Windows per workspace context","python":{"available":true,"executable":"C:\\data\\WPy64-31470\\python\\python.exe","version":"3.14.7","validation":"Executed --version successfully"},"matlab":{"available":"unknown","release":null,"products":[],"license":"unknown"},"tools":{"dpsim":"unknown","paraemt":"unknown","pyspice":"unknown","meep":"unknown","openems":"unknown","mufem":"unknown"},"limitations":["Target simulation tool versions and licenses remain unconfirmed.","No target application examples have been executed."]}
+{
+  "inventory_date": "2026-12-17",
+  "method": "Interpreter executable invoked directly and version queried; product availability was not inferred.",
+  "host_os": "Windows per workspace context",
+  "python": {
+    "available": true,
+    "executable": "C:\\data\\WPy64-31470\\python\\python.exe",
+    "version": "3.14.7",
+    "validation": "Executed --version successfully"
+  },
+  "matlab": {
+    "available": true,
+    "release": "R2026a Update 2",
+    "products": [
+      "Simulink",
+      "Simscape"
+    ],
+    "validation_date": "2026-12-19",
+    "validation_run": "examples/simscape_rc/validation.json"
+  },
+  "tools": {
+    "dpsim": "unknown",
+    "paraemt": "unknown",
+    "pyspice": "unknown",
+    "meep": "unknown",
+    "openems": "unknown",
+    "mufem": "unknown"
+  },
+  "limitations": [
+    "Other simulation tool environments remain unconfirmed.",
+    "The recorded MATLAB verification covers the Simscape RC transient."
+  ]
+}

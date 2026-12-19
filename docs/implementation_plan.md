@@ -6,7 +6,7 @@ Provide a versioned coding-assistant reference package with searchable, source-l
 ## Work packages and gates
 
 1. **Foundation and source inventory — implemented; package/retrieval checks to be executed.** Deliver source and record schemas, source inventory with provenance, retrieval CLI, package checker, and environment inventory. Gate: package checker passes; negative schema/reference cases fail; search filters correctly and resolves citations.
-2. **Simscape Electrical and Simulink pilot — source-reviewed; target run pending.** Added a programmatic Foundation Electrical RC transient function, official source records, analytic baseline, release assumption (R2025a+), product/license guards, overwrite protection, and validation report. No MATLAB executable or release/license was found in checked locations. Gate remains open until a target run captures version/products, model diagnostics and voltage comparison within tolerance.
+2. **Simscape Electrical and Simulink RC pilot — passed on R2026a Update 2.** The owner ran the corrected model and saved 605 waveform samples. Independent comparison of the saved waveform with the analytic baseline passed. The [validation record](../simulation_library/examples/simscape_rc/validation.json) captures the scope, result and artifact checksums.
 3. **DPsim pilot — open.** Pin release/revision and host dependencies. Build small EMT network with documented disturbance, initialization, time step, and output; test step sensitivity. Identify dynamic-phasor workflow separately. Gate: reproducible run and documented waveform/step comparison.
 4. **ParaEMT pilot — open.** Pin repository commit, dependencies, supported input format, and execution environment. Reproduce a small official example with initialization and outputs. Gate: recorded input, command, outputs, and commit.
 5. **PySpice pilot — open.** Pin PySpice and SPICE backend. Build RC/RLC transient and compare a measured quantity against analytic response. Gate: clean-environment run with backend/version and tolerance recorded.
@@ -15,7 +15,7 @@ Provide a versioned coding-assistant reference package with searchable, source-l
 8. **Release and audit — open.** Pin environments, add reproducible runners, numerical baselines/tolerances, negative checks, release notes, clean-install handoff, and validation records. Record target-application validation separately from source review and static checks. Gate: audit of each claimed workflow and documented MATLAB/Simulink license availability.
 
 ## Current status
-Foundation package and search/check utilities are in place and previously validated using WinPython 3.14.7. Simscape pilot is implemented and source-reviewed only; MATLAB target runtime validation is pending. No solver behavior or target application workflow has been validated.
+Foundation package and search/check utilities are in place and previously validated using WinPython 3.14.7. The Simscape RC pilot has target-runtime evidence on R2026a Update 2. Validation of other simulation backends and other MATLAB releases remains open.
 
 ## Evidence levels
 Official-current, Official-versioned, Observed-working, Observed-export, Example-only, Inferred, and Unverified. Observed-working requires a reproducible target run. Catalog presence is not runtime validation.

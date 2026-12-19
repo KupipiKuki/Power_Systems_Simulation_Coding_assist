@@ -10,7 +10,11 @@ end
 % Model: 1 V step -> R=1 kohm -> C=1 uF to ground. Expected tau=1 ms.
 % Step is delayed by 1 ms so the zero-initial-voltage equilibrium is
 % consistent before excitation. Compare Vc(t) with Vin*(1-exp(-(t-ts)/(R*C))).
-if strlength(outputDir) == 0\n    outputDir = string(tempname);\nend\n\nR = 1e3; C = 1e-6; Vin = 1; tStep = 1e-3; tau = R*C;
+if strlength(outputDir) == 0
+    outputDir = string(tempname);
+end
+
+R = 1e3; C = 1e-6; Vin = 1; tStep = 1e-3; tau = R*C;
 stopTime = tStep + 5*tau; maxStep = tau/100; tolerance = 2e-2; % 2% of Vin max absolute voltage error
 
 % Detect required products and licenses before touching model files.
@@ -28,8 +32,8 @@ end
 if ~license("test", "Simscape")
     error("SimscapeRC:MissingLicense", "A usable Simscape license was not detected.");
 end
-if exist("simscape.addConnection", "file") ~= 2
-    error("SimscapeRC:UnsupportedRelease", "simscape.addConnection is unavailable; this example requires R2025a or later.");
+if isempty(which("simscape.addConnection"))
+    error("SimscapeRC:MissingConnectionAPI", "MATLAB %s did not resolve simscape.addConnection on its path. Confirm the installed Simscape release and path.", version);
 end
 
 if ~isfolder(outputDir), mkdir(outputDir); end
@@ -79,7 +83,7 @@ try
     % R2025a+ physical-port API for physical-signal connections.
     Simulink.connectBlocks(mdl + "/InputStep", mdl + "/InputConverter");
     simscape.addConnection(mdl + "/InputConverter", "output", mdl + "/Source", "vT");
-    simscape.addConnection(mdl + "/VcSensor", "V", mdl + "/OutputConverter", "PS");
+    simscape.addConnection(mdl + "/VcSensor", "V", mdl + "/OutputConverter", "input");
     Simulink.connectBlocks(mdl + "/OutputConverter", mdl + "/LogVc");
     save_system(mdl, modelFile);
     simOut = sim(mdl);

@@ -1,11 +1,46 @@
 {
-  "status":"not-run",
-  "review_date":"2026-12-17",
-  "static_review":"Function structure and evidence links inspected; no MATLAB parser or runtime was available.",
-  "target_application_validation":"not performed",
-  "matlab_path_check":"matlab command not found; C:\\Program Files\\MATLAB directory absent in checked location",
-  "required_target":"MATLAB/Simulink/Simscape R2025a or later; license availability unknown",
-  "expected_check":"max absolute Vc difference from ideal RC analytic response <= 0.02 V",
-  "observed_results":null,
-  "remaining_gaps":["Run function in target release and capture product/release/license inventory.","Confirm block parameters, port connections, initial voltage, solver settings, and output logging on target runtime.","Confirm numerical error against the analytic waveform and store generated model/results evidence."]
+  "status": "run-successful",
+  "review_date": "2026-12-19",
+  "evidence_level": "Observed-working",
+  "target_application_validation": "Owner executed the RC model in MATLAB R2026a Update 2. The saved waveforms were independently checked against the analytic reference.",
+  "source_edit": "The PS-Simulink Converter uses physical-signal input port \"input\".",
+  "source_sha256": "a55662f505b05eb4f3dea28f05d2f7a9513203d94405e767bbd17077dd915666",
+  "required_target": "MATLAB/Simulink/Simscape R2025a or later intended; R2026a Update 2 tested",
+  "expected_check": "Maximum absolute capacitor voltage error <= 0.02 V",
+  "observed_results": {
+    "status": "executed",
+    "pass": true,
+    "model": "simscape_rc_pilot.slx",
+    "matlabVersion": "26.1.0.3251617 (R2026a) Update 2",
+    "R_ohm": 1000,
+    "C_F": 1e-06,
+    "Vin_V": 1,
+    "stepTime_s": 0.001,
+    "tau_s": 0.001,
+    "stopTime_s": 0.006,
+    "solver": "ode15s",
+    "maxStep_s": 1e-05,
+    "tolerance_V": 0.02,
+    "maxAbsError_V": 9.9225e-06,
+    "samples": 605
+  },
+  "independent_waveform_check": {
+    "method": "Read the three saved MAT arrays, check finite time-ordered samples including both endpoints, recompute the analytic waveform, and compare it with measured voltage.",
+    "max_abs_error_V": 9.922536780584273e-06,
+    "samples": 605,
+    "pass": true
+  },
+  "artifacts": {
+    "simscape_rc_pilot.slx": {
+      "bytes": 65754,
+      "sha256": "9c4b21c04449b682852022d5c8275f2fec657effe41cbfaa6481e7c2b245fa25"
+    },
+    "simscape_rc_results.mat": {
+      "bytes": 13125,
+      "sha256": "6774e6a12ea1b8acef9eadc998bbc502fdf6b381e2ffccde6b26eceec30d85a0"
+    }
+  },
+  "remaining_gaps": [
+    "Replay on other intended MATLAB releases before extending the observed-working claim."
+  ]
 }

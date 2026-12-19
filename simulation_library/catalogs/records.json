@@ -75,7 +75,7 @@
       "signature_or_shape": "run_simscape_rc(outputDir)",
       "units_and_conventions": "R=1e3 ohm; C=1e-6 F; 1 V step at 1 ms; tau=1 ms; Vc measured positive from capacitor p to n/ground; tolerance 20 mV absolute.",
       "version_scope": "R2025a or later due simscape.addConnection; source pages online R2026b.",
-      "evidence": "Example-only",
+      "evidence": "Observed-working",
       "source_ids": [
         "simscape-addconnection",
         "simscape-capacitor",
@@ -86,8 +86,9 @@
         "simulink-programmatic-modeling",
         "simulink-to-workspace"
       ],
-      "status": "unverified",
-      "notes": "Script source reviewed only. MATLAB/Simulink/Simscape products and licenses not detected in available PATH/common locations; target run pending. Analytic reference Vc=0 for t<tStep and Vin*(1-exp(-(t-tStep)/(R*C))) afterward."
+      "status": "verified-source",
+      "validation_run": "examples/simscape_rc/validation.json",
+      "notes": "Owner run passed on MATLAB R2026a Update 2. The saved waveform agrees with an independently recomputed analytic response within 9.923 microvolts across 605 samples."
     },
     {
       "id": "simulink.sim-output-logging",

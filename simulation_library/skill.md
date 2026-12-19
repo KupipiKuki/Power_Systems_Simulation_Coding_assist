@@ -14,7 +14,7 @@ These tools use different interfaces, physical models, solvers, units, and outpu
 ## Evidence workflow
 
 1. Identify target product, release, host OS, language, installed dependencies, and requested study. Ask for missing context when it determines correctness.
-2. Locate primary references in references/sources.json, then inspect the exact version-specific API documentation, source, or product example. Inventory links are starting points; the detailed API catalog is not yet populated.
+2. Locate primary references in references/sources.json, then inspect the exact version-specific API documentation, source, or product example. The searchable catalog includes Simscape and Simulink pilot records. Use the source inventory for tools without catalog records.
 3. Record exact names, arguments, units, conventions, solver controls, constraints, provenance, and version boundaries. Mark gaps explicitly.
 4. For network transients, document initialization, reference nodes, phase representation, time step, events, models and waveform interpretation.
 5. For fields, document geometry and material units, mesh or grid resolution, boundaries, excitations, simulation length, and convergence.
@@ -24,5 +24,9 @@ These tools use different interfaces, physical models, solvers, units, and outpu
 ## Shared analysis
 
 Map power-flow operating points to dynamic model inputs explicitly: topology, phases, voltage bases, reference angle, signs, units, setpoints, and steady-state initialization. Compare simulations using the same reference direction and sampling interval. Distinguish waveform quantities from phasors and specify RMS, peak, or instantaneous values. Do not infer that matching results prove independent numerical validation when tools share a backend.
+
+For a catalog lookup with cited references, run the following from the repository root.
+
+    python simulation_library/tools/search_catalogs.py addConnection --tool simscape-electrical --type api
 
 See docs/implementation_plan.md for implementation phases and the companion power-system assistant for MATPOWER, pandapower, and PyPSA.
