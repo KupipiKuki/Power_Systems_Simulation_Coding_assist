@@ -15,5 +15,12 @@ Provide a versioned coding-assistant reference package with searchable, source-l
 
 See the [runtime matrix and reproduction guide](backend_validation.md) for exact versions and limits.
 
+## Simulation I/O documentation
+
+Use the [simulation I/O guide](workflows/simulation_io_evidence.md) to
+record source and target quantities, edge handling, and executable
+verification for future backend and feeder-transfer work. The existing
+backend receipts retain their fixture-level scope.
+
 ## Evidence levels
 Official-current, Official-versioned, Observed-working, Observed-export, Example-only, Inferred, and Unverified. Observed-working requires a reproducible target run. Catalog presence is not runtime validation.

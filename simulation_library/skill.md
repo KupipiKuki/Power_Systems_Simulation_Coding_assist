@@ -21,6 +21,19 @@ These tools use different interfaces, physical models, solvers, units, and outpu
 6. For Simscape, distinguish physical network blocks, solver configuration, releases, and licensing. Historical Specialized Power Systems workflows are version-specific.
 7. Validate at the strongest available level, recording environment, inputs, output and observed results. Report unexecuted examples and missing runtime access plainly.
 
+## Simulation I/O and evidence
+
+Put the exact backend and wrapper versions, input and output types, axes,
+units, reference directions, and solver settings in model-visible
+instructions. Record separate behavior for missing fields or channels,
+empty traces, explicit nulls, and non-finite values such as NaN. State the
+validation and error behavior before consuming a trace. Include status
+and a named verification record with the example.
+
+Use the [simulation I/O guide](../docs/workflows/simulation_io_evidence.md)
+to identify the available fixture evidence and the handoff to the
+companion power-flow catalogs.
+
 ## Shared analysis
 
 Map power-flow operating points to dynamic model inputs explicitly: topology, phases, voltage bases, reference angle, signs, units, setpoints, and steady-state initialization. Compare simulations using the same reference direction and sampling interval. Distinguish waveform quantities from phasors and specify RMS, peak, or instantaneous values. Do not infer that matching results prove independent numerical validation when tools share a backend.

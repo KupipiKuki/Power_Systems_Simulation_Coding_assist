@@ -10,6 +10,8 @@ An evidence-led assistant library for electrical system simulation, from power-s
 - [Manifest](simulation_library/manifest.json)
 - [Source inventory](simulation_library/references/sources.json)
 
+- [Simulation I/O and evidence](docs/workflows/simulation_io_evidence.md)
+
 ## Intended scope
 
 - MATLAB, Simulink, and Simscape Electrical model construction and simulation.

@@ -4,6 +4,8 @@
   "schema_version": "0.1.0",
   "source_check_date": "2026-12-17",
   "plan": "docs/implementation_plan.md",
+  "io_evidence_guide": "docs/workflows/simulation_io_evidence.md",
+
   "source_inventory": "references/sources.json",
   "targets": {
     "mathworks": {
