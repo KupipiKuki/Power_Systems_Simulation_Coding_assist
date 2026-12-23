@@ -1,6 +1,12 @@
 {
-  "status": "fixture-passed",
-  "interpreter": "CPython 3.14.4, Ubuntu WSL x64",
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "CPython 3.14.4, Ubuntu WSL x64",
+    "platform": "Ubuntu WSL x64",
+    "backend_version": "PySpice 1.5 with libngspice0 45.2+ds-1"
+  },
   "version": "PySpice 1.5 with libngspice0 45.2+ds-1",
   "samples": 619,
   "max_error_V": 5.520986269158534e-06,

@@ -1,5 +1,13 @@
 {
-  "status": "passed-with-scope-limit",
+  "schema_version": "1.0.0",
+  "status": "partial",
+  "evidence_level": "Observed-working",
+  "status_reason": "Execution and settled-waveform comparison passed (pre-event delta 0.063%, post-settling delta 0.194%). Near-event waveform comparison failed: 77.5% peak relative delta in the 50 ms after the generator trip. Use for execution, initialization, and settled-waveform regression only. No pointwise transient-accuracy claim is made in the near-trip interval.",
+  "environment": {
+    "interpreter": "CPython 3.11.18, Windows x64, upstream Python dependency pins",
+    "platform": "Windows x64",
+    "backend_version": "ParaEMT @ d79d735a4a587d56c5b88187d1a499195b6b2b84"
+  },
   "upstream_commit": "d79d735a4a587d56c5b88187d1a499195b6b2b84",
   "runtime": "CPython 3.11.18, Windows x64, upstream Python dependency pins",
   "driver": "main_step1_simulation.py",
@@ -23,5 +31,9 @@
     "post_settling_max_relative_peak_delta": 0.0019370656205250655,
     "near_event_max_relative_peak_delta": 0.7754802794652879,
     "scope": "Observed agreement away from the trip (before 0.999 s and after 1.05 s). Near-event waveform precision remains unresolved."
-  }
+  },
+  "remaining_gaps": [
+    "Near-trip waveform accuracy unresolved (77.5% peak delta). No pointwise transient-accuracy claim in the 50 ms after the generator trip.",
+    "No in-repo entry point; reproduction requires upstream checkout at pinned commit (N-06)."
+  ]
 }

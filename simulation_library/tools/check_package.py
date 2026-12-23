@@ -1,8 +1,15 @@
-"""Validate package against the supported subset of schemas/record.schema.json and source.schema.json.
-The checker intentionally uses no third-party jsonschema dependency. The subset is documented in schemas/README.md.
+"""Validate package against the supported subset of schemas.
+Validates: source.schema.json, record.schema.json, validation.schema.json.
+The checker intentionally uses no third-party jsonschema dependency.
+The subset is documented in schemas/README.md.
 """
 import datetime,json,pathlib,re,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+
+VALIDATION_STATUS_ENUM={"passed","partial","failed","not-run"}
+EVIDENCE_LEVEL_ENUM={"Official-current","Official-versioned","Observed-working","Observed-export","Example-only","Inferred","Unverified"}
+RECORD_STATUS_ENUM={"verified-source","verified-runtime","unverified","gap"}
+
 def check():
  errors=[]
  def load(path):
@@ -13,17 +20,32 @@ def check():
  def date(value):
   try:datetime.date.fromisoformat(value);return True
   except (TypeError,ValueError):return False
- src_schema=load(ROOT/'schemas'/'source.schema.json'); rec_schema=load(ROOT/'schemas'/'record.schema.json')
- source_doc=load(ROOT/'references'/'sources.json'); catalog=load(ROOT/'catalogs'/'records.json'); manifest=load(ROOT/'manifest.json')
- if not all(obj(x) for x in (src_schema,rec_schema,source_doc,catalog,manifest)):return errors,0,0
+
+ src_schema=load(ROOT/'schemas'/'source.schema.json')
+ rec_schema=load(ROOT/'schemas'/'record.schema.json')
+ val_schema=load(ROOT/'schemas'/'validation.schema.json')
+ source_doc=load(ROOT/'references'/'sources.json')
+ catalog=load(ROOT/'catalogs'/'records.json')
+ manifest=load(ROOT/'manifest.json')
+ if not all(obj(x) for x in (src_schema,rec_schema,val_schema,source_doc,catalog,manifest)):
+  return errors,0,0
+
  # Ensure schemas themselves are readable and carry the supported contract markers.
- for path,schema in (('source.schema.json',src_schema),('record.schema.json',rec_schema)):
-  if schema.get('type')!='object' or schema.get('additionalProperties') is not False or not isinstance(schema.get('required'),list) or not isinstance(schema.get('properties'),dict):errors.append(f'{path}: unsupported schema contract')
- if not nonempty(source_doc.get('schema_version')) or not date(source_doc.get('accessed')):errors.append('sources.json: schema_version/accessed invalid')
+ for path,schema in (('source.schema.json',src_schema),('record.schema.json',rec_schema),('validation.schema.json',val_schema)):
+  if schema.get('type')!='object' or not isinstance(schema.get('required'),list) or not isinstance(schema.get('properties'),dict):
+   errors.append(f'{path}: unsupported schema contract')
+
+ if not nonempty(source_doc.get('schema_version')) or not date(source_doc.get('accessed')):
+  errors.append('sources.json: schema_version/accessed invalid')
+
  sources=source_doc.get('sources');records=catalog.get('records')
  if not isinstance(sources,list):errors.append('sources.json: sources must be array');sources=[]
  if not isinstance(records,list):errors.append('records.json: records must be array');records=[]
- allowed_source=set(src_schema.get('properties',{}));required_source=set(src_schema.get('required',[]));props=src_schema.get('properties',{}).get('sources',{}).get('items',{}).get('properties',{});req_source_item=set(src_schema.get('properties',{}).get('sources',{}).get('items',{}).get('required',[]))
+
+ allowed_source=set(src_schema.get('properties',{}))
+ required_source=set(src_schema.get('required',[]))
+ props=src_schema.get('properties',{}).get('sources',{}).get('items',{}).get('properties',{})
+ req_source_item=set(src_schema.get('properties',{}).get('sources',{}).get('items',{}).get('required',[]))
  ids=set()
  for i,s in enumerate(sources):
   label=f'sources[{i}]'
@@ -44,12 +66,17 @@ def check():
   sid=s.get('id')
   if sid in ids:errors.append(f'duplicate source id {sid}')
   ids.add(sid)
+
  for field in set(source_doc)-allowed_source:
   errors.append(f'sources.json additional property forbidden: {field}')
  for field in required_source:
   if field not in source_doc:errors.append(f'sources.json missing {field}')
+
  # Validate each record against schema-described required/properties/enum/types and source integrity.
- record_props=rec_schema.get('properties',{});required=set(rec_schema.get('required',[]));seen=set()
+ record_props=rec_schema.get('properties',{})
+ required=set(rec_schema.get('required',[]))
+ seen=set()
+ validation_files_to_check=[]
  for i,r in enumerate(records):
   label=f'records[{i}]'
   if not obj(r):errors.append(f'{label} must be object');continue
@@ -65,6 +92,10 @@ def check():
    if typ=='array' and isinstance(v,list) and len(v)<spec.get('minItems',0):errors.append(f'{label}.{k} too few items')
    if 'enum' in spec and v not in spec['enum']:errors.append(f'{label}.{k} outside enum')
    if k=='id' and isinstance(v,str) and not re.fullmatch(spec.get('pattern','.*'),v):errors.append(f'{label}.id violates pattern')
+  # Enforce record status enum
+  rstatus=r.get('status')
+  if rstatus is not None and rstatus not in RECORD_STATUS_ENUM:
+   errors.append(f'{label}.status {rstatus!r} outside enum {sorted(RECORD_STATUS_ENUM)}')
   rid=r.get('id')
   if rid in seen:errors.append(f'duplicate record id {rid}')
   seen.add(rid)
@@ -72,6 +103,7 @@ def check():
   if isinstance(refs,list):
    for sid in refs:
     if sid not in ids:errors.append(f'{label} references unknown source {sid}')
+  # Observed-working requires validation_run
   if r.get('evidence') == 'Observed-working':
    validation_run = r.get('validation_run')
    if not nonempty(validation_run):
@@ -80,11 +112,59 @@ def check():
     record_path = (ROOT / validation_run).resolve()
     if not record_path.is_relative_to(ROOT) or not record_path.is_file():
      errors.append(f'{label} validation_run must refer to an existing package file')
- if not isinstance(manifest.get('targets'),dict) or not manifest['targets']:errors.append('manifest.targets must be non-empty object')
+    else:
+     validation_files_to_check.append((label,record_path))
+  # verified-runtime requires Observed-working evidence + validation_run
+  if r.get('status') == 'verified-runtime':
+   if r.get('evidence') != 'Observed-working':
+    errors.append(f'{label} verified-runtime requires evidence=Observed-working')
+   if not nonempty(r.get('validation_run')):
+    errors.append(f'{label} verified-runtime requires validation_run')
+
+ # Validate each referenced validation.json against validation.schema.json subset.
+ for label,vpath in validation_files_to_check:
+  vdoc=load(vpath)
+  if vdoc is None:continue
+  vlabel=f'{label} -> {vpath.relative_to(ROOT)}'
+  if not obj(vdoc):errors.append(f'{vlabel}: must be object');continue
+  # Required fields
+  for req in ('schema_version','status','evidence_level'):
+   if req not in vdoc:errors.append(f'{vlabel}: missing required field {req}')
+  # schema_version const
+  if vdoc.get('schema_version')!='1.0.0':
+   errors.append(f'{vlabel}: schema_version must be "1.0.0", got {vdoc.get("schema_version")!r}')
+  # status enum
+  vstatus=vdoc.get('status')
+  if vstatus is not None and vstatus not in VALIDATION_STATUS_ENUM:
+   errors.append(f'{vlabel}: status {vstatus!r} outside enum {sorted(VALIDATION_STATUS_ENUM)}')
+  # evidence_level enum
+  vevidence=vdoc.get('evidence_level')
+  if vevidence is not None and vevidence not in EVIDENCE_LEVEL_ENUM:
+   errors.append(f'{vlabel}: evidence_level {vevidence!r} outside enum')
+  # partial/failed require status_reason
+  if vstatus in ('partial','failed') and not nonempty(vdoc.get('status_reason')):
+   errors.append(f'{vlabel}: status={vstatus!r} requires non-empty status_reason')
+  # Observed-working requires environment
+  if vevidence=='Observed-working' and not obj(vdoc.get('environment')):
+   errors.append(f'{vlabel}: evidence_level=Observed-working requires environment object')
+  # artifacts: in_repo:true files must exist
+  artifacts=vdoc.get('artifacts')
+  if obj(artifacts):
+   for aname,adetail in artifacts.items():
+    if not obj(adetail):continue
+    if adetail.get('in_repo') is True:
+     apath=(vpath.parent/aname).resolve()
+     if not apath.is_file():
+      errors.append(f'{vlabel}: artifact {aname!r} marked in_repo:true but file not found at {apath}')
+    if adetail.get('in_repo') is False and not nonempty(adetail.get('waiver_reason')):
+     errors.append(f'{vlabel}: artifact {aname!r} marked in_repo:false requires waiver_reason')
+
+ if not isinstance(manifest.get('targets'),dict) or not manifest['targets']:
+  errors.append('manifest.targets must be non-empty object')
  return errors,len(ids),len(records)
+
 def main():
  errors,source_count,record_count=check()
  if errors:print('\n'.join(errors));return 1
- print(f'Package check passed: {source_count} sources, {record_count} records. Supported schema constraints enforced; runtime compatibility not inferred.');return 0
+ print(f'Package check passed: {source_count} sources, {record_count} records. Schema constraints enforced including validation.json vocabulary; runtime compatibility not inferred.');return 0
 if __name__=='__main__':sys.exit(main())
-

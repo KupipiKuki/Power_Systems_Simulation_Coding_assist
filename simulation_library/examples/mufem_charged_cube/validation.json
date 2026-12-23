@@ -1,5 +1,12 @@
 {
+  "schema_version": "1.0.0",
   "status": "passed",
+  "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "CPython 3.14.0",
+    "platform": "Windows x64",
+    "backend_version": "mufem 0.8.63 Community"
+  },
   "scope": "Upstream case execution and regression observable; no mesh-refinement claim",
   "version": "mufem 0.8.63 Community",
   "platform": "Windows x64",
@@ -8,5 +15,9 @@
   "upstream_case": "Examples/Quick_Start_Charged_Cube",
   "elements": 1195,
   "vertices": 350,
-  "electric_energy_J": 4.4270939064000097e-13
+  "electric_energy_J": 4.4270939064000097e-13,
+  "remaining_gaps": [
+    "Mesh convergence remains open. Observed energy is a regression reference for the shipped mesh only.",
+    "No in-repo entry point; reproduction requires upstream checkout at pinned commit (N-06)."
+  ]
 }

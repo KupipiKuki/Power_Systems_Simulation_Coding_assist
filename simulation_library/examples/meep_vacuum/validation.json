@@ -1,5 +1,12 @@
 {
+  "schema_version": "1.0.0",
   "status": "passed",
+  "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "CPython 3.14.4",
+    "platform": "Ubuntu in WSL x86-64",
+    "backend_version": "Meep 1.29.0"
+  },
   "meep": "1.29.0",
   "platform": "Ubuntu in WSL x86-64",
   "python": "3.14.4",

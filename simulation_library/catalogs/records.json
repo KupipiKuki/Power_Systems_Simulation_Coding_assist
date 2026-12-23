@@ -86,7 +86,7 @@
         "simulink-programmatic-modeling",
         "simulink-to-workspace"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "validation_run": "examples/simscape_rc/validation.json",
       "notes": "Owner run passed on MATLAB R2026a Update 2. The saved waveform agrees with an independently recomputed analytic response within 9.923 microvolts across 605 samples."
     },
@@ -119,7 +119,7 @@
         "dpsim-130",
         "dpsim-130-python"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "notes": "Both 20 us and 10 us steps pass the analytic steady-state reference on Windows x64. Dynamic phasors are a separate formulation.",
       "validation_run": "examples/dpsim_rc/validation.json"
     },
@@ -135,7 +135,7 @@
         "pyspice-15",
         "ngspice-45"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "notes": "The original RC fixture passed in Ubuntu WSL. PySpice emitted a backend compatibility warning; the result is scoped to this fixture.",
       "validation_run": "examples/pyspice_rc/validation.json"
     },
@@ -151,7 +151,7 @@
         "paraemt-d79d735",
         "paraemt-source"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "notes": "Full 50 us replay and a 25 us comparison completed. Voltage traces tallied 33 channels, matched away from the generator trip, and differed during the event transient.",
       "validation_run": "examples/paraemt_two_area/validation.json"
     },
@@ -167,7 +167,7 @@
         "meep-136",
         "meep-docs"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "notes": "Two resolutions passed the 1% flux balance threshold. The 1.36.0 distribution is a reference target without a validated run here.",
       "validation_run": "examples/meep_vacuum/validation.json"
     },
@@ -183,7 +183,7 @@
         "openems-037",
         "openems-docs"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "notes": "The bundled patch tutorial passed the input reflection comparison at 20 and 26 cells per wavelength on Windows x64.",
       "validation_run": "examples/openems_patch/validation.json"
     },
@@ -200,10 +200,10 @@
         "mufem-docs",
         "mufem-source"
       ],
-      "status": "verified-source",
+      "status": "verified-runtime",
       "notes": "Pinned upstream case completed and exported a field. Observed energy is a regression reference and mesh convergence remains open.",
       "validation_run": "examples/mufem_charged_cube/validation.json"
     }
   ],
-  "note": "Records retain target-version scope and source IDs. Observed-working examples link to their validation evidence."
+  "note": "Records retain target-version scope and source IDs. status=verified-runtime requires evidence=Observed-working with a schema-valid validation.json. status=verified-source means source-reviewed only."
 }

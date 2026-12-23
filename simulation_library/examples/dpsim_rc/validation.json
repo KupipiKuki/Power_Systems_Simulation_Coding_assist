@@ -1,6 +1,12 @@
 {
+  "schema_version": "1.0.0",
   "status": "passed",
-  "interpreter": "CPython 3.14.0, Windows x64",
+  "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "CPython 3.14.0, Windows x64",
+    "platform": "Windows x64",
+    "backend_version": "DPsim 1.3.0"
+  },
   "version": "DPsim 1.3.0",
   "solver": "KLU",
   "domain": "EMT",

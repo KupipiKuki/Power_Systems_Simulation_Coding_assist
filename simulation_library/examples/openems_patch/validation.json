@@ -1,5 +1,12 @@
 {
+  "schema_version": "1.0.0",
   "status": "passed",
+  "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "CPython 3.14.0",
+    "platform": "Windows x64 MSVC bundle",
+    "backend_version": "openEMS 0.37.0 / CSXCAD 0.7.0"
+  },
   "openems": "0.37.0",
   "csxcad": "0.7.0",
   "platform": "Windows x64 MSVC bundle, CPython 3.14.0",

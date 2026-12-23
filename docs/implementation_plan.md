@@ -64,7 +64,7 @@ The owner dispositions all findings before merge.
 |---|---|---|---|
 | 0 — Triage | Stop false claims, establish honest baseline | **Complete** (decisions 1-2) | Manifest `draft`, void docs archived |
 | 1 — Governance | Establish roles, phase gates, owner decision log | **In progress** | This plan + CHANGELOG + release record skeleton |
-| 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | Planned | jsonschema validator passes, all validation.json schema-valid |
+| 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | **In progress** (5 of 10 items done) | jsonschema validator passes, all validation.json schema-valid |
 | 3 — Evidence hardening | Golden fixtures, provenance, troubleshooting | Planned | SHA-256 pinned goldens, PROVENANCE.md per example |
 | 4 — Retrieval and indexing | Object index, symbol aliases, cross-interface | Planned | Retrieval tool answers class-level queries with citations |
 | 5 — Release | Independent review, owner acceptance, tag | Planned | QA/QC PASS + architect PASS + owner acceptance |
@@ -93,22 +93,28 @@ The owner dispositions all findings before merge.
 exists. Architect review commissioned. All Priority 1-3 items from QA/QC
 Round 1 dispositioned.
 
-## 7. Phase 2 — Validation infrastructure (planned)
+## 7. Phase 2 — Validation infrastructure (in progress)
 
-| # | Action | Defect | Deliverable |
-|---|---|---|---|
-| 2.1 | Add `validation.schema.json` with closed `status` enum | N-04 (Critical) | `simulation_library/schemas/validation.schema.json` |
-| 2.2 | Replace `check_package.py` with jsonschema-based validator | D-05, D-29 | `simulation_library/tools/validate_catalogs.py` |
-| 2.3 | Add `requirements-validation.txt` | D-17 | `simulation_library/tools/requirements-validation.txt` |
-| 2.4 | Add `run_examples.py` harness | D-18 | `simulation_library/tools/run_examples.py` |
-| 2.5 | Add `.gitattributes` for fixture directories | D-15 | `simulation_library/examples/.gitattributes` |
-| 2.6 | Add `--check` mode to `search_catalogs.py` | D-20 | Updated `simulation_library/tools/search_catalogs.py` |
-| 2.7 | Fix records.json evidence/status separation | D-13 | Schema change + data reclassification |
-| 2.8 | Validate all 7 `validation.json` against new schema | N-04 | All records pass or are reclassified |
-| 2.9 | Reclassify ParaEMT from `passed-with-scope-limit` to `partial` | D-22 | Updated `paraemt_two_area/validation.json` |
+| # | Action | Defect | Deliverable | State |
+|---|---|---|---|---|
+| 2.1 | Add `validation.schema.json` with closed `status` enum | N-04 (Critical) | `simulation_library/schemas/validation.schema.json` | **Done** |
+| 2.2 | Replace `check_package.py` with jsonschema-based validator | D-05, D-29 | `simulation_library/tools/validate_catalogs.py` | Pending |
+| 2.3 | Add `requirements-validation.txt` | D-17 | `simulation_library/tools/requirements-validation.txt` | Pending |
+| 2.4 | Add `run_examples.py` harness | D-18 | `simulation_library/tools/run_examples.py` | Pending |
+| 2.5 | Add `.gitattributes` for fixture directories | D-15 | `simulation_library/examples/.gitattributes` | Pending |
+| 2.6 | Add `--check` mode to `search_catalogs.py` | D-20 | Updated `simulation_library/tools/search_catalogs.py` | Pending |
+| 2.7 | Fix records.json evidence/status separation | D-13 | Schema change + data reclassification | **Done** |
+| 2.8 | Validate all 7 `validation.json` against new schema | N-04 | All records pass or are reclassified | **Done** |
+| 2.9 | Reclassify ParaEMT from `passed-with-scope-limit` to `partial` | D-22 | Updated `paraemt_two_area/validation.json` | **Done** |
+| 2.10 | Extend `check_package.py` to enforce validation schema | N-04 | Updated `simulation_library/tools/check_package.py` | **Done** |
 
 **Exit gate:** Full JSON Schema Draft 2020-12 validation passes. All
 `validation.json` files are schema-valid. Version drift is detectable.
+
+**Progress:** Items 2.1, 2.7, 2.8, 2.9, 2.10 complete. The simplified checker
+now enforces the closed status vocabulary, conditional requirements
+(status_reason, environment, waiver_reason), and artifact integrity.
+Negative-tested: 3 injected defects all caught. Items 2.2–2.6 remain.
 
 ## 8. Phase 3 — Evidence hardening (planned)
 
@@ -163,7 +169,7 @@ recorded as a numbered decision. Release tagged.
 | 1 | 2026-12-20 | Reclassify manifest `status` from `released` to `draft` | QA/QC Round 1 returned FAIL on release claim. The claim was not supportable: no independent QA/QC, no architect review, no changelog, no release record. |
 | 2 | 2026-12-20 | Delete `docs/handoff.md`; declare `implementation_plan.md`, root `SKILL.md`, and `simulation_library/skill.md` void; archive all four | Old plan was flawed (26 lines, no phases/gates/decisions). Skill files did not meet standards. `docs/handoff.md` contained informal chat-log prose. All replaced rather than patched. |
 | 3 | TBD | Assign architect/auditor role | Required for D-02 remediation. Needs a second model or agent independent from the coder. |
-| 4 | TBD | Approve evidence vocabulary for `validation.schema.json` status enum | N-04 remediation. Proposed: `passed` / `partial` / `failed` / `not-run`. |
+| 4 | 2026-12-20 | Approve evidence vocabulary for `validation.schema.json` status enum: `passed` / `partial` / `failed` / `not-run`. Prior valid work preserved — only status labels and schema compliance changed, no re-runs. | N-04 remediation. Owner confirmed prior validation data is valid; only structural/labeling fixes needed. |
 | 5 | TBD | Accept Phase 1 exit gate | Requires CHANGELOG, release record skeleton, and architect review commissioning. |
 
 ## 12. Plan change log
