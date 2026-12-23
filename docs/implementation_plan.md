@@ -51,7 +51,7 @@ schema-validated `validation.json`. Catalog presence is not runtime validation.
 | Role | Responsibility | Current assignee |
 |---|---|---|
 | **Owner** | Decides which findings block merge; approves scope changes; accepts phases | Jason Cheers |
-| **Architect/Auditor** | Independent technical review of catalogs, citations, runtime claims | TBD — requires second model/agent |
+| **Architect/Auditor** | Independent technical review of catalogs, citations, runtime claims | Qwen3.8-Flash (assigned decision 3) |
 | **Coder** | Implements packages per issued handoffs | Mistral Vibe |
 | **Independent QA/QC** | Adversarial verification of packages against handoff checklists | DeepSeek (Round 1 complete) |
 
@@ -168,7 +168,7 @@ recorded as a numbered decision. Release tagged.
 |---|---|---|---|
 | 1 | 2026-12-20 | Reclassify manifest `status` from `released` to `draft` | QA/QC Round 1 returned FAIL on release claim. The claim was not supportable: no independent QA/QC, no architect review, no changelog, no release record. |
 | 2 | 2026-12-20 | Delete `docs/handoff.md`; declare `implementation_plan.md`, root `SKILL.md`, and `simulation_library/skill.md` void; archive all four | Old plan was flawed (26 lines, no phases/gates/decisions). Skill files did not meet standards. `docs/handoff.md` contained informal chat-log prose. All replaced rather than patched. |
-| 3 | TBD | Assign architect/auditor role | Required for D-02 remediation. Needs a second model or agent independent from the coder. |
+| 3 | 2026-12-20 | Assign Qwen3.8-Flash as architect/auditor | D-02 remediation. Independent technical review of catalogs, citations, and runtime claims. Distinct from QA/QC role (DeepSeek, Round 1 complete). |
 | 4 | 2026-12-20 | Approve evidence vocabulary for `validation.schema.json` status enum: `passed` / `partial` / `failed` / `not-run`. Prior valid work preserved — only status labels and schema compliance changed, no re-runs. | N-04 remediation. Owner confirmed prior validation data is valid; only structural/labeling fixes needed. |
 | 5 | TBD | Accept Phase 1 exit gate | Requires CHANGELOG, release record skeleton, and architect review commissioning. |
 
