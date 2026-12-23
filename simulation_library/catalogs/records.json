@@ -165,11 +165,12 @@
       "version_scope": "Meep 1.29.0 on Ubuntu WSL",
       "evidence": "Observed-working",
       "source_ids": [
+        "meep-129",
         "meep-136",
         "meep-docs"
       ],
       "status": "verified-runtime",
-      "notes": "Two resolutions passed the 1% flux balance threshold. The 1.36.0 distribution is a reference target without a validated run here.",
+      "notes": "Two resolutions passed the 1% flux balance threshold on Meep 1.29.0. The 1.36.0 distribution is a future compatibility reference target without a validated run here (N-08 resolved: 1.29.0 source added).",
       "validation_run": "examples/meep_vacuum/validation.json"
     },
     {

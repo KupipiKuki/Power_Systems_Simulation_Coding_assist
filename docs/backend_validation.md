@@ -51,6 +51,14 @@ For the Meep vacuum fixture, use an isolated environment with Meep 1.29.0 and ru
 
 For mufem, use the Windows x64 0.8.63 wheel and the [pinned charged-cube case](https://github.com/Raiden-Numerics/mufem/tree/e4f953c5e39cb8e32a25bc8edee52884a144082a/Examples/Quick_Start_Charged_Cube) in a fresh working directory. Run its case.py beside its mesh and setup files. Check that field export completes and record the reported electric energy. The observed 4.42709e-13 J value applies to the shipped mesh and is a regression observable.
 
-- **Meep.** In a Linux environment compatible with the 1.36 release, reproduce the upstream straight-waveguide reference before introducing geometry changes. Retain the source spectrum, PML thickness, resolution, and flux traces. Compare two vacuum monitor planes in a separate normalization run and repeat at a finer mesh. [Meep tutorial](https://meep.readthedocs.io/en/latest/Python_Tutorials/Basics/)
+- **Meep.** The validated fixture ran on Meep 1.29.0 (see table above). For
+  extension work, use a Linux environment with a pinned Meep version and
+  record it in the validation record. The source inventory references
+  Meep 1.36.0 (`meep-136`) as a future compatibility target — this is a
+  reference target, not a validated version (N-08). Before introducing
+  geometry changes, reproduce the upstream straight-waveguide reference.
+  Retain the source spectrum, PML thickness, resolution, and flux traces.
+  Compare two vacuum monitor planes in a separate normalization run and
+  repeat at a finer mesh. [Meep tutorial](https://meep.readthedocs.io/en/latest/Python_Tutorials/Basics/)
 - **openEMS.** Install a matched openEMS and CSXCAD bundle. Run the simple patch tutorial into a fresh directory. Record mesh units, boundaries, port impedance and the frequency of the deepest in-band S11 dip. Repeat with a finer mesh and quantify the dip shift. A single successful import does not validate the solver or the port data. [Patch tutorial](https://docs.openems.de/en/latest/python/openEMS/Tutorials/Simple_Patch_Antenna.html)
 - **mufem.** Start with the upstream electrostatics validation case and the supported 0.8.63 wheel. Capture mesh definition, material units, boundary values, solver tolerance, and the analytic observable. Check convergence on a mesh sequence without changing the geometry or physical inputs. [Upstream validation examples](https://github.com/Raiden-Numerics/mufem)

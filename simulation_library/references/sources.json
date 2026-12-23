@@ -482,6 +482,20 @@
       "redistribution": "Link only."
     },
     {
+      "id": "meep-129",
+      "title": "Meep 1.29.0 distribution",
+      "publisher": "Meep project",
+      "url": "https://pypi.org/project/pymeep/1.29.0/",
+      "version_scope": "1.29.0",
+      "accessed": "2026-12-23",
+      "topics": [
+        "pilot setup",
+        "validation"
+      ],
+      "evidence": "Official-versioned",
+      "redistribution": "Link only."
+    },
+    {
       "id": "meep-136",
       "title": "Meep 1.36.0 distribution",
       "publisher": "Meep project",
@@ -490,7 +504,8 @@
       "accessed": "2026-12-19",
       "topics": [
         "pilot setup",
-        "validation"
+        "validation",
+        "future compatibility target (not validated)"
       ],
       "evidence": "Official-versioned",
       "redistribution": "Link only."

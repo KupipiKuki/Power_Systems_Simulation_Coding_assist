@@ -1,12 +1,13 @@
 {
-  "inventory_date": "2026-12-17",
-  "method": "Interpreter executable invoked directly and version queried; product availability was not inferred.",
+  "inventory_date": "2026-12-23",
+  "method": "Interpreter executable invoked directly and version queried; product availability was not inferred. Backend versions below are attested from validation records, not re-verified on this host.",
   "host_os": "Windows per workspace context",
   "python": {
     "available": true,
     "executable": "C:\\data\\WPy64-31470\\python\\python.exe",
     "version": "3.14.7",
-    "validation": "Executed --version successfully"
+    "validation": "Executed --version successfully",
+    "note": "This executable path was valid at inventory time (2026-12-17). It may not exist on all hosts. The checker passes under any Python 3.9+ (N-09)."
   },
   "matlab": {
     "available": true,
@@ -16,18 +17,50 @@
       "Simscape"
     ],
     "validation_date": "2026-12-19",
-    "validation_run": "examples/simscape_rc/validation.json"
+    "validation_run": "examples/simscape_rc/validation.json",
+    "corroboration": "Installation verified via VersionInfo.xml by architect Round 1 (AR A2): 26.1.0.3251617, R2026a, Update 2"
   },
   "tools": {
-    "dpsim": "unknown",
-    "paraemt": "unknown",
-    "pyspice": "unknown",
-    "meep": "unknown",
-    "openems": "unknown",
-    "mufem": "unknown"
+    "dpsim": {
+      "attested_version": "1.3.0",
+      "attestation_source": "examples/dpsim_rc/validation.json",
+      "host_verified": false,
+      "note": "Version attested from owner-run validation record. Not installed on inventory host."
+    },
+    "paraemt": {
+      "attested_version": "d79d735a4a587d56c5b88187d1a499195b6b2b84",
+      "attestation_source": "examples/paraemt_two_area/validation.json",
+      "host_verified": false,
+      "note": "Pinned upstream commit. Not installed on inventory host."
+    },
+    "pyspice": {
+      "attested_version": "1.5 / ngspice 45.2",
+      "attestation_source": "examples/pyspice_rc/validation.json",
+      "host_verified": false,
+      "note": "Attested from Ubuntu WSL validation record. Not installed on inventory host."
+    },
+    "meep": {
+      "attested_version": "1.29.0",
+      "attestation_source": "examples/meep_vacuum/validation.json",
+      "host_verified": false,
+      "note": "Attested from Ubuntu WSL validation record. Not installed on inventory host. Version source gap: no 1.29.0-specific inventory source (N-08)."
+    },
+    "openems": {
+      "attested_version": "0.37.0 / CSXCAD 0.7.0",
+      "attestation_source": "examples/openems_patch/validation.json",
+      "host_verified": false,
+      "note": "Attested from Windows x64 MSVC bundle validation record. Not installed on inventory host."
+    },
+    "mufem": {
+      "attested_version": "0.8.63",
+      "attestation_source": "examples/mufem_charged_cube/validation.json",
+      "host_verified": false,
+      "note": "Attested from Windows x64 validation record. Not installed on inventory host."
+    }
   },
   "limitations": [
-    "Other simulation tool environments remain unconfirmed.",
-    "The recorded MATLAB verification covers the Simscape RC transient."
+    "Backend versions are attested from validation records, not re-verified on this host. Each validation.json records the original attestation environment.",
+    "The recorded MATLAB verification covers the Simscape RC transient only.",
+    "The Python executable path is host-specific and may not exist on other machines (N-09). The package checker passes under any Python 3.9+."
   ]
 }

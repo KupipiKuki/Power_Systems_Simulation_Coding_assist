@@ -173,6 +173,7 @@ recorded as a numbered decision. Release tagged.
 | 3 | 2026-12-20 | Assign Qwen3.8-Flash as architect/auditor | D-02 remediation. Independent technical review of catalogs, citations, and runtime claims. Distinct from QA/QC role (DeepSeek, Round 1 complete). |
 | 4 | 2026-12-20 | Approve evidence vocabulary for `validation.schema.json` status enum: `passed` / `partial` / `failed` / `not-run`. Prior valid work preserved — only status labels and schema compliance changed, no re-runs. | N-04 remediation. Owner confirmed prior validation data is valid; only structural/labeling fixes needed. |
 | 5 | 2026-12-23 | Accept Phase 1 exit gate. CHANGELOG and release record to be completed as final Phase 1 deliverables. | Owner accepted Phase 1 exit. Governance foundation established: three roles named, phase gates documented, two independent reviews completed (QA/QC + architect). |
+| 6 | 2026-12-23 | Keep Simscape artifact waiver (N-05). Do not vendor .slx/.mat binaries. SHA-256 pins + explicit waiver_reason is the final disposition. | Owner decision on Phase 3.1. Architect confirmed Observed-working is defensible under disclosure. Binary artifacts available from owner on request; SHA-256 pins allow verification. |
 
 ## 12. Plan change log
 
