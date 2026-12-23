@@ -9,10 +9,10 @@ Reviewer artifact. Filed under `docs/handoffs/`. No repository file was modified
 ## 1. Review header
 
 - **Reviewer (name/handle):** Mistral Vibe (agent), operating as the independent QA/QC reviewer for Round 1. The handoff designates "DeepSeek"; this review was actually performed by the Mistral-hosted agent below.
-- **Model (loaded) — REQUIRED:** **NOT VERIFIABLE FROM THIS SESSION — see finding N-01.**
-  - What can be attested: the review was executed by a Mistral AI agent in the Mistral Vibe CLI (Mistral-hosted transport). The exact loaded model identifier (`Applied: model <id>`) is not exposed to the active model and was not visible to the reviewer.
-  - What is in the handoff: `Model: DeepSeek V4.1 Flash (Mistral Hosted)` — this string is **byte-identical to the pre-filled value in `docs/handoffs/QA_QC_Template.md`**, so it is the template's text, not a measurement. The owner must replace this line with the verbatim `Applied: model <id>` before this report is committed.
-  - The reviewer neither confirms nor denies the `DeepSeek V4.1 Flash` identifier. Recording it as a measured value would be a fabrication.
+- **Model (loaded) — REQUIRED:** `DeepSeek V4.1 Flash (Mistral Hosted)`, provider `mistral`, API base `https://api.mistral.ai/v1`.
+  - **Provenance: owner-attested.** The owner states this value is the loaded model identifier copied from the session status line, entered by the owner rather than inherited from the template. It is recorded here on that attestation.
+  - **Verification limit:** the reviewer cannot independently verify it. The loaded model ID is not exposed to the active model, and the identity line is therefore not a measurement this report can re-derive. This is a limit of the review, not a defect in the handoff.
+  - **Residual defect — see N-01:** `docs/handoffs/QA_QC_Template.md` *pre-fills* the model identity instead of leaving a placeholder, so a genuine owner entry and a copy of the template text are byte-identical and cannot be told apart later. That is a template design defect, not a defect in this round's header.
 - **Date:** 2026-12-20 (handoff date; review executed the same session). All observations below are from this single session.
 - **Repo:** `Power_Systems_Simulation_Coding_assist`
 - **Branch under review:** `codex/power-systems-simulation-0.1.0`
@@ -50,7 +50,7 @@ The repository should be reclassified `0.1.0-draft` / `phase-1-foundation` befor
 
 ### 2.2 On the artifact under review — the recommendation report in `QA_QC_Round1_Handoff.md` — **PASS WITH FINDINGS**
 
-The defect register is substantively sound: 24 of 30 register entries are confirmed as written, 4 are confirmed in substance but misdescribed, 1 is partly wrong in a way that matters, and 1 (`D-26`) is **refuted**. Six material inaccuracies and nine findings the register missed are recorded in §5 and §6. The 5-phase remediation plan in handoff §11 remains a sound route to parity, but its Phase 0 wording and several action statements must be corrected first (see §8).
+The defect register is substantively sound: **20 of 30** register entries are confirmed as written, **9** are real but misdescribed, and **1** (`D-26`) is **refuted** — see the tally in §5.5. Those corrections, plus **9 findings the register missed**, are recorded in §5 and §6. The 5-phase remediation plan in handoff §11 remains a sound route to parity, but its Phase 0 wording and several action statements must be corrected first (see §8).
 
 **This review is the first independent QA/QC the repository has received.** D-01's own premise — that none had been performed — was still true when the handoff was written, because the defect register was produced by the same single agent whose work it assesses.
 
@@ -204,7 +204,7 @@ The dominant error mode is **inaccurate description of a real defect**, not inve
 
 | ID | Severity | File:Line | Description | Evidence |
 |---|---|---|---|---|
-| N-01 | Critical (process) | `docs/handoffs/QA_QC_Template.md:9-13`, `QA_QC_Round1_Handoff.md:9-13` | The template pre-fills the reviewer's model identity with `Model: DeepSeek V4.1 Flash (Mistral Hosted) / Provider: mistral / API base: https://api.mistral.ai/v1`, while the surrounding note demands the owner copy `Applied: model <id>`. The handoff inherited that text verbatim. Result: the review's attribution — the one thing that makes cross-model independence checkable — is a copy of a placeholder. This review cannot attest its own model ID. | Byte-identical strings in both files; the reviewer's session exposes no model ID |
+| N-01 | Medium (process) | `docs/handoffs/QA_QC_Template.md:9-13` | **The reusable template pre-fills the reviewer's model identity instead of leaving a placeholder.** It ships `Model: DeepSeek V4.1 Flash (Mistral Hosted) / Provider: mistral / API base: https://api.mistral.ai/v1` as literal text directly above a note demanding the owner copy `Applied: model <id>`. The value in this round's handoff was owner-entered and is correct; the defect is that a genuine entry is now **byte-identical to a careless copy of the template**, so the one fact that makes cross-model independence checkable can no longer be audited after the fact. The reviewer also cannot verify the loaded model ID at all, so the record rests entirely on owner attestation. | Both files carry the identical string; the reviewer's session exposes no model ID. Fix the template, not this round |
 | N-02 | High (process) | `QA_QC_Round1_Handoff.md:35, 74` | The handoff states "all 35 non-.git files … at `c76b224`" and lists 5 commits, but `c76b224` contains **34** files (`git ls-tree -r --name-only c76b224 \| wc -l`), HEAD is `fcc9eb5` with **36**, and `fcc9eb5` — the commit that adds the handoff and template under review — is not in the list. The review boundary is therefore undocumented at its own HEAD. | Executed |
 | N-03 | Low | `QA_QC_Round1_Handoff.md:104-105` | Check 11's `head -3 simulation_library/schemas/README.md` cannot return the stated expected string; the disclaimer sentence is on **line 5**. A reviewer following the handoff literally records a false negative. | Executed |
 | N-04 | High | `simulation_library/examples/*/validation.json` | **No schema governs the example evidence records.** There is no `validation.schema.json`; `check_package.py` verifies only that `validation_run` resolves to an existing file — it never opens or validates it. `status` is free text and is already heterogeneous across seven records: `passed`, `passed`, `passed`, `passed`, `fixture-passed`, `run-successful`, `passed-with-scope-limit`. This is the structural root cause that makes D-22 and D-13 unfixable by data edits alone. | Source review of `check_package.py:78-88` + all 7 records |
@@ -233,7 +233,7 @@ The handoff's own root-cause analysis (§9) is correct and this review confirms 
 
 These are corrections to the *review input*, not to the repository:
 
-1. Replace the model line with the verbatim `Applied: model <id>`, and remove the pre-filled identity from `QA_QC_Template.md` so the next round cannot inherit it (N-01).
+1. Remove the pre-filled model identity from `docs/handoffs/QA_QC_Template.md` and replace it with a bracketed placeholder plus an explicit "attested by owner, not verifiable by reviewer" marker, so the next round cannot inherit a value that looks measured (N-01). This round's handoff line needs no change: it was entered by the owner.
 2. State the review boundary as `fcc9eb5` with 36 files, or as `c76b224` with 34 — pick one and make the commit list match (N-02).
 3. Fix check 11 to `grep -n "full JSON Schema 2020-12" simulation_library/schemas/README.md`, or change the expected output (N-03).
 4. Rewrite D-03 without the "1 of 7 backends" claim; the accurate statement is "7 of 7 backends have a committed validation record; 0 of 7 have independent re-execution evidence."
@@ -256,7 +256,7 @@ The Phase 0–5 plan in handoff §11 remains the right route. Three changes:
 |---|---|---|
 | 1 | Manifest `status` → `draft` (D-03) | Yes — changes the published claim |
 | 2 | Rewrite `docs/handoff.md` or delete it (D-04) | Yes — deletion vs rewrite |
-| 3 | Correct the handoff register per §8.1 (N-01…N-03, 6 descriptions, D-26) | No — reviewer-verified corrections |
+| 3 | Correct the handoff register per §8.1 (N-02, N-03, the 9 misdescribed entries, D-26) | No — reviewer-verified corrections |
 | 4 | Add `validation.schema.json` + validate all 7 records (N-04), then reclassify ParaEMT to `partial` (D-22) | Yes — sets the evidence vocabulary |
 | 5 | Architect review of all 11 records and 35 sources (D-02) | Yes — requires a second model/agent |
 | 6 | Phase 1 governance artifacts — plan, changelog, release record (D-06, D-07, D-08) | Yes |
@@ -272,6 +272,7 @@ The Phase 0–5 plan in handoff §11 remains the right route. Three changes:
 - 9 findings the register missed were added, of which **N-04** (no schema governs `validation.json`, and its `status` vocabulary is already inconsistent across seven files) and **N-05** (the headline Simscape evidence pins artifacts absent from the repository) are the most consequential.
 - The package's *plumbing* survives adversarial testing: the checker rejected 4/4 injected defects and the retrieval tool returns a record with its citation intact.
 - The repository cannot be called `released`. Reclassify it first, then fix the evidence vocabulary, then commission the architect review.
+- Review attribution rests on owner attestation: the model line was entered by the owner and cannot be checked by the reviewer. The template that pre-filled that value is itself defective and should be fixed before Round 2 (N-01).
 
 ---
 
@@ -295,4 +296,4 @@ The Phase 0–5 plan in handoff §11 remains the right route. Three changes:
 
 **End of report. No repository content was modified. Findings are for owner disposition; the owner applies accepted fixes in a separate commit.**
 
-*Reviewer: Mistral Vibe (agent). Model identifier: see §1 — unverified, requires the owner's `Applied: model <id>` before commit.*
+*Reviewer: Mistral Vibe (agent). Model identifier: `DeepSeek V4.1 Flash (Mistral Hosted)`, owner-attested from the session status line; not independently verifiable by the reviewer — see §1 and N-01.*
