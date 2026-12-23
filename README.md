@@ -20,7 +20,7 @@ An evidence-led assistant library for electrical system simulation, from power-s
 - [Source inventory](simulation_library/references/sources.json) — 35 cited sources
 - [Catalog records](simulation_library/catalogs/records.json) — 11 API/component/example records
 - [Environment inventory](simulation_library/environment_inventory.json) — detected runtimes
-- [Schemas](simulation_library/schemas/) — record and source schemas
+- [Schemas](simulation_library/schemas/) — record, source, and validation schemas
 
 ### Documentation
 - [Backend validation guide](docs/backend_validation.md) — per-backend runtime evidence

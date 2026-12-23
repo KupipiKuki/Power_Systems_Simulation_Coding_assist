@@ -1,5 +1,6 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
+  "review_date": "2026-12-19",
   "status": "partial",
   "evidence_level": "Observed-working",
   "status_reason": "Execution and settled-waveform comparison passed (pre-event delta 0.063%, post-settling delta 0.194%). Near-event waveform comparison failed: 77.5% peak relative delta in the 50 ms after the generator trip. Use for execution, initialization, and settled-waveform regression only. No pointwise transient-accuracy claim is made in the near-trip interval.",

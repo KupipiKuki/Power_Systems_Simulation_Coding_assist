@@ -20,9 +20,9 @@ simulation across seven backends. Independent QA/QC Round 1
 |---|---|---|
 | Manifest status | `draft` — honest baseline | `simulation_library/manifest.json:3` |
 | Source inventory | 35 sources, citation metadata complete | `simulation_library/references/sources.json` |
-| Catalog records | 11 records, all `verified-source` | `simulation_library/catalogs/records.json` |
+| Catalog records | 11 records: 7 `verified-runtime`, 4 `verified-source` | `simulation_library/catalogs/records.json` |
 | Example fixtures | 7 backends, 1 fixture each | `simulation_library/examples/` |
-| Validation records | 7 `validation.json` files, **no governing schema** (N-04) | `simulation_library/examples/*/validation.json` |
+| Validation records | 7 `validation.json` files, governed by `validation.schema.json` v1.1.0 | `simulation_library/examples/*/validation.json` |
 | Schema validation | Simplified subset checker, not full JSON Schema (D-05) | `simulation_library/tools/check_package.py` |
 | Independent QA/QC | Round 1 complete — first in repo history | `docs/handoffs/QA_QC_Round1_Report.md` |
 | Architect review | **Not yet performed** (D-02) | — |

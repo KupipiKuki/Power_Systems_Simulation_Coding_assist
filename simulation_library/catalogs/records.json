@@ -83,6 +83,7 @@
         "simscape-controlled-voltage-source",
         "simscape-voltage-sensor",
         "simscape-converters",
+        "simscape-simulinkps-converter",
         "simulink-programmatic-modeling",
         "simulink-to-workspace"
       ],
@@ -197,6 +198,7 @@
       "evidence": "Observed-working",
       "source_ids": [
         "mufem-0863",
+        "mufem-e4f953c",
         "mufem-docs",
         "mufem-source"
       ],

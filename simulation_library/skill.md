@@ -64,12 +64,19 @@ When assisting with any backend:
 | `Unverified` | Open question — exclude from generated code |
 
 **Critical rule:** `Observed-working` requires a committed example file, a
-reproducible run, a schema-validated `validation.json` with environment block,
-and a date. Catalog presence is not runtime validation. Do not claim
-`Observed-working` for any record that lacks a schema-validated validation
-record. (See N-04 in `docs/handoffs/QA_QC_Round1_Report.md` — the validation
-schema is being added in Phase 2. Until then, treat all existing
-`Observed-working` labels as un-attested.)
+reproducible run, a schema-validated `validation.json` with environment block
+and `review_date`, and a date. Catalog presence is not runtime validation.
+Since Phase 2 (commit `236092b`), `validation.schema.json` governs all
+validation records and `check_package.py` enforces the closed status
+vocabulary. Records carrying `Observed-working` without a schema-valid
+validation record fail the package check.
+
+**Record status convention:** `verified-runtime` means a schema-valid
+validation record exists — it does **not** mean all checks passed. A record
+can be `verified-runtime` while its validation status is `partial` (e.g.,
+ParaEMT: execution and settled waveforms passed, near-trip comparison
+failed). Always read the validation record's `status` and `status_reason`
+before consuming runtime evidence.
 
 ## 4. Simulation I/O and evidence
 
@@ -102,18 +109,23 @@ When mapping power-flow operating points to dynamic model inputs:
 See `docs/workflows/feeder_to_transient.md` for the feeder-to-EMT mapping
 guide. **Caveat:** the full feeder-to-EMT transfer has not been executed.
 
-## 6. Known gaps (from QA/QC Round 1)
+## 6. Known gaps
 
-Do not overstate what this library currently supports:
+Do not overstate what this library currently supports. Validation records are
+now schema-governed (Phase 2, commit `236092b`); the gaps below are the
+remaining open items:
 
-- **No validation schema** (N-04): `validation.json` files are not governed by
-  any schema. Status vocabulary is inconsistent across the 7 records.
 - **Simscape artifacts absent** (N-05): The Simscape RC `validation.json` pins
-  `.slx` and `.mat` files not present in the repository.
+  `.slx` and `.mat` files not present in the repository. Explicit `in_repo:
+  false` waivers with reasons are recorded; the `Observed-working` claim is
+  defensible under disclosure but must not be quoted without the waiver until
+  Phase 3.1 vendors or re-scopes the artifacts.
 - **2 examples not runnable in-repo** (N-06): `paraemt_two_area` and
   `mufem_charged_cube` have no entry point — upstream checkout required.
-- **ParaEMT near-trip discrepancy** (D-22): 77.5% peak difference near the
-  generator trip. Use for execution and settled-waveform regression only.
+- **ParaEMT near-trip discrepancy** (D-22, reclassified `partial` in Phase 2):
+  77.5% peak difference near the generator trip. Use for execution and
+  settled-waveform regression only. The validation record carries `status:
+  "partial"` with a full `status_reason`.
 - **Environment inventory contradicts manifest** (D-14): 6 of 7 backends
   marked `unknown` in `environment_inventory.json` while `manifest.json`
   publishes `tested_versions` for all 7.
@@ -126,7 +138,7 @@ See `docs/implementation_plan.md` for the remediation schedule.
 
 | Tool | Purpose | State |
 |---|---|---|
-| `tools/check_package.py` | Simplified schema subset checker | Active — being replaced in Phase 2 |
+| `tools/check_package.py` | Schema subset checker — now enforces `validation.schema.json` closed vocabulary, conditional requirements, and artifact integrity | Active — full jsonschema replacement planned (Phase 2.2) |
 | `tools/search_catalogs.py` | Catalog search with citations | Active — `--check` mode planned |
 
 Run from repository root:

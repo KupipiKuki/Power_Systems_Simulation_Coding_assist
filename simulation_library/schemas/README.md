@@ -10,7 +10,8 @@ The checker now validates every `validation.json` referenced by a record's `vali
 - **`partial` and `failed` require `status_reason`** — a non-empty explanation of what passed and what did not.
 - **`Observed-working` requires an `environment` object** — interpreter, platform, backend version.
 - **Artifact integrity:** artifacts marked `in_repo: true` must exist on disk. Artifacts marked `in_repo: false` require a `waiver_reason`.
-- **`schema_version` must be `"1.0.0"`** on every validation record.
+- **`schema_version` must be `"1.1.0"`** on every validation record.
+- **`review_date` is required** on every validation record (ISO date, added in schema 1.1.0 per AR-02). Records missing a date fail the check.
 
 ## Record status vocabulary (updated Phase 2, per D-13)
 

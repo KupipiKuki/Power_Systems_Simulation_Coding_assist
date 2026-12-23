@@ -49,7 +49,7 @@
     },
     {
       "id": "simscape-migration",
-      "title": "Upgrade Specialized Power Systems Models",
+      "title": "Upgrade Specialized Power Systems Models to Use Simscape Electrical Blocks",
       "publisher": "MathWorks",
       "url": "https://www.mathworks.com/help/simscape-electrical/ug/upgrade-sps-models-to-use-simscape-blocks.html",
       "version_scope": "Online documentation observed 2026-12-17",
@@ -311,14 +311,30 @@
     },
     {
       "id": "simscape-converters",
-      "title": "Simulink-PS Converter and PS-Simulink Converter",
+      "title": "PS-Simulink Converter - Convert physical signal to Simulink signal",
       "publisher": "MathWorks",
-      "url": "https://www.mathworks.com/help/simscape/modeling-environment-and-interface.html",
+      "url": "https://www.mathworks.com/help/simscape/ref/pssimulinkconverter.html",
       "version_scope": "R2026b online documentation",
-      "accessed": "2026-12-17",
+      "accessed": "2026-12-23",
       "topics": [
         "physical signal conversion",
-        "converter ports"
+        "converter ports",
+        "programmatic port name input"
+      ],
+      "evidence": "Official-current",
+      "redistribution": "Link only; no source material bundled."
+    },
+    {
+      "id": "simscape-simulinkps-converter",
+      "title": "Simulink-PS Converter - Convert Simulink signal to physical signal",
+      "publisher": "MathWorks",
+      "url": "https://www.mathworks.com/help/simscape/ref/simulinkpsconverter.html",
+      "version_scope": "R2026b online documentation",
+      "accessed": "2026-12-23",
+      "topics": [
+        "physical signal conversion",
+        "converter ports",
+        "programmatic port name output"
       ],
       "evidence": "Official-current",
       "redistribution": "Link only; no source material bundled."
@@ -503,6 +519,21 @@
       "topics": [
         "pilot setup",
         "validation"
+      ],
+      "evidence": "Official-versioned",
+      "redistribution": "Link only."
+    },
+    {
+      "id": "mufem-e4f953c",
+      "title": "mufem charged-cube quick-start case at pinned commit",
+      "publisher": "Raiden Numerics",
+      "url": "https://github.com/Raiden-Numerics/mufem/tree/e4f953c5e39cb8e32a25bc8edee52884a144082a/Examples/Quick_Start_Charged_Cube",
+      "version_scope": "e4f953c5e39cb8e32a25bc8edee52884a144082a",
+      "accessed": "2026-12-23",
+      "topics": [
+        "pilot setup",
+        "validation",
+        "charged-cube case"
       ],
       "evidence": "Official-versioned",
       "redistribution": "Link only."

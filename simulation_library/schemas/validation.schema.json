@@ -4,12 +4,17 @@
   "title": "Simulation example validation record",
   "description": "Governs all examples/*/validation.json files. Enforces a closed status vocabulary and evidence level. Backend-specific result fields are permitted as additional properties. Added in Phase 2 per QA/QC Round 1 finding N-04.",
   "type": "object",
-  "required": ["schema_version", "status", "evidence_level"],
+  "required": ["schema_version", "status", "evidence_level", "review_date"],
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0",
-      "description": "Validation record schema version. Bump on breaking changes."
+      "const": "1.1.0",
+      "description": "Validation record schema version. Bump on breaking changes. 1.1.0 adds required review_date (AR-02)."
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date when this validation record was last reviewed or attested. Required for all records (AR-02)."
     },
     "status": {
       "type": "string",

@@ -128,11 +128,14 @@ def check():
   vlabel=f'{label} -> {vpath.relative_to(ROOT)}'
   if not obj(vdoc):errors.append(f'{vlabel}: must be object');continue
   # Required fields
-  for req in ('schema_version','status','evidence_level'):
+  for req in ('schema_version','status','evidence_level','review_date'):
    if req not in vdoc:errors.append(f'{vlabel}: missing required field {req}')
   # schema_version const
-  if vdoc.get('schema_version')!='1.0.0':
-   errors.append(f'{vlabel}: schema_version must be "1.0.0", got {vdoc.get("schema_version")!r}')
+  if vdoc.get('schema_version')!='1.1.0':
+   errors.append(f'{vlabel}: schema_version must be "1.1.0", got {vdoc.get("schema_version")!r}')
+  # review_date must be a valid ISO date
+  if 'review_date' in vdoc and not date(vdoc['review_date']):
+   errors.append(f'{vlabel}: review_date {vdoc["review_date"]!r} is not a valid ISO date')
   # status enum
   vstatus=vdoc.get('status')
   if vstatus is not None and vstatus not in VALIDATION_STATUS_ENUM:
