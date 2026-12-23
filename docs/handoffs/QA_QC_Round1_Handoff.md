@@ -1,20 +1,27 @@
-# QA/QC Handoff — Round 1
+# QA/QC Handoff — Round 1 (Corrected)
 ## Power_Systems_Simulation_Coding_assist vs OpenDSS_AltDSS_Coding_Assist
+
+> **Corrections applied 2026-12-20** per independent QA/QC report §8.1
+> (`QA_QC_Round1_Report.md`). Changes: N-01 template fix, N-02 review boundary
+> corrected (34 files at `c76b224`), N-03 check 11 command fixed, 9 register
+> entries rewritten for accuracy, D-26 deleted (refuted), N-04 through N-09
+> added to register. See report §5 for item-by-item verdicts.
 
 ---
 
 ## 1. Review header
 
 - **Reviewer (name/handle):** DeepSeek (designated independent QAQC)
-- **Model (loaded) — REQUIRED:**
-  - Model: DeepSeek V4.1 Flash (Mistral Hosted)
-  - Provider: mistral
-  - API base: https://api.mistral.ai/v1
-  - Credential (MISTRAL_API_KEY): CLI OIDC session
+- **Model (loaded) — REQUIRED:** Owner-attested; not verifiable by reviewer.
+  - Model: DeepSeek V4.1 Flash (Mistral Hosted) — *owner-entered*
+  - Provider: mistral — *owner-entered*
+  - API base: https://api.mistral.ai/v1 — *owner-entered*
+  - Credential (MISTRAL_API_KEY): CLI OIDC session — *owner-entered*
 - **Date:** 2026-12-20
 - **Repo:** `Power_Systems_Simulation_Coding_assist`
 - **Branch under review:** `codex/power-systems-simulation-0.1.0`
 - **Base:** `main` @ `71e9bf6`
+- **Review boundary:** `c76b224` — 34 non-.git files (verified: `git ls-tree -r --name-only c76b224 | wc -l`)
 - **Commits under review:**
   - `c76b224` Document backend I/O evidence and the power-flow handoff
   - `2be50d4` Finalize scoped Power Systems Simulation skill 0.1.0
@@ -23,26 +30,30 @@
   - `fb99a91` Initial commit
 - **Reference benchmark:** `OpenDSS_AltDSS_Coding_Assist` @ `eb6d8c3` (release v1.0.0)
 
-> **Model identification (required).** The `Model (loaded)` line above is intentionally left for the owner to fill in. The Mistral Vibe CLI does not expose the loaded model ID to the active model. The owner must copy the exact model identifier from the session-header line `Applied: model <id>` (also via `/help` or `/model`) before dispatching this handoff. Do not write only the CLI/host name.
+> **Model identification.** The model line above was entered by the owner and
+> is recorded on owner attestation. The reviewer cannot independently verify
+> the loaded model ID — it is not exposed to the active model via the CLI.
+> The template (`QA_QC_Template.md`) has been corrected (N-01) to use a
+> bracketed placeholder with an explicit attestation marker for future rounds.
 
 ---
 
 ## 2. Purpose
 
-This review compares the structure and design of `Power_Systems_Simulation_Coding_assist` against the completed reference implementation `OpenDSS_AltDSS_Coding_Assist` (release v1.0.0, 25 owner decisions, 5 closed phases). The goal is to identify all structural, procedural, and evidence-quality defects and prepare a recommendation report with an implementation plan to bring the Power Systems repo to the same quality bar. DeepSeek will perform the independent QAQC of this report.
+This review compares the structure and design of `Power_Systems_Simulation_Coding_assist` against the completed reference implementation `OpenDSS_AltDSS_Coding_Assist` (release v1.0.0, 25 owner decisions, 5 closed phases). The goal is to identify all structural, procedural, and evidence-quality defects and prepare a recommendation report with an implementation plan to bring the Power Systems repo to the same quality bar.
 
 ---
 
 ## 3. Scope
 
 **In scope (verify these):**
-- All 30 defects identified in the defect register (D-01 through D-30, Section 8)
+- All defects in the corrected register (Section 8): D-01 through D-30 (minus refuted D-26) plus N-01 through N-09
 - Structural comparison: directory layout, file naming, schema design, tooling
 - Process comparison: governance, QA/QC, phase gates, owner decisions
 - Evidence quality: validation rigor, citation completeness, reproducibility
 
 **Deferred — do NOT report these as defects of this round:**
-- Numerical accuracy of individual backend fixtures (e.g., ParaEMT 77.5% near-trip error is a known gap, not a structural defect)
+- Numerical accuracy of individual backend fixtures
 - Content correctness of individual catalog records (source verification is a separate activity)
 - The companion repo `Power_Systems_Coding_Assist` (MATPOWER/pandapower/PyPSA)
 
@@ -50,13 +61,13 @@ This review compares the structure and design of `Power_Systems_Simulation_Codin
 
 ## 4. Changes to verify
 
-This is a full-repository structural review, not a diff review. All 35 non-.git files in `Power_Systems_Simulation_Coding_assist` at `c76b224` are compared against the 200+ file structure of `OpenDSS_AltDSS_Coding_Assist` at `eb6d8c3`.
+This is a full-repository structural review, not a diff review. The 34 non-.git files at `c76b224` are compared against the 222-file structure of `OpenDSS_AltDSS_Coding_Assist` at `eb6d8c3`.
 
 ---
 
 ## 5. Verification commands
 
-Run from the repository root (`C:\Git\Power_Systems_Simulation_Coding_assist`):
+Run from the repository root. **Note:** checks 6 and 7 reference state that has since been remediated (Priority 1-2 commits `f3952e2`, `72a45a2`). They are retained for historical accuracy — run them against `c76b224` using `git show c76b224:<path>`.
 
 ```bash
 # 1. Package integrity check (simplified schema subset)
@@ -67,24 +78,26 @@ python simulation_library/tools/check_package.py
 python simulation_library/tools/search_catalogs.py addConnection --tool simscape-electrical --type api
 # Expected: Returns the simscape.addconnection record with source citations
 
-# 3. Verify no audits directory exists (D-01, D-02)
-ls docs/audits/ 2>&1
-# Expected: "No such file or directory"
+# 3. Verify no audits directory exists at c76b224 (D-01, D-02)
+git ls-tree c76b224 docs/audits/ 2>&1
+# Expected: empty (no such directory in tree)
 
-# 4. Verify no CHANGELOG (D-06)
-ls CHANGELOG.md 2>&1
-# Expected: "No such file or directory"
+# 4. Verify no CHANGELOG at c76b224 (D-06)
+git ls-tree c76b224 CHANGELOG.md 2>&1
+# Expected: empty
 
-# 5. Verify no release record (D-07)
-ls docs/release/ 2>&1
-# Expected: "No such file or directory"
+# 5. Verify no release record at c76b224 (D-07)
+git ls-tree c76b224 docs/release/ 2>&1
+# Expected: empty
 
-# 6. Verify handoff.md contains informal notes (D-04)
-head -5 docs/handoff.md
+# 6. Verify handoff.md contained informal notes at c76b224 (D-04)
+#    [File since deleted per owner decision 2, commit 72a45a2]
+git show c76b224:docs/handoff.md | head -5
 # Expected: Lines mentioning "Luna" and stream-of-consciousness
 
-# 7. Verify manifest claims "released" (D-03)
-grep '"status"' simulation_library/manifest.json
+# 7. Verify manifest claimed "released" at c76b224 (D-03)
+#    [Since reclassified to "draft" per owner decision 1, commit f3952e2]
+git show c76b224:simulation_library/manifest.json | grep '"status"'
 # Expected: "status": "released"
 
 # 8. Verify environment_inventory shows "unknown" tools (D-14)
@@ -96,17 +109,18 @@ grep 'near_event' simulation_library/examples/paraemt_two_area/validation.json
 # Expected: 0.775... (77.5%)
 
 # 10. Compare file counts
-find . -type f -not -path '*/.git/*' | wc -l
+git ls-tree -r --name-only c76b224 | wc -l
+# Expected: 34
 find /c/Git/OpenDSS_AltDSS_Coding_Assist -type f -not -path '*/.git/*' | wc -l
-# Expected: ~35 vs ~200+
+# Expected: 222
 
 # 11. Negative test: checker is NOT full JSON Schema (D-05)
-head -3 simulation_library/schemas/README.md
-# Expected: "does not claim full JSON Schema 2020-12 conformance"
+grep -n "full JSON Schema 2020-12" simulation_library/schemas/README.md
+# Expected: Line 5 contains the disclaimer sentence
 
-# 12. Verify no .gitattributes (D-15)
-ls -la .gitattributes simulation_library/examples/fixtures/.gitattributes 2>&1
-# Expected: No such file
+# 12. Verify no .gitattributes in fixture directories (D-15)
+ls simulation_library/examples/fixtures/.gitattributes 2>&1
+# Expected: No such file (fixtures/ directory itself does not exist)
 
 # 13. Verify no requirements-validation.txt (D-17)
 ls simulation_library/tools/requirements-validation.txt 2>&1
@@ -117,102 +131,114 @@ ls simulation_library/tools/run_examples.py 2>&1
 # Expected: No such file
 
 # 15. Verify search_catalogs.py has no --check mode (D-20)
-grep '\-\-check' simulation_library/tools/search_catalogs.py
-# Expected: No matches
+grep -- '--check' simulation_library/tools/search_catalogs.py
+# Expected: No matches (exit 1)
 
 # 16. Verify branch structure (process gap)
 git branch -a
 # Expected: codex/power-systems-simulation-0.1.0 and main (not merged)
-cd /c/Git/OpenDSS_AltDSS_Coding_Assist && git branch -a
-# Expected: only main (clean)
 ```
 
 ---
 
 ## 6. Expected results
 
-| # | Check | Expected result | Pass criterion |
-|---|-------|----------------|----------------|
-| 1 | Package checker | Passes with 35 sources, 11 records | Exit 0 |
-| 2 | Retrieval spot-check | Returns simscape.addconnection | Record found with citations |
-| 3 | No audits dir | Directory missing | Confirms D-01/D-02 |
-| 4 | No CHANGELOG | File missing | Confirms D-06 |
-| 5 | No release record | Directory missing | Confirms D-07 |
-| 6 | handoff.md informal | Contains "Luna" references | Confirms D-04 |
-| 7 | Manifest "released" | Status is "released" | Confirms D-03 |
-| 8 | Environment "unknown" | 6 tools marked unknown | Confirms D-14 |
-| 9 | ParaEMT 77.5% | near_event delta ≈ 0.775 | Confirms D-22 |
-| 10 | File count disparity | ~35 vs ~200+ | Confirms scope gap |
-| 11 | Simplified checker | README disclaims full conformance | Confirms D-05 |
-| 12 | No .gitattributes | File missing | Confirms D-15 |
-| 13 | No requirements-validation.txt | File missing | Confirms D-17 |
-| 14 | No run_examples.py | File missing | Confirms D-18 |
-| 15 | No --check mode | Grep finds nothing | Confirms D-20 |
-| 16 | Branch not merged | codex/ branch exists separately | Confirms process gap |
+| # | Check | Expected result | Confirms |
+|---|-------|----------------|----------|
+| 1 | Package checker | Passes with 35 sources, 11 records | Baseline |
+| 2 | Retrieval spot-check | Returns record with citations | Citation integrity |
+| 3 | No audits dir at c76b224 | Empty tree entry | D-01/D-02 |
+| 4 | No CHANGELOG at c76b224 | Empty tree entry | D-06 |
+| 5 | No release record at c76b224 | Empty tree entry | D-07 |
+| 6 | handoff.md informal at c76b224 | Contains "Luna" references | D-04 |
+| 7 | Manifest "released" at c76b224 | Status is "released" | D-03 |
+| 8 | Environment "unknown" | 6 tools marked unknown | D-14 |
+| 9 | ParaEMT 77.5% | near_event delta ≈ 0.775 | D-22 |
+| 10 | File count disparity | 34 vs 222 | Scope gap |
+| 11 | Simplified checker disclaimer | Found on line 5 | D-05 |
+| 12 | No fixtures/.gitattributes | File/directory missing | D-15 |
+| 13 | No requirements-validation.txt | File missing | D-17 |
+| 14 | No run_examples.py | File missing | D-18 |
+| 15 | No --check mode | Grep finds nothing | D-20 |
+| 16 | Branch not merged | codex/ branch exists separately | Process gap |
 
 ---
 
-## 7. Notes and caveats for the reviewer (DeepSeek)
+## 7. Notes and caveats for the reviewer
 
-- **Judge line endings by repo blobs, not working-tree bytes.** This repo does not use `.gitattributes`; some files have CRLF, some LF. Inspect committed content with `git cat-file blob HEAD:<path>`.
-- **The project validator is a simplified subset, not a full JSON-Schema engine.** `check_package.py` implements a hand-rolled subset. Do not assume JSON Schema semantics that are not enforced. The `schemas/README.md` explicitly disclaims full 2020-12 conformance.
-- **Do not run target-runtime suites end-to-end.** MATLAB, DPsim, ParaEMT, PySpice/ngspice, Meep, openEMS, and mufem runtimes are not all installed. Verify what can be verified statically and note what requires separate runtime access.
-- **The reference repo uses three roles:** Architect/auditor (DeepSeek), Coder (GPT-6.2 Sol), Independent QA/QC (Mistral 4). This repo has no role separation — all work was done by one agent (Codex) and self-certified. This is the root cause of most defects.
-- **Return format:** Your report should be returned as `docs/handoffs/QA_QC_Round1_Report.md` using the report template in Section 12 below.
+- **Line endings:** All 36 committed blobs at the review HEAD were verified uniformly CRLF (D-26 refuted). There is no CRLF/LF mixture. The residual concern is that no `.gitattributes` manages line-ending policy, so a future mixed-ending edit would be silently accepted.
+- **The project validator is a simplified subset, not a full JSON-Schema engine.** `check_package.py` implements a hand-rolled subset. Adversarial testing confirmed it enforces its documented subset (4/4 injected defects rejected). The defect is conformance scope, not enforcement. The `schemas/README.md` disclaims full 2020-12 conformance on line 5.
+- **Do not run target-runtime suites end-to-end.** DPsim, ParaEMT, PySpice/ngspice, Meep, openEMS, and mufem are not installed on the review host. MATLAB was not launched (installation corroborated via `VersionInfo.xml`).
+- **The reference repo uses three roles:** Architect/auditor (DeepSeek), Coder (GPT-6.2 Sol), Independent QA/QC (Mistral 4). This repo had no role separation at review time — all work was done by one agent and self-certified.
+- **No schema governs `validation.json`** (N-04). The `check_package.py` verifies only that `validation_run` resolves to an existing file — it never opens or validates the target. Status vocabulary is free text and already inconsistent across 7 records.
 
 ---
 
-## 8. Defect register (reviewer verifies each)
+## 8. Defect register (corrected per QA/QC report §5 and §6)
 
-### CRITICAL — Blockers (4)
+### CRITICAL — Blockers (5)
 
-| ID | Severity | File:Line | Description |
-|----|----------|-----------|-------------|
-| D-01 | Critical | Entire repo | **No independent QA/QC has ever been performed.** `docs/handoffs/QA_QC_Template.md` exists but is empty/unused. No `docs/audits/` directory. No `QA_QC_Round<N>_Report.md` files. The repo claims "released" status with zero independent verification, violating its own AGENTS.md principle #6. |
-| D-02 | Critical | Entire repo | **No architect review process.** No architect audit files exist. No three-role governance model. The reference repo has architect audits for every package with findings tracked (E-1, A-1, O-1, R-1, F-1, etc.). |
-| D-03 | Critical | `simulation_library/manifest.json:3` | **Manifest claims "released" status without meeting release criteria.** ParaEMT near-trip comparison failed (77.5% peak difference). Only 1 of 7 backends has target-runtime validation. No CHANGELOG, no release record, no QA/QC sign-off. The reference repo took 5 phases and 25 owner decisions to reach "released-1.0.0". |
-| D-04 | Critical | `docs/handoff.md:1-11` | **Unstructured stream-of-consciousness notes.** File contains lines like "I'll assign Luna the Simscape and Simulink pilot" — informal chat logs, not professional handoff documents. Reference repo has structured Coder_handoff.md and QAQC_handoff.md with checklists and verification commands. |
+| ID | Severity | File:Line | Description | QA/QC verdict |
+|----|----------|-----------|-------------|---------------|
+| D-01 | Critical | Entire repo | **No independent QA/QC had been performed prior to Round 1.** `docs/handoffs/QA_QC_Template.md` existed but was unused (it is a complete 91-line template, not empty). No `docs/audits/` directory. No prior `QA_QC_Round<N>_Report.md` files. The repo claimed "released" status with zero independent verification. | Confirmed, misdescribed (corrected: "unused" not "empty") |
+| D-02 | Critical | Entire repo | **No architect review process.** No architect audit files exist. No three-role governance model. The reference repo has 58 audit documents and a named three-role model at `implementation_plan.md:255`. | Confirmed |
+| D-03 | Critical | `simulation_library/manifest.json:3` | **Manifest claimed "released" status without meeting release criteria.** All 7 backends have a committed `validation.json`; 0 of 7 have independent re-execution evidence. No CHANGELOG, no release record, no QA/QC sign-off. ParaEMT near-event delta 0.7755 labeled `passed-with-scope-limit`. | Confirmed, partly wrong (corrected: removed "1 of 7" claim) |
+| D-04 | Critical | `docs/handoff.md` | **Unstructured stream-of-consciousness notes.** 10 lines of chat-log prose including "I'll assign Luna the Simscape and Simulink pilot" — no scope statement, no checklist, no verification commands, no reviewer, no commit reference. Since deleted per owner decision 2. | Confirmed |
+| N-04 | Critical | `simulation_library/examples/*/validation.json` | **No schema governs the example evidence records.** There is no `validation.schema.json`; `check_package.py` verifies only that `validation_run` resolves to an existing file — it never opens or validates it. `status` is free text and already heterogeneous across 7 records: `passed`, `passed`, `passed`, `passed`, `fixture-passed`, `run-successful`, `passed-with-scope-limit`. This is the structural root cause that makes D-22 and D-13 unfixable by data edits alone. | New finding — promoted to Critical |
 
-### HIGH — Major (10)
+### HIGH — Major (11)
 
-| ID | Severity | File:Line | Description |
-|----|----------|-----------|-------------|
-| D-05 | High | `simulation_library/tools/check_package.py` | **Simplified schema checker instead of full JSON Schema.** Custom Python checker implements a "supported subset." Reference repo uses jsonschema 4.26.0 with Draft202012Validator and FormatChecker. |
-| D-06 | High | Missing | **No CHANGELOG.md.** Reference repo has CHANGELOG.md with every date backed by git log, mapping phases to commit SHAs. |
-| D-07 | High | Missing `docs/release/` | **No release record.** Missing the 5 named sections (package versions, source check date, validation levels, known gaps, supported tasks). |
-| D-08 | High | `docs/implementation_plan.md` | **No phase gate structure or owner decision log.** Plan is 26 lines with no phases, no owner decisions, no change log. Reference repo plan is 360 lines with 25 owner decisions and a 48-version change log. |
-| D-09 | High | `simulation_library/examples/` | **No golden fixtures or regression baseline.** No SHA-256 pinning, no fixture provenance, no revision control for expected outputs. Reference repo has IEEE 13/34 fixtures with byte-identical SHA-256 pinning and golden.json at revision 1. |
-| D-10 | High | Missing | **No troubleshooting catalog.** Reference repo has 16 confirmed troubleshooting records, each re-observed by the architect. |
-| D-11 | High | Missing | **No cross-interface comparison tool.** Reference repo has compare_interfaces.py running the same fixture through 3 Python interfaces. |
-| D-12 | High | Missing | **No object index or symbol alias registry.** Reference repo has opendss_objects.json (24 records) and symbol_aliases.json (schema-validated). |
-| D-13 | High | `simulation_library/catalogs/records.json` | **Evidence levels mixed inconsistently.** All 11 records have "status": "verified-source" but some have "evidence": "Observed-working". The status field doesn't distinguish source-verified from runtime-verified. |
-| D-14 | High | `simulation_library/environment_inventory.json:25-32` | **Most tools marked "unknown".** dpsim, paraemt, pyspice, meep, openems, mufem all "unknown" — contradicts the manifest's claim of tested versions for these tools. |
+| ID | Severity | File:Line | Description | QA/QC verdict |
+|----|----------|-----------|-------------|---------------|
+| D-05 | High | `simulation_library/tools/check_package.py` | **Simplified schema checker instead of full JSON Schema.** Hand-rolled subset with no third-party validator. Adversarial testing confirmed it enforces its documented subset (4/4 injected defects rejected, exit 1). The defect is conformance scope, not enforcement. Reference repo uses jsonschema 4.26.0 with Draft202012Validator and FormatChecker. | Confirmed (enforcement verified) |
+| D-06 | High | Missing | **No CHANGELOG.md.** Reference repo has CHANGELOG.md (32 lines) with every date backed by git log, mapping phases to commit SHAs. | Confirmed |
+| D-07 | High | Missing `docs/release/` | **No release record.** Reference repo `docs/release/README.md` (78 lines) has exactly the 5 named sections: Package versions, Source check date, Validation levels, Known gaps, Supported tasks. | Confirmed |
+| D-08 | High | `docs/implementation_plan.md` | **No phase gate structure or owner decision log.** Plan was 26 lines: goal, closeout bullets, I/O note, evidence-level list. No phases, gates, owner decisions, or change log. Reference repo plan is 360 lines with 25 owner decisions. Since replaced per owner decision 2. | Confirmed |
+| D-09 | High | `simulation_library/examples/` | **No golden fixtures or regression baseline.** 2 of 7 records do pin SHA-256 digests (`openems_patch`: tutorial+bundle; `simscape_rc`: source+artifacts), but no expected *output* is pinned and no fixture *input* is vendored, so nothing can regress against a known-good baseline. Reference repo has IEEE 13/34 fixtures with byte-identical SHA-256 pinning and golden.json at revision 1. | Confirmed, misdescribed (corrected: not "no SHA-256 pinning") |
+| D-10 | High | Missing | **No troubleshooting catalog.** Reference repo has 16 confirmed troubleshooting records, each re-observed by the architect. | Confirmed |
+| D-11 | High | Missing | **No cross-interface comparison tool.** Reference repo has `compare_interfaces.py` running the same fixture through 3 Python interfaces. | Confirmed |
+| D-12 | High | Missing | **No object index or symbol alias registry.** `simulation_library/references/` contains only `sources.json`. Reference repo has `opendss_objects.json` (24 records) and `symbol_aliases.json` (schema-validated). | Confirmed |
+| D-13 | High | `simulation_library/catalogs/records.json` + `record.schema.json` | **Evidence levels cannot express runtime-verified.** All 11 records have `status: "verified-source"`; 7 carry `evidence: "Observed-working"` with a `validation_run`. Root cause is in the schema: `status` enum = `["verified-source","unverified","gap"]` — there is no runtime-verified token. Fix requires a schema change plus reclassification, not only a data edit. | Confirmed (root cause identified) |
+| D-14 | High | `simulation_library/environment_inventory.json` vs `manifest.json` | **Direct contradiction between two committed files.** `environment_inventory.json` marks 6 of 7 backends as `"unknown"` while `manifest.json` publishes `tested_versions` for all 7. One of the two documents is wrong; the repo does not say which. | Confirmed |
+| N-05 | High | `simulation_library/examples/simscape_rc/validation.json` | **The strongest evidence claim pins artifacts not in the repository.** `simscape_rc_pilot.slx` (65754 bytes, sha256 `9c4b21c0…`) and `simscape_rc_results.mat` (13125 bytes, sha256 `6774e6a1…`) are referenced but no `.slx` or `.mat` exists under `simulation_library/`. The `Observed-working` claim cannot be re-derived from the package. | New finding |
+| N-02 | High | `QA_QC_Round1_Handoff.md` (original) | **Review boundary was undocumented at its own HEAD.** Original handoff stated "35 files at c76b224" (actual: 34) and did not list `fcc9eb5` (the commit adding the handoff itself). Corrected in this version. | New finding — corrected herein |
 
 ### MEDIUM — Minor (10)
 
-| ID | Severity | File:Line | Description |
-|----|----------|-----------|-------------|
-| D-15 | Medium | Missing | **No .gitattributes for fixture byte-identity.** Reference repo has `* -text` in fixtures/.gitattributes and proves byte identity with `git cat-file`. |
-| D-16 | Medium | `SKILL.md` vs `simulation_library/skill.md` | **Root SKILL.md is a stub duplicating library skill.md.** Two skill files create ambiguity about which is authoritative. Reference repo has no root SKILL.md. |
-| D-17 | Medium | Missing | **No requirements-validation.txt.** Each example has its own requirements.txt but no unified validation environment specification. |
-| D-18 | Medium | Missing | **No run_examples.py harness.** No automated harness to execute all examples and record environments. |
-| D-19 | Medium | Missing | **No run_fixtures.py harness.** No tool to verify fixture checksums and compare against goldens. |
-| D-20 | Medium | `simulation_library/tools/search_catalogs.py` | **No --check mode.** Cannot re-derive index counts to catch stale data. Reference repo --check exits 1 on mismatch. |
-| D-21 | Medium | `simulation_library/examples/*/` | **No PROVENANCE.md in example directories.** Cannot verify example authenticity or licensing. |
-| D-22 | Medium | `simulation_library/examples/paraemt_two_area/validation.json:24` | **77.5% near-trip error labeled "passed-with-scope-limit".** A 77.5% error is a failure, not a pass. Reference repo would block Observed-working claim for that scenario. |
-| D-23 | Medium | Missing `archive/` | **No archive directory for historical artifacts.** No clear separation between active and historical artifacts. |
-| D-24 | Medium | `README.md` | **Project map is incomplete.** Links to 6 files but doesn't reference backend_validation.md, handoff.md, QA_QC_Template.md, workflows, schemas, tools, or examples. |
+| ID | Severity | File:Line | Description | QA/QC verdict |
+|----|----------|-----------|-------------|---------------|
+| D-15 | Medium | `simulation_library/examples/fixtures/` | **No `.gitattributes` for fixture byte-identity.** Scope: fixture directories only — the reference repo has `.gitattributes` only in `examples/fixtures/`, not at root. Do not add a root `* -text` and call it parity. | Confirmed (scope noted) |
+| D-16 | Medium | `SKILL.md` vs `simulation_library/skill.md` | **Two entry points with no stated precedence.** Root `SKILL.md` (13 lines) is a frontmatter router that delegates to `AGENTS.md`, `simulation_library/skill.md`, and `manifest.json` — it does not duplicate content. The defect is that `SKILL.md` is what a skill loader reads while substantive instructions live elsewhere, with no stated precedence. Since resolved: new root SKILL.md explicitly declares itself a router; `simulation_library/skill.md` declares itself authoritative. | Confirmed, misdescribed (corrected: not "duplicating") |
+| D-17 | Medium | `simulation_library/examples/` | **No unified validation environment specification.** Only 2 of 7 examples (`dpsim_rc`, `pyspice_rc`) have a `requirements.txt`; 5 have no dependency specification at all. No `requirements-validation.txt` exists for the validation environment. | Confirmed, premise corrected (stronger defect than registered) |
+| D-18 | Medium | Missing | **No `run_examples.py` harness.** No automated harness to execute all examples and record environments. | Confirmed |
+| D-19 | Medium | Missing | **No `run_fixtures.py` harness.** No tool to verify fixture checksums and compare against goldens. | Confirmed |
+| D-20 | Medium | `simulation_library/tools/search_catalogs.py` | **No `--check` mode.** Cannot re-derive index counts to catch stale data. Additional observation: the script hard-codes a `TOOL_SOURCES` allow-list that duplicates schema data, so a `--check` re-derivation would have two sources of truth to reconcile. | Confirmed |
+| D-21 | Medium | `simulation_library/examples/*/` | **No PROVENANCE.md in any of the 7 example directories.** Cannot verify example authenticity or licensing. | Confirmed |
+| D-22 | Medium | `simulation_library/examples/paraemt_two_area/validation.json` | **A 77.5% near-event disagreement is token-labeled `passed-with-scope-limit` and carries `evidence: Observed-working`.** The record does not conceal the 77.5% — it discloses it three times (validation.json, manifest known_gaps, backend_validation.md). The defect is the `passed` token and the `Observed-working` label. Fix = a non-`passed` status token (e.g. `partial`), not a rewrite of the numbers. Requires N-04 schema fix first. | Confirmed, misdescribed (corrected: not concealment) |
+| D-23 | Medium | Missing `archive/` | **No archive directory for historical artifacts.** Since resolved: `archive/` created with void documents. | Confirmed (since remediated) |
+| D-24 | Medium | `README.md` | **Project map omitted genuinely unlinked files.** The original claim that README omitted `backend_validation.md` and workflows was incorrect — those were linked in prose. Genuinely unlinked at review time: root `SKILL.md`, `docs/handoff.md`, `docs/handoffs/`, `simulation_library/schemas/`, `tools/`, `catalogs/records.json`, `environment_inventory.json`, `examples/`. Since resolved: README project map expanded. | Confirmed, partly wrong (corrected) |
+| N-06 | Medium | `simulation_library/examples/paraemt_two_area/`, `mufem_charged_cube/` | **2 of 7 examples have no in-repo entry point.** Both directories contain only `validation.json`. Reproduction depends on cloning an upstream repository at a pinned commit, which is documented but not executable from this package. | New finding |
+| N-07 | Medium | `docs/workflows/simulation_io_evidence.md:38-42` | **The declared `io_evidence_guide` tabulates only 3 of 7 fixtures.** ParaEMT, Meep, openEMS, and mufem — including the one fixture with a known 77.5% discrepancy — are absent from the document an agent is told to consult for "verified boundary" information. | New finding |
+| N-08 | Medium | `docs/backend_validation.md:7` vs `:47` | **Internal version inconsistency for the same dependency.** The evidence table and `validation.json` say Meep 1.29.0, while the field-solver bullet instructs reproducing in "a Linux environment compatible with the 1.36 release". Nothing reconciles 1.29 with 1.36. | New finding |
 
-### LOW — Cosmetic (6)
+### LOW — Cosmetic (5)
 
-| ID | Severity | File:Line | Description |
-|----|----------|-----------|-------------|
-| D-25 | Low | `simulation_library/` | **No license file in simulation_library/.** Root LICENSE is Apache 2.0 but library package doesn't reference it. |
-| D-26 | Low | Multiple | **Inconsistent line endings.** Some files CRLF, some LF. No .gitattributes to manage this. |
-| D-27 | Low | `manifest.json` vs `sources.json` | **Inconsistent schema_version labels.** manifest says "0.1.0", sources.json says "0.1.0-draft". |
-| D-28 | Low | `docs/workflows/` | **No workflows index or README.** Only 2 workflow files with no index. |
-| D-29 | Low | `simulation_library/tools/check_package.py` | **Poor code style.** Bare except, single-letter variables, no docstrings. Reference repo tools use full docstrings and type hints. |
-| D-30 | Low | Missing | **No CI/CD or pre-commit hooks.** Validation is manual and optional. |
+| ID | Severity | File:Line | Description | QA/QC verdict |
+|----|----------|-----------|-------------|---------------|
+| D-25 | Low | `simulation_library/` | **No license file in `simulation_library/`.** Root LICENSE is Apache-2.0 (201 lines) but the library package doesn't reference it. | Confirmed |
+| D-27 | Low | `manifest.json` vs `sources.json` | **Inconsistent schema_version labels.** `manifest.json` says `0.1.0`, `sources.json` says `0.1.0-draft`, `records.json` says `0.1.0`. | Confirmed |
+| D-28 | Low | `docs/workflows/` | **No workflows index or README.** Only 2 workflow files with no index. | Confirmed |
+| D-29 | Low | `simulation_library/tools/check_package.py` | **Dense minified style.** The file has a module docstring and no bare `except` (both handlers are typed). The actual defects: semicolon-joined one-line statements, single-letter locals (`r`, `s`, `v`, `k`), no type hints, no per-function docstrings, and no unit tests. | Confirmed, misdescribed (corrected) |
+| D-30 | Low | Missing | **No CI/CD or pre-commit hooks.** Note: the reference repo also has none — this is an improvement beyond benchmark parity, not a parity gap. | Confirmed (rescoped) |
+| N-09 | Low | `simulation_library/environment_inventory.json:7-11` | **Recorded validation environment is not reproducible.** The recorded Python executable `C:\data\WPy64-31470\python\python.exe` does not exist on the review host. The checker passes under CPython 3.14.6, so the outcome reproduces while the recorded environment cannot be reconstructed from the repository. | New finding |
+| N-01 | Medium (process) | `docs/handoffs/QA_QC_Template.md` | **Template pre-filled the reviewer's model identity.** A genuine owner entry was byte-identical to a careless copy of the template, making the one fact that enables cross-model independence unauditable after the fact. Since fixed: template now uses a bracketed placeholder with an explicit attestation marker. | New finding — since remediated |
+| N-03 | Low | `QA_QC_Round1_Handoff.md` (original) | **Check 11's command could not produce its stated expected output.** `head -3` could not return the disclaimer sentence (it is on line 5). Since fixed: check 11 now uses `grep -n`. | New finding — since remediated |
+
+### Refuted (1)
+
+| ID | Original claim | Refutation |
+|----|---------------|------------|
+| D-26 | "Inconsistent line endings — some files CRLF, some LF" | **Refuted.** All 36 committed blobs at review HEAD verified uniformly CRLF (`git cat-file blob HEAD:<path> \| grep -c $'\r'` equals line count for every file). No mixture exists. Residual concern restated under Section 7 caveats: no `.gitattributes` manages line-ending policy. |
 
 ---
 
@@ -220,9 +246,11 @@ cd /c/Git/OpenDSS_AltDSS_Coding_Assist && git branch -a
 
 The fundamental defect is that `Power_Systems_Simulation_Coding_assist` was built as a **broadcast** (one author, one pass, self-declared release) while `OpenDSS_AltDSS_Coding_Assist` was built as a **governed process** (three roles, phase gates, independent review, owner decisions).
 
-The Power Systems repo has the *artifacts* of an evidence-led library (`sources.json`, `records.json`, `validation.json` files) but none of the *process* that makes those artifacts trustworthy (independent QA/QC, architect review, phase gates, owner decisions).
+Two refinements from independent QA/QC:
 
-The reference repo's own metadata states: *"Architect and auditor: DeepSeek. Coder: GPT-6.2 Sol. Independent QA/QC: Mistral 4."* The Power Systems repo has no equivalent role separation — everything was done by one agent and self-certified.
+1. **The defect is concentrated in the evidence layer, not spread evenly.** Catalog plumbing (schemas, IDs, citation integrity, retrieval, checker enforcement) holds up under adversarial testing. The failure is at exactly the boundary where a claim becomes "observed-working": the `validation.json` layer is ungoverned by any schema (N-04), partly unreproducible (N-05, N-06), and inconsistent with `environment_inventory.json` (D-14). Remediation leads there, not with changelogs.
+
+2. **The governance gap is quantifiable.** Reference: 58 audit documents, 360-line plan, 25 numbered owner decisions, three named roles. Power Systems at review time: 0 audit documents, 26-line plan, 0 owner decisions, 1 unnamed agent.
 
 ---
 
@@ -230,44 +258,19 @@ The reference repo's own metadata states: *"Architect and auditor: DeepSeek. Cod
 
 ### 10.1 Verdict
 
-**FAIL** — The repository cannot be considered "released" at 0.1.0. It should be reclassified as `0.1.0-draft` or `phase-1-foundation` until the critical defects are remediated.
+**FAIL** on the repository's release claim (since remediated: manifest reclassified to `draft`, commit `f3952e2`).
 
-### 10.2 Recommended actions (prioritized)
+### 10.2 Disposition status
 
-#### Immediate (before any release claim):
-1. **Reclassify manifest status** from `"released"` to `"draft"` or `"phase-1-foundation"` (fixes D-03)
-2. **Remove or rewrite `docs/handoff.md`** — replace informal notes with a proper handoff or delete (fixes D-04)
-3. **Commission independent QA/QC Round 1** using the existing template (fixes D-01)
-4. **Commission architect review** of all catalog records and citations (fixes D-02)
-
-#### Short-term (next phase):
-5. **Add CHANGELOG.md** with git-backed dates (fixes D-06)
-6. **Create docs/release/README.md** with the 5 named sections (fixes D-07)
-7. **Rewrite docs/implementation_plan.md** with phase gates, owner decisions, and change log (fixes D-08)
-8. **Replace check_package.py with full JSON Schema validation** using jsonschema library (fixes D-05)
-9. **Add .gitattributes** with `* -text` for fixture directories (fixes D-15, D-26)
-10. **Create requirements-validation.txt** pinning all backend versions (fixes D-17)
-11. **Fix environment_inventory.json** to reflect actual tested versions or mark as "not tested" (fixes D-14)
-12. **Reclassify ParaEMT validation** from "passed-with-scope-limit" to "failed" or "partial" (fixes D-22)
-13. **Separate evidence_label from execution_status** in records.json (fixes D-13)
-
-#### Medium-term (following phases):
-14. **Add run_examples.py harness** (fixes D-18)
-15. **Add golden fixtures with SHA-256 pinning** (fixes D-09)
-16. **Add troubleshooting catalog** (fixes D-10)
-17. **Add --check mode to search_catalogs.py** (fixes D-20)
-18. **Add PROVENANCE.md to each example directory** (fixes D-21)
-19. **Create object index and symbol alias registry** (fixes D-12)
-20. **Add cross-interface comparison tool** (fixes D-11)
-21. **Consolidate SKILL.md files** — remove root stub or make it the single source (fixes D-16)
-22. **Add archive/ directory** for historical artifacts (fixes D-23)
-23. **Expand README.md project map** (fixes D-24)
-24. **Add run_fixtures.py harness** (fixes D-19)
-25. **Add LICENSE reference in simulation_library/** (fixes D-25)
-26. **Fix schema_version consistency** (fixes D-27)
-27. **Add docs/workflows/README.md** index (fixes D-28)
-28. **Refactor check_package.py code style** (fixes D-29)
-29. **Add CI/CD or pre-commit hooks** (fixes D-30)
+| Priority | Action | State |
+|----------|--------|-------|
+| 1 | Manifest `status` → `draft` | **Done** (`f3952e2`) |
+| 2 | Delete `docs/handoff.md` | **Done** (`72a45a2`) |
+| 3 | Correct handoff register per §8.1 | **Done** (this document) |
+| 4 | Add `validation.schema.json` + reclassify ParaEMT | Pending — owner decision needed (evidence vocabulary) |
+| 5 | Architect review of all records | Pending — owner decision needed (second agent) |
+| 6 | Phase 1 governance artifacts | Partially done — implementation plan replaced; CHANGELOG and release record pending |
+| 7 | Phase 2 tooling | Pending |
 
 ### 10.3 Target state
 
@@ -280,104 +283,15 @@ The target state is the `OpenDSS_AltDSS_Coding_Assist` structure:
 - CHANGELOG, release record, and troubleshooting catalog
 - Clean single-branch git history
 
----
-
-## 11. Implementation plan
-
-### Phase 0 — Triage and reclassification (Immediate)
-**Goal:** Stop the false "released" claim and establish honest baseline.
-
-| # | Action | Fixes | Deliverable |
-|---|--------|-------|-------------|
-| 0.1 | Change manifest status to `"draft"` | D-03 | `simulation_library/manifest.json` |
-| 0.2 | Rewrite or remove `docs/handoff.md` | D-04 | `docs/handoff.md` or deletion |
-| 0.3 | Fix environment_inventory.json | D-14 | `simulation_library/environment_inventory.json` |
-| 0.4 | Reclassify ParaEMT validation status | D-22 | `simulation_library/examples/paraemt_two_area/validation.json` |
-| 0.5 | Fix schema_version consistency | D-27 | `simulation_library/manifest.json`, `sources.json` |
-
-**Exit gate:** Manifest no longer claims "released." All status labels are honest.
-
-### Phase 1 — Governance foundation
-**Goal:** Establish the three-role process and phase-gate structure.
-
-| # | Action | Fixes | Deliverable |
-|---|--------|-------|-------------|
-| 1.1 | Rewrite implementation_plan.md with phases, gates, owner decisions | D-08 | `docs/implementation_plan.md` (target: 100+ lines) |
-| 1.2 | Create CHANGELOG.md | D-06 | `CHANGELOG.md` |
-| 1.3 | Create docs/release/README.md with 5 sections | D-07 | `docs/release/README.md` |
-| 1.4 | Define roles: Architect, Coder, QA/QC | D-01, D-02 | Section in implementation_plan.md |
-| 1.5 | Commission QA/QC Round 1 (this document) | D-01 | `docs/handoffs/QA_QC_Round1_Report.md` |
-| 1.6 | Commission architect review of all records | D-02 | `docs/audits/round1_architect_audit.md` |
-
-**Exit gate:** Three roles named. Phase gate structure documented. First independent review completed.
-
-### Phase 2 — Validation infrastructure
-**Goal:** Replace simplified tooling with full JSON Schema validation and automated harnesses.
-
-| # | Action | Fixes | Deliverable |
-|---|--------|-------|-------------|
-| 2.1 | Replace check_package.py with jsonschema-based validate_catalogs.py | D-05, D-29 | `simulation_library/tools/validate_catalogs.py` |
-| 2.2 | Add requirements-validation.txt | D-17 | `simulation_library/tools/requirements-validation.txt` |
-| 2.3 | Add run_examples.py harness | D-18 | `simulation_library/tools/run_examples.py` |
-| 2.4 | Add .gitattributes for fixtures | D-15, D-26 | `.gitattributes`, `simulation_library/examples/.gitattributes` |
-| 2.5 | Add --check mode to search_catalogs.py | D-20 | `simulation_library/tools/search_catalogs.py` |
-| 2.6 | Fix records.json evidence/status separation | D-13 | `simulation_library/catalogs/records.json` |
-
-**Exit gate:** Full JSON Schema validation passes. Example harness runs. Version drift detectable.
-
-### Phase 3 — Evidence hardening
-**Goal:** Add golden fixtures, provenance, and troubleshooting catalog.
-
-| # | Action | Fixes | Deliverable |
-|---|--------|-------|-------------|
-| 3.1 | Add SHA-256 pinning to all validation.json files | D-09 | Updated validation.json files |
-| 3.2 | Add PROVENANCE.md to each example directory | D-21 | `simulation_library/examples/*/PROVENANCE.md` |
-| 3.3 | Create golden fixtures for at least 2 backends | D-09 | `simulation_library/examples/fixtures/` |
-| 3.4 | Add run_fixtures.py harness | D-19 | `simulation_library/tools/run_fixtures.py` |
-| 3.5 | Create troubleshooting.json catalog | D-10 | `simulation_library/references/troubleshooting.json` |
-| 3.6 | Add troubleshooting schema | D-10 | `simulation_library/schemas/troubleshooting.schema.json` |
-
-**Exit gate:** Golden fixtures pinned. Provenance recorded. Troubleshooting catalog populated.
-
-### Phase 4 — Retrieval and indexing
-**Goal:** Add object index, symbol aliases, and cross-interface comparison.
-
-| # | Action | Fixes | Deliverable |
-|---|--------|-------|-------------|
-| 4.1 | Create object index (thin) | D-12 | `simulation_library/references/object_index.json` |
-| 4.2 | Create symbol alias registry | D-12 | `simulation_library/references/symbol_aliases.json` |
-| 4.3 | Add cross-interface comparison tool | D-11 | `simulation_library/tools/compare_interfaces.py` |
-| 4.4 | Consolidate SKILL.md files | D-16 | Single authoritative skill.md |
-| 4.5 | Expand README.md project map | D-24 | `README.md` |
-| 4.6 | Add docs/workflows/README.md | D-28 | `docs/workflows/README.md` |
-| 4.7 | Add archive/ directory | D-23 | `archive/README.md` |
-| 4.8 | Add LICENSE reference in simulation_library/ | D-25 | `simulation_library/LICENSE` or reference |
-
-**Exit gate:** Object index covers all backends. Retrieval tool answers class-level queries. Cross-interface comparison runs.
-
-### Phase 5 — Release preparation
-**Goal:** Independent review, owner acceptance, and honest release.
-
-| # | Action | Fixes | Deliverable |
-|---|--------|-------|-------------|
-| 5.1 | Independent QA/QC of all phases | D-01 | `docs/audits/phase5_qaqc.md` |
-| 5.2 | Architect review of all phases | D-02 | `docs/audits/phase5_architect_audit.md` |
-| 5.3 | Owner decision log completed | D-08 | Section 11 of implementation_plan.md |
-| 5.4 | Merge to main, delete phase branch | — | Clean git history |
-| 5.5 | Tag release v1.0.0 | — | Git tag |
-| 5.6 | Add CI/CD or pre-commit hooks | D-30 | `.github/workflows/` or `.pre-commit-config.yaml` |
-
-**Exit gate:** All phases accepted by owner. Independent QA/QC PASS. Architect review PASS. Release tagged.
+For the current phased remediation plan, see `docs/implementation_plan.md` (v1.0, 2026-12-20), which supersedes the phase plan previously in this document.
 
 ---
 
-## 12. Report template — reviewer (DeepSeek) fills this in
-
-Return findings as `docs/handoffs/QA_QC_Round1_Report.md` (or reply inline):
+## 11. Report template — reviewer fills this in
 
 ```
 Reviewer (name/handle):
-Model (loaded) — REQUIRED: exact loaded model name/ID, not just the CLI/host.
+Model (loaded) — REQUIRED: exact loaded model name/ID, owner-attested.
 Date:
 Commits reviewed:
 Checks run and results (pass/fail per check in section 5):
@@ -386,8 +300,6 @@ Verdict: PASS / PASS WITH FINDINGS / FAIL
 Required corrections (if any):
 ```
 
-A "PASS" requires every check in section 5 to succeed and no new defect introduced by the commits under review. Record any discrepancy as a finding rather than editing files directly; the owner dispositions findings before merge. Commit the reviewer's report verbatim as their artifact; the owner applies accepted fixes in a separate commit.
-
 ---
 
-**End of handoff.**
+**End of corrected handoff.**

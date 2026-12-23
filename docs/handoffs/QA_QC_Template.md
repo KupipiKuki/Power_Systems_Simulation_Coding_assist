@@ -10,11 +10,14 @@ the report template in section 8.
 ## 1. Review header — fill in
 
 - **Reviewer (name/handle):** [who performs the review]
-- **Model (loaded) — REQUIRED:** 
-  - Model: DeepSeek V4.1 Flash (Mistral Hosted)
-  - Provider: mistral
-  - API base: https://api.mistral.ai/v1
-  - Credential (MISTRAL_API_KEY): CLI OIDC session
+- **Model (loaded) — REQUIRED:** [exact model name/ID — owner attests; not verifiable by reviewer]
+  - Model: [owner: copy from session-header `Applied: model <id>`]
+  - Provider: [owner: provider name]
+  - API base: [owner: API base URL]
+  - Credential: [owner: credential reference]
+  - **Attestation:** This value is owner-attested. The reviewer cannot independently
+    verify the loaded model ID — it is not exposed to the active model via the CLI.
+    Record it here on owner attestation, not as a measured value.
 - **Date:** [YYYY-MM-DD]
 - **Repo:** [repository name]
 - **Branch under review:** [branch name]
