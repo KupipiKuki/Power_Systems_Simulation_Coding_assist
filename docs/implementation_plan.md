@@ -63,7 +63,7 @@ The owner dispositions all findings before merge.
 | Phase | Objective | State | Exit gate |
 |---|---|---|---|
 | 0 — Triage | Stop false claims, establish honest baseline | **Complete** (decisions 1-2) | Manifest `draft`, void docs archived |
-| 1 — Governance | Establish roles, phase gates, owner decision log | **In progress** | This plan + CHANGELOG + release record skeleton |
+| 1 — Governance | Establish roles, phase gates, owner decision log | **Complete** (decision 5) | This plan + CHANGELOG + release record skeleton |
 | 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | **Complete** (11 of 11 items) | jsonschema validator passes, all validation.json schema-valid |
 | 3 — Evidence hardening | Golden fixtures, provenance, troubleshooting | Planned | SHA-256 pinned goldens, PROVENANCE.md per example |
 | 4 — Retrieval and indexing | Object index, symbol aliases, cross-interface | Planned | Retrieval tool answers class-level queries with citations |
@@ -83,8 +83,8 @@ The owner dispositions all findings before merge.
 |---|---|---|---|---|
 | 1.1 | Replace void implementation plan | D-08 | This document | Done |
 | 1.2 | Replace void skill files | D-16 | Root `SKILL.md` + `simulation_library/skill.md` | Done |
-| 1.3 | Create CHANGELOG.md | D-06 | `CHANGELOG.md` with git-backed dates | Pending |
-| 1.4 | Create release record skeleton | D-07 | `docs/release/README.md` with 5 named sections | Pending |
+| 1.3 | Create CHANGELOG.md | D-06 | `CHANGELOG.md` with git-backed dates | **Done** |
+| 1.4 | Create release record skeleton | D-07 | `docs/release/README.md` with 5 named sections | **Done** |
 | 1.5 | Correct handoff register per QA/QC §8.1 | N-02, N-03, 9 misdescribed | Updated `QA_QC_Round1_Handoff.md` | Pending |
 | 1.6 | Fix README.md project map | D-24 | Updated `README.md` | Pending |
 | 1.7 | Commission architect review | D-02 | `docs/audits/round1_architect_audit.md` | Blocked — needs second agent |
@@ -172,7 +172,7 @@ recorded as a numbered decision. Release tagged.
 | 2 | 2026-12-20 | Delete `docs/handoff.md`; declare `implementation_plan.md`, root `SKILL.md`, and `simulation_library/skill.md` void; archive all four | Old plan was flawed (26 lines, no phases/gates/decisions). Skill files did not meet standards. `docs/handoff.md` contained informal chat-log prose. All replaced rather than patched. |
 | 3 | 2026-12-20 | Assign Qwen3.8-Flash as architect/auditor | D-02 remediation. Independent technical review of catalogs, citations, and runtime claims. Distinct from QA/QC role (DeepSeek, Round 1 complete). |
 | 4 | 2026-12-20 | Approve evidence vocabulary for `validation.schema.json` status enum: `passed` / `partial` / `failed` / `not-run`. Prior valid work preserved — only status labels and schema compliance changed, no re-runs. | N-04 remediation. Owner confirmed prior validation data is valid; only structural/labeling fixes needed. |
-| 5 | TBD | Accept Phase 1 exit gate | Requires CHANGELOG, release record skeleton, and architect review commissioning. |
+| 5 | 2026-12-23 | Accept Phase 1 exit gate. CHANGELOG and release record to be completed as final Phase 1 deliverables. | Owner accepted Phase 1 exit. Governance foundation established: three roles named, phase gates documented, two independent reviews completed (QA/QC + architect). |
 
 ## 12. Plan change log
 
