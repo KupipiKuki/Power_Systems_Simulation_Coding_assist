@@ -64,7 +64,7 @@ The owner dispositions all findings before merge.
 |---|---|---|---|
 | 0 — Triage | Stop false claims, establish honest baseline | **Complete** (decisions 1-2) | Manifest `draft`, void docs archived |
 | 1 — Governance | Establish roles, phase gates, owner decision log | **In progress** | This plan + CHANGELOG + release record skeleton |
-| 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | **In progress** (5 of 10 items done) | jsonschema validator passes, all validation.json schema-valid |
+| 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | **Complete** (11 of 11 items) | jsonschema validator passes, all validation.json schema-valid |
 | 3 — Evidence hardening | Golden fixtures, provenance, troubleshooting | Planned | SHA-256 pinned goldens, PROVENANCE.md per example |
 | 4 — Retrieval and indexing | Object index, symbol aliases, cross-interface | Planned | Retrieval tool answers class-level queries with citations |
 | 5 — Release | Independent review, owner acceptance, tag | Planned | QA/QC PASS + architect PASS + owner acceptance |
@@ -93,28 +93,30 @@ The owner dispositions all findings before merge.
 exists. Architect review commissioned. All Priority 1-3 items from QA/QC
 Round 1 dispositioned.
 
-## 7. Phase 2 — Validation infrastructure (in progress)
+## 7. Phase 2 — Validation infrastructure (complete)
 
 | # | Action | Defect | Deliverable | State |
 |---|---|---|---|---|
 | 2.1 | Add `validation.schema.json` with closed `status` enum | N-04 (Critical) | `simulation_library/schemas/validation.schema.json` | **Done** |
-| 2.2 | Replace `check_package.py` with jsonschema-based validator | D-05, D-29 | `simulation_library/tools/validate_catalogs.py` | Pending |
-| 2.3 | Add `requirements-validation.txt` | D-17 | `simulation_library/tools/requirements-validation.txt` | Pending |
-| 2.4 | Add `run_examples.py` harness | D-18 | `simulation_library/tools/run_examples.py` | Pending |
-| 2.5 | Add `.gitattributes` for fixture directories | D-15 | `simulation_library/examples/.gitattributes` | Pending |
-| 2.6 | Add `--check` mode to `search_catalogs.py` | D-20 | Updated `simulation_library/tools/search_catalogs.py` | Pending |
+| 2.2 | Add `validate_catalogs.py` with full JSON Schema 2020-12 | D-05, D-29 | `simulation_library/tools/validate_catalogs.py` | **Done** |
+| 2.3 | Add `requirements-validation.txt` | D-17 | `simulation_library/tools/requirements-validation.txt` | **Done** |
+| 2.4 | Add `run_examples.py` harness | D-18 | `simulation_library/tools/run_examples.py` | **Done** |
+| 2.5 | Add `.gitattributes` for example/fixture directories | D-15, AR-06 | `simulation_library/examples/.gitattributes` | **Done** |
+| 2.6 | Add `--check` and `--stats` modes to `search_catalogs.py` | D-20, D-29 | Updated `simulation_library/tools/search_catalogs.py` | **Done** |
 | 2.7 | Fix records.json evidence/status separation | D-13 | Schema change + data reclassification | **Done** |
 | 2.8 | Validate all 7 `validation.json` against new schema | N-04 | All records pass or are reclassified | **Done** |
 | 2.9 | Reclassify ParaEMT from `passed-with-scope-limit` to `partial` | D-22 | Updated `paraemt_two_area/validation.json` | **Done** |
 | 2.10 | Extend `check_package.py` to enforce validation schema | N-04 | Updated `simulation_library/tools/check_package.py` | **Done** |
+| 2.11 | Apply architect Round 1 corrections (AR-01 through AR-05, AR-07) | AR-01–AR-07 | Updated skill.md, schemas, sources.json, records.json | **Done** |
 
-**Exit gate:** Full JSON Schema Draft 2020-12 validation passes. All
-`validation.json` files are schema-valid. Version drift is detectable.
+**Exit gate:** Full JSON Schema Draft 2020-12 validation passes (9/9 files).
+All `validation.json` files are schema-valid (v1.1.0). Version drift is
+detectable via `--check`. SHA-pinned files protected by `.gitattributes`.
 
-**Progress:** Items 2.1, 2.7, 2.8, 2.9, 2.10 complete. The simplified checker
-now enforces the closed status vocabulary, conditional requirements
-(status_reason, environment, waiver_reason), and artifact integrity.
-Negative-tested: 3 injected defects all caught. Items 2.2–2.6 remain.
+**Verification:** `check_package.py` PASS (37 sources, 11 records).
+`validate_catalogs.py` PASS (9/9 full 2020-12). `search_catalogs.py --check`
+PASS. `run_examples.py` correctly reports 7 skipped (no backends installed).
+Negative tests confirm all enforcement paths catch injected defects.
 
 ## 8. Phase 3 — Evidence hardening (planned)
 

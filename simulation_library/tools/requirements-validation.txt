@@ -1,0 +1,12 @@
+# Validation environment for the Power Systems Simulation library.
+# Install: python -m pip install -r simulation_library/tools/requirements-validation.txt
+#
+# These pins cover the validation tooling only. Backend-specific dependencies
+# are pinned per-example in examples/*/requirements.txt where present.
+# Update this file and docs/implementation_plan.md together.
+
+# Full JSON Schema Draft 2020-12 validation (Phase 2.2)
+jsonschema>=4.20,<5
+
+# The simplified subset checker (check_package.py) has no third-party
+# dependencies and runs on any Python 3.9+.

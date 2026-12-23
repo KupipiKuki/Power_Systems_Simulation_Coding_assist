@@ -1,0 +1,9 @@
+# Prevent line-ending conversion for all example files.
+# SHA-256 pins in validation.json records are computed against repository
+# blobs. With core.autocrlf=true, a fresh Windows checkout would convert
+# LF-committed files to CRLF in the working tree, breaking byte-identity
+# between the recorded pin and the checked-out file (architect finding AR-06).
+# "* -text" tells Git to store and check out files byte-for-byte as committed.
+# Scope: example files only, per D-15 correction (fixture directories).
+# When Phase 3 adds examples/fixtures/, this file's protection extends to them.
+* -text
