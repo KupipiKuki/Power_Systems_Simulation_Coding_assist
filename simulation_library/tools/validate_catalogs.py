@@ -37,6 +37,7 @@ STATIC_PAIRS = {
     "schemas/source.schema.json": ["references/sources.json"],
     "schemas/record.schema.json": ["catalogs/records.json"],
     "schemas/troubleshooting.schema.json": ["references/troubleshooting.json"],
+    "schemas/fixtures.schema.json": ["references/fixtures.json"],
 }
 
 
