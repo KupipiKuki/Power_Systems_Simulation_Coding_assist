@@ -38,6 +38,8 @@ STATIC_PAIRS = {
     "schemas/record.schema.json": ["catalogs/records.json"],
     "schemas/troubleshooting.schema.json": ["references/troubleshooting.json"],
     "schemas/fixtures.schema.json": ["references/fixtures.json"],
+    "schemas/object_index.schema.json": ["references/object_index.json"],
+    "schemas/symbol_aliases.schema.json": ["references/symbol_aliases.json"],
 }
 
 
