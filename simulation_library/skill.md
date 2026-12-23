@@ -1,45 +1,144 @@
-# Simulation coding assistant instructions
+# Simulation Library Instructions
 
-## Scope and routing
+**Authority:** This is the authoritative instruction document for the simulation
+library. The root `SKILL.md` is a router only — when the two differ, this
+document wins. **Status:** `draft` — see `manifest.json` and
+`docs/implementation_plan.md`.
 
-- MATLAB and Simulink: scripts, model construction, parameterization, execution, logging, and results.
-- Simscape Electrical: electrical physical networks, controls, solver configuration, and transient analysis.
-- DPsim and ParaEMT: power-system electromagnetic transient simulation, initialization, events, and output. DPsim also supports dynamic phasors.
-- PySpice: small circuit models driven from Python and supported SPICE backends.
-- Meep and openEMS: spatial electromagnetic field modeling with time-domain discretization.
-- mufem: Python-driven finite-element electromagnetics and multiphysics.
+## 1. Scope and routing
 
-These tools use different interfaces, physical models, solvers, units, and outputs. Route to exact platform and version. An EMT network simulation, a dynamic phasor envelope, an electrical circuit transient, and a spatial field simulation require different interpretation.
+| Backend | Domain | What this library covers |
+|---|---|---|
+| MATLAB / Simulink | Numerical computing, block diagrams | Scripts, model construction, parameterization, execution, logging |
+| Simscape Electrical | Physical network modeling | Electrical networks, controls, solver configuration, transient analysis |
+| DPsim | Power-system EMT + dynamic phasors | Initialization, events, output, domain comparison |
+| ParaEMT | Power-system EMT (parallel) | Serial/parallel execution, time-step refinement, event handling |
+| PySpice | Circuit simulation (SPICE backends) | Small circuit models, ngspice backend, transient analysis |
+| Meep | Spatial EM fields (FDTD) | Geometry, materials, boundaries, flux monitoring |
+| openEMS | Spatial EM fields (FDTD) | Patch antennas, S-parameters, mesh refinement |
+| mufem | Finite-element multiphysics | Electrostatics, mesh convergence, field export |
 
-## Evidence workflow
+These tools use different interfaces, physical models, solvers, units, and
+outputs. **Route to exact platform and version.** An EMT network simulation, a
+dynamic phasor envelope, an electrical circuit transient, and a spatial field
+simulation require different interpretation. Do not conflate them.
 
-1. Identify target product, release, host OS, language, installed dependencies, and requested study. Ask for missing context when it determines correctness.
-2. Locate primary references in references/sources.json, then inspect the exact version-specific API documentation, source, or product example. The searchable catalog includes Simscape and Simulink pilot records. Use the source inventory for tools without catalog records.
-3. Record exact names, arguments, units, conventions, solver controls, constraints, provenance, and version boundaries. Mark gaps explicitly.
-4. For network transients, document initialization, reference nodes, phase representation, time step, events, models and waveform interpretation.
-5. For fields, document geometry and material units, mesh or grid resolution, boundaries, excitations, simulation length, and convergence.
-6. For Simscape, distinguish physical network blocks, solver configuration, releases, and licensing. Historical Specialized Power Systems workflows are version-specific.
-7. Validate at the strongest available level, recording environment, inputs, output and observed results. Report unexecuted examples and missing runtime access plainly.
+## 2. Evidence workflow
 
-## Simulation I/O and evidence
+When assisting with any backend:
 
-Put the exact backend and wrapper versions, input and output types, axes,
-units, reference directions, and solver settings in model-visible
-instructions. Record separate behavior for missing fields or channels,
-empty traces, explicit nulls, and non-finite values such as NaN. State the
-validation and error behavior before consuming a trace. Include status
-and a named verification record with the example.
+1. **Identify** target product, release, host OS, language, installed
+   dependencies, and requested study. Ask for missing context when it
+   determines correctness.
+2. **Locate** primary references in `references/sources.json`, then inspect
+   the exact version-specific API documentation, source, or product example.
+3. **Record** exact names, arguments, units, conventions, solver controls,
+   constraints, provenance, and version boundaries. Mark gaps explicitly.
+4. **Validate** at the strongest available level. Record environment, inputs,
+   outputs, and observed results. Report unexecuted examples plainly.
 
-Use the [simulation I/O guide](../docs/workflows/simulation_io_evidence.md)
-to identify the available fixture evidence and the handoff to the
-companion power-flow catalogs.
+### Domain-specific recording requirements
 
-## Shared analysis
+- **Network transients (DPsim, ParaEMT, Simscape):** Document initialization,
+  reference nodes, phase representation, time step, events, models, and
+  waveform interpretation.
+- **Fields (Meep, openEMS, mufem):** Document geometry and material units,
+  mesh or grid resolution, boundaries, excitations, simulation length, and
+  convergence.
+- **Circuits (PySpice):** Document netlist structure, backend version,
+  initial conditions, and analysis type.
+- **Simscape:** Distinguish physical network blocks from Simulink signal
+  blocks. Keep Simscape Electrical and historical Specialized Power Systems
+  version boundaries explicit. `simscape.addConnection` requires R2025a+.
 
-Map power-flow operating points to dynamic model inputs explicitly: topology, phases, voltage bases, reference angle, signs, units, setpoints, and steady-state initialization. Compare simulations using the same reference direction and sampling interval. Distinguish waveform quantities from phasors and specify RMS, peak, or instantaneous values. Do not infer that matching results prove independent numerical validation when tools share a backend.
+## 3. Evidence levels
 
-For a catalog lookup with cited references, run the following from the repository root.
+| Label | When to use |
+|---|---|
+| `Official-current` | Current official documentation, URL + access date recorded |
+| `Official-versioned` | Pinned to a specific release, tag, or commit |
+| `Observed-working` | Reproduced run with schema-validated `validation.json` |
+| `Observed-export` | Value captured from an actual export artifact |
+| `Example-only` | Inspected but not executed |
+| `Inferred` | Provisional — must be upgraded or removed |
+| `Unverified` | Open question — exclude from generated code |
 
-    python simulation_library/tools/search_catalogs.py addConnection --tool simscape-electrical --type api
+**Critical rule:** `Observed-working` requires a committed example file, a
+reproducible run, a schema-validated `validation.json` with environment block,
+and a date. Catalog presence is not runtime validation. Do not claim
+`Observed-working` for any record that lacks a schema-validated validation
+record. (See N-04 in `docs/handoffs/QA_QC_Round1_Report.md` — the validation
+schema is being added in Phase 2. Until then, treat all existing
+`Observed-working` labels as un-attested.)
 
-See docs/implementation_plan.md for implementation phases and the companion power-system assistant for MATPOWER, pandapower, and PyPSA.
+## 4. Simulation I/O and evidence
+
+When writing code that consumes or produces simulation data:
+
+- Record exact backend and wrapper versions, input and output types, axes,
+  units, reference directions, and solver settings in model-visible
+  instructions.
+- Record separate behavior for missing fields, empty traces, explicit nulls,
+  and non-finite values (NaN).
+- State validation and error behavior before consuming a trace.
+- Include status and a named verification record with each example.
+
+See `docs/workflows/simulation_io_evidence.md` for the full I/O contract
+guide. **Caveat:** as of QA/QC Round 1 (N-07), that document covers only 3 of
+7 fixtures. Treat it as incomplete.
+
+## 5. Shared analysis
+
+When mapping power-flow operating points to dynamic model inputs:
+
+- Map topology, phases, voltage bases, reference angle, signs, units,
+  setpoints, and steady-state initialization explicitly.
+- Compare simulations using the same reference direction and sampling interval.
+- Distinguish waveform quantities from phasors; specify RMS, peak, or
+  instantaneous values.
+- Do not infer that matching results prove independent numerical validation
+  when tools share a backend.
+
+See `docs/workflows/feeder_to_transient.md` for the feeder-to-EMT mapping
+guide. **Caveat:** the full feeder-to-EMT transfer has not been executed.
+
+## 6. Known gaps (from QA/QC Round 1)
+
+Do not overstate what this library currently supports:
+
+- **No validation schema** (N-04): `validation.json` files are not governed by
+  any schema. Status vocabulary is inconsistent across the 7 records.
+- **Simscape artifacts absent** (N-05): The Simscape RC `validation.json` pins
+  `.slx` and `.mat` files not present in the repository.
+- **2 examples not runnable in-repo** (N-06): `paraemt_two_area` and
+  `mufem_charged_cube` have no entry point — upstream checkout required.
+- **ParaEMT near-trip discrepancy** (D-22): 77.5% peak difference near the
+  generator trip. Use for execution and settled-waveform regression only.
+- **Environment inventory contradicts manifest** (D-14): 6 of 7 backends
+  marked `unknown` in `environment_inventory.json` while `manifest.json`
+  publishes `tested_versions` for all 7.
+- **No golden fixtures** (D-09): No regression baseline exists.
+- **No troubleshooting catalog** (D-10): Known failure modes undocumented.
+
+See `docs/implementation_plan.md` for the remediation schedule.
+
+## 7. Tools
+
+| Tool | Purpose | State |
+|---|---|---|
+| `tools/check_package.py` | Simplified schema subset checker | Active — being replaced in Phase 2 |
+| `tools/search_catalogs.py` | Catalog search with citations | Active — `--check` mode planned |
+
+Run from repository root:
+
+```
+python simulation_library/tools/check_package.py
+python simulation_library/tools/search_catalogs.py <query> [--tool <name>] [--type <record_type>]
+```
+
+## 8. Companion projects
+
+- **Power-flow (MATPOWER, pandapower, PyPSA):**
+  `https://github.com/KupipiKuki/Power_Systems_Coding_Assist`
+- **NCM platform I/O contract:**
+  `https://github.com/KupipiKuki/LLM_to_NCM_Platform`
