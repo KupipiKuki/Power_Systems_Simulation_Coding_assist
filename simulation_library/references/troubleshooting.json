@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "troubleshooting": [
+    {
+      "id": "pyspice-ngspice-version-warning",
+      "title": "PySpice reports ngspice version as unsupported",
+      "symptom": "When running PySpice with ngspice 45.x, PySpice emits a warning that the ngspice version is not officially supported. The simulation may still complete successfully.",
+      "cause": "PySpice 1.5 was released before ngspice 45 and its compatibility check does not recognize the newer version string. The shared library API remains compatible for the fixture's use case.",
+      "safe_fix": "The warning is benign for the RC fixture. Record the warning in the validation record. If errors occur beyond the warning, pin to an ngspice version listed in the PySpice documentation. Do not suppress the warning silently — record it.",
+      "evidence": "Observed-working",
+      "source_ids": ["pyspice-15", "ngspice-45"],
+      "affected_tools": ["pyspice"],
+      "notes": "Observed in pyspice_rc validation: 'PySpice identified ngspice 45 as unsupported'. Fixture passed with 5.5e-6 V max error against 2 mV tolerance."
+    },
+    {
+      "id": "ngspice-spinit-not-found",
+      "title": "ngspice cannot find spinit in disposable environment",
+      "symptom": "ngspice emits a warning that it cannot find the spinit file when running in a disposable or minimal environment.",
+      "cause": "The spinit file is part of the ngspice installation and provides default settings. In minimal or containerized environments, it may not be on the expected search path.",
+      "safe_fix": "For fixture runs, the warning is benign if results match analytic expectations. For production use, ensure the ngspice data directory is on the search path or set the SPFICE_ASCII_RAWFILE environment variable. Record the warning in the validation record.",
+      "evidence": "Observed-working",
+      "source_ids": ["ngspice-45"],
+      "affected_tools": ["pyspice"],
+      "notes": "Observed in pyspice_rc validation: 'ngspice did not find spinit in the disposable environment'."
+    },
+    {
+      "id": "simscape-pssimulink-port-name",
+      "title": "PS-Simulink Converter port name is 'input', not 'PS'",
+      "symptom": "Code that connects to the PS-Simulink Converter using port name 'PS' fails with an error that the port does not exist.",
+      "cause": "The display label on the block shows 'PS' but the programmatic port name is 'input'. MathWorks documentation distinguishes between port labels (what you see) and port names (what you use in code). The same distinction applies to Simulink-PS Converter ('output') and Solver Configuration ('port' vs display 'Port_1').",
+      "safe_fix": "Use the programmatic port name 'input' for PS-Simulink Converter and 'output' for Simulink-PS Converter. Consult the 'Programmatic Use' section of the block reference page, not the port label table.",
+      "evidence": "Observed-working",
+      "source_ids": ["simscape-converters", "simscape-simulinkps-converter"],
+      "affected_tools": ["simscape-electrical"],
+      "notes": "Discovered during simscape_rc pilot development. The validation.json source_edit field records: 'The PS-Simulink Converter uses physical-signal input port \"input\".' Architect Round 1 verified this against live R2026b documentation."
+    },
+    {
+      "id": "paraemt-near-trip-accuracy",
+      "title": "ParaEMT near-trip waveform differs significantly between time steps",
+      "symptom": "When comparing ParaEMT simulations at different time steps (50 µs vs 25 µs), voltage waveforms match well before and after a generator trip but differ by up to 77.5% in the 50 ms immediately following the trip.",
+      "cause": "The generator trip is a discontinuous event. Near the event, small time-step differences amplify through the network dynamics. The serial LU solver's behavior at the discontinuity is sensitive to step size. This is a known limitation of fixed-step EMT simulation at switching events.",
+      "safe_fix": "Do not use ParaEMT results for pointwise transient accuracy in the near-trip interval. Use the fixture for execution verification, initialization checking, and settled-waveform regression only. For near-trip analysis, use a variable-step solver or event-driven simulation. The validation record carries status='partial' with full status_reason.",
+      "evidence": "Observed-working",
+      "source_ids": ["paraemt-d79d735", "paraemt-source"],
+      "affected_tools": ["paraemt"],
+      "notes": "Recorded in paraemt_two_area/validation.json. Pre-event delta 0.063%, post-settling 0.194%, near-event 77.5%. Reclassified from 'passed-with-scope-limit' to 'partial' in Phase 2 (D-22)."
+    },
+    {
+      "id": "dpsim-output-dir-must-be-fresh",
+      "title": "DPsim run fails if output directory already exists",
+      "symptom": "Running run_rc.py with an --output directory that already exists raises an error from output.mkdir().",
+      "cause": "The fixture script calls output.mkdir() without exist_ok=True to prevent accidental overwriting of previous results. This is intentional — it ensures each run produces fresh, unambiguous output.",
+      "safe_fix": "Use a fresh directory name for each run, or delete the previous output directory before re-running. Do not modify the script to use exist_ok=True — the fresh-directory requirement is a safety feature.",
+      "evidence": "Observed-working",
+      "source_ids": ["dpsim-130", "dpsim-130-python"],
+      "affected_tools": ["dpsim"],
+      "notes": "Documented in dpsim_rc/run_rc.py: output.mkdir() without exist_ok. The backend_validation.md reproduction instructions specify 'separate directories' for each step size."
+    },
+    {
+      "id": "openems-tutorial-sha-mismatch",
+      "title": "openEMS patch fixture rejects tutorial with SHA-256 mismatch",
+      "symptom": "run_patch.py exits with 'expected the official openEMS 0.37.0 MSVC bundle tutorial' before running any simulation.",
+      "cause": "The fixture pins the upstream tutorial file by SHA-256 to ensure reproducibility. If the bundle is a different version, or the tutorial file was modified, the hash will not match.",
+      "safe_fix": "Verify you are using the official openEMS 0.37.0 MSVC bundle. Check that the tutorial file at python/Tutorials/Simple_Patch_Antenna.py has not been modified. If intentionally using a different version, update the TUTORIAL_SHA256 constant and record the change in the validation record with a new review_date.",
+      "evidence": "Observed-working",
+      "source_ids": ["openems-037", "openems-docs"],
+      "affected_tools": ["openems"],
+      "notes": "The SHA-256 pin is a safety feature, not a bug. It prevents silent drift in the upstream tutorial. Recorded in openems_patch/run_patch.py and validation.json."
+    },
+    {
+      "id": "sha-pin-line-ending-drift",
+      "title": "SHA-256 pin does not match working-tree file after fresh checkout",
+      "symptom": "After cloning the repository on Windows with core.autocrlf=true, the recorded source_sha256 in simscape_rc/validation.json does not match the working-tree bytes of run_simscape_rc.m.",
+      "cause": "The SHA-256 pin is computed against the repository blob (LF line endings). With core.autocrlf=true, Git converts LF to CRLF on checkout, changing the working-tree bytes. The blob is unchanged; only the working-tree representation differs.",
+      "safe_fix": "Verify pins against blobs, not working-tree files: git cat-file blob HEAD:<path> | sha256sum. The examples/.gitattributes file (added Phase 2.5) prevents line-ending conversion for example files on future checkouts. For existing checkouts, use git checkout -- <path> after the .gitattributes is in place, or verify against the blob directly.",
+      "evidence": "Observed-working",
+      "source_ids": ["simscape-addconnection"],
+      "affected_tools": ["simscape-electrical"],
+      "notes": "Architect finding AR-06. The .gitattributes file at simulation_library/examples/.gitattributes now prevents this for future checkouts. Blob-level pins remain valid regardless of working-tree line endings."
+    },
+    {
+      "id": "meep-version-source-gap",
+      "title": "Meep validation record references a version not in the source inventory",
+      "symptom": "The meep_vacuum validation.json records Meep 1.29.0, but the source inventory previously had no 1.29.0-specific entry — only meep-docs (stable) and meep-136 (1.36.0).",
+      "cause": "The validation was performed on Meep 1.29.0, but the source inventory was built with 1.36.0 as the reference target. The version actually tested was not cataloged.",
+      "safe_fix": "Resolved in Phase 3.5: added meep-129 Official-versioned source entry. The meep record now references meep-129, meep-136, and meep-docs. The backend_validation.md wording was corrected to distinguish the validated version (1.29.0) from the future compatibility target (1.36.0).",
+      "evidence": "Observed-working",
+      "source_ids": ["meep-129", "meep-136", "meep-docs"],
+      "affected_tools": ["meep"],
+      "notes": "Original finding N-08 from QA/QC Round 1. Resolved in Phase 3.5."
+    }
+  ]
+}

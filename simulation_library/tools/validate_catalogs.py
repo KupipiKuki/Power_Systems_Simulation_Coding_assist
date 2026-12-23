@@ -36,6 +36,7 @@ LIBRARY_ROOT = Path(__file__).resolve().parent.parent
 STATIC_PAIRS = {
     "schemas/source.schema.json": ["references/sources.json"],
     "schemas/record.schema.json": ["catalogs/records.json"],
+    "schemas/troubleshooting.schema.json": ["references/troubleshooting.json"],
 }
 
 

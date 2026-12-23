@@ -24,14 +24,16 @@ def check():
  src_schema=load(ROOT/'schemas'/'source.schema.json')
  rec_schema=load(ROOT/'schemas'/'record.schema.json')
  val_schema=load(ROOT/'schemas'/'validation.schema.json')
+ ts_schema=load(ROOT/'schemas'/'troubleshooting.schema.json')
  source_doc=load(ROOT/'references'/'sources.json')
  catalog=load(ROOT/'catalogs'/'records.json')
+ troubleshooting_doc=load(ROOT/'references'/'troubleshooting.json')
  manifest=load(ROOT/'manifest.json')
- if not all(obj(x) for x in (src_schema,rec_schema,val_schema,source_doc,catalog,manifest)):
+ if not all(obj(x) for x in (src_schema,rec_schema,val_schema,ts_schema,source_doc,catalog,troubleshooting_doc,manifest)):
   return errors,0,0
 
  # Ensure schemas themselves are readable and carry the supported contract markers.
- for path,schema in (('source.schema.json',src_schema),('record.schema.json',rec_schema),('validation.schema.json',val_schema)):
+ for path,schema in (('source.schema.json',src_schema),('record.schema.json',rec_schema),('validation.schema.json',val_schema),('troubleshooting.schema.json',ts_schema)):
   if schema.get('type')!='object' or not isinstance(schema.get('required'),list) or not isinstance(schema.get('properties'),dict):
    errors.append(f'{path}: unsupported schema contract')
 
@@ -161,6 +163,25 @@ def check():
       errors.append(f'{vlabel}: artifact {aname!r} marked in_repo:true but file not found at {apath}')
     if adetail.get('in_repo') is False and not nonempty(adetail.get('waiver_reason')):
      errors.append(f'{vlabel}: artifact {aname!r} marked in_repo:false requires waiver_reason')
+
+ # Validate troubleshooting.json entries
+ ts_entries=troubleshooting_doc.get('troubleshooting',[])
+ if not isinstance(ts_entries,list):
+  errors.append('troubleshooting.json: troubleshooting must be array')
+  ts_entries=[]
+ ts_ids=set()
+ for i,t in enumerate(ts_entries):
+  tlabel=f'troubleshooting[{i}]'
+  if not obj(t):errors.append(f'{tlabel} must be object');continue
+  for req in ('id','title','symptom','cause','safe_fix','evidence','source_ids'):
+   if req not in t:errors.append(f'{tlabel} missing {req}')
+  tid=t.get('id')
+  if tid in ts_ids:errors.append(f'duplicate troubleshooting id {tid}')
+  ts_ids.add(tid)
+  if t.get('evidence') and t['evidence'] not in EVIDENCE_LEVEL_ENUM:
+   errors.append(f'{tlabel}.evidence {t["evidence"]!r} outside enum')
+  for sid in t.get('source_ids',[]):
+   if sid not in ids:errors.append(f'{tlabel} references unknown source {sid}')
 
  if not isinstance(manifest.get('targets'),dict) or not manifest['targets']:
   errors.append('manifest.targets must be non-empty object')
