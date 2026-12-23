@@ -65,7 +65,7 @@ The owner dispositions all findings before merge.
 | 0 — Triage | Stop false claims, establish honest baseline | **Complete** (decisions 1-2) | Manifest `draft`, void docs archived |
 | 1 — Governance | Establish roles, phase gates, owner decision log | **Complete** (decision 5) | This plan + CHANGELOG + release record skeleton |
 | 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | **Complete** (11 of 11 items) | jsonschema validator passes, all validation.json schema-valid |
-| 3 — Evidence hardening | Golden fixtures, provenance, troubleshooting | Planned | SHA-256 pinned goldens, PROVENANCE.md per example |
+| 3 — Evidence hardening | Golden fixtures, provenance, troubleshooting | **Complete** (infrastructure); golden output baselines pending backend runtimes | SHA-256 pinned fixtures, PROVENANCE.md per example |
 | 4 — Retrieval and indexing | Object index, symbol aliases, cross-interface | Planned | Retrieval tool answers class-level queries with citations |
 | 5 — Release | Independent review, owner acceptance, tag | Planned | QA/QC PASS + architect PASS + owner acceptance |
 
