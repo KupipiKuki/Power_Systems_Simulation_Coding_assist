@@ -4,7 +4,7 @@
 Usage (from the repository root):
 
     python simulation_library/tools/compare_interfaces.py
-    python simulation_layer/tools/compare_interfaces.py --list
+    python simulation_library/tools/compare_interfaces.py --list
     python simulation_library/tools/compare_interfaces.py --case rc-step
 
 Compares equivalent simulations across backends when runtimes are available.
