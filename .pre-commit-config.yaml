@@ -1,0 +1,39 @@
+# Pre-commit hooks for Power_Systems_Simulation_Coding_assist
+# Added in Phase 5 correctness coding pass (D-30 / Phase 5.7).
+# Install: pip install pre-commit && pre-commit install
+#
+# Note: the validate-catalogs hook requires the jsonschema package
+# (see simulation_library/tools/requirements-validation.txt). The hook
+# fails with a clear install message when jsonschema is absent — that
+# is correct behavior, not a bug.
+
+repos:
+  - repo: local
+    hooks:
+      - id: check-package
+        name: Package subset checker
+        entry: python simulation_library/tools/check_package.py
+        language: system
+        files: ^simulation_library/.*\.(json|py)$
+        pass_filenames: false
+
+      - id: search-check
+        name: Catalog integrity check
+        entry: python simulation_library/tools/search_catalogs.py --check
+        language: system
+        files: ^simulation_library/.*\.json$
+        pass_filenames: false
+
+      - id: validate-catalogs
+        name: Full JSON Schema 2020-12 validation
+        entry: python simulation_library/tools/validate_catalogs.py
+        language: system
+        files: ^simulation_library/.*\.(json|schema\.json)$
+        pass_filenames: false
+
+      - id: verify-fixtures
+        name: Fixture pin verification
+        entry: python simulation_library/tools/run_fixtures.py --verify-pins-only
+        language: system
+        files: ^simulation_library/(references/fixtures\.json|examples/.*)$
+        pass_filenames: false
