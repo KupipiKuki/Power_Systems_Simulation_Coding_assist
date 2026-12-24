@@ -6,8 +6,8 @@
 ## 1. Review header
 
 - **Reviewer (name/handle):** Qwen3.8-Flash (architect/auditor, owner decision 3)
-- **Model (loaded) — REQUIRED:** [Owner to fill in — exact model name/ID from session header. Owner-attested; not verifiable by reviewer.]
-- **Date:** [YYYY-MM-DD]
+- **Model (loaded) — REQUIRED:** `Qwen3.8 Flash`, provider `opencode-go`, model ID `qwen3.8-flash` — owner-attested from the Round 2 session header (this session, dispatched 2026-12-23; report: `docs/audits/round2_architect_audit.md`). Owner-attested; not independently verifiable by the reviewer.
+- **Date:** 2026-12-23
 - **Repo:** `Power_Systems_Simulation_Coding_assist`
 - **Branch:** `codex/power-systems-simulation-0.1.0`
 - **Review boundary:** HEAD @ `e1c71ac` (Phase 4 complete)
