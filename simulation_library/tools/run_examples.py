@@ -29,7 +29,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LIBRARY_ROOT = Path(__file__).resolve().parent.parent
+from repo_utils import LIBRARY_ROOT
 RECORDS = LIBRARY_ROOT / "catalogs" / "records.json"
 
 # Maps record "tool" field to the Python import name that proves availability.

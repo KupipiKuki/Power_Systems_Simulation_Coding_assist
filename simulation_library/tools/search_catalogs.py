@@ -23,11 +23,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import pathlib
 import sys
 from collections import Counter
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+from repo_utils import LIBRARY_ROOT as ROOT
 
 # Maps tool name to the set of source IDs considered primary for that tool.
 # --check verifies this mapping against actual data (D-20).

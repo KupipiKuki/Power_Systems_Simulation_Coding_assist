@@ -3,8 +3,8 @@ Validates: source.schema.json, record.schema.json, validation.schema.json.
 The checker intentionally uses no third-party jsonschema dependency.
 The subset is documented in schemas/README.md.
 """
-import datetime,json,pathlib,re,sys
-ROOT=pathlib.Path(__file__).resolve().parents[1]
+import datetime,json,re,sys
+from repo_utils import LIBRARY_ROOT as ROOT
 
 VALIDATION_STATUS_ENUM={"passed","partial","failed","not-run"}
 EVIDENCE_LEVEL_ENUM={"Official-current","Official-versioned","Observed-working","Observed-export","Example-only","Inferred","Unverified"}

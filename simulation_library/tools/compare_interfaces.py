@@ -25,9 +25,8 @@ import argparse
 import importlib.util
 import json
 import sys
-from pathlib import Path
 
-LIBRARY_ROOT = Path(__file__).resolve().parent.parent
+from repo_utils import LIBRARY_ROOT
 
 # Comparison cases: equivalent physical systems across backends.
 # Each case defines what would be compared when backends are available.

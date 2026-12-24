@@ -29,7 +29,7 @@ except ImportError as exc:
         "  python -m pip install -r simulation_library/tools/requirements-validation.txt"
     )
 
-LIBRARY_ROOT = Path(__file__).resolve().parent.parent
+from repo_utils import LIBRARY_ROOT
 
 # Schema file -> list of data files to validate against it.
 # Validation records are discovered dynamically (one per example directory).
