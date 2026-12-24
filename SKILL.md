@@ -16,10 +16,9 @@ Read in this order:
 
 ## Current status
 
-**Manifest status: `draft`** — this library is not yet released. Independent
-QA/QC Round 1 returned FAIL on the prior release claim. See
-`docs/handoffs/QA_QC_Round1_Report.md` for findings and
-`docs/implementation_plan.md` for the remediation plan.
+**Manifest status: `released`** (v1.0.0, 2026-12-23). Independent QA/QC
+(Rounds 1-2) and architect review (Rounds 1-2) complete. All findings
+remediated. See `docs/implementation_plan.md` for the full history.
 
 ## Quick start
 

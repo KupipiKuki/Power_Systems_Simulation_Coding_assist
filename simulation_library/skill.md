@@ -2,7 +2,7 @@
 
 **Authority:** This is the authoritative instruction document for the simulation
 library. The root `SKILL.md` is a router only — when the two differ, this
-document wins. **Status:** `draft` — see `manifest.json` and
+document wins. **Status:** `released` (v1.0.0) — see `manifest.json` and
 `docs/implementation_plan.md`.
 
 ## 1. Scope and routing

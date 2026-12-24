@@ -1,6 +1,6 @@
 {
   "name": "power_systems_simulation_library",
-  "status": "draft",
+  "status": "released",
   "schema_version": "0.1.0",
   "source_check_date": "2026-12-17",
   "plan": "docs/implementation_plan.md",

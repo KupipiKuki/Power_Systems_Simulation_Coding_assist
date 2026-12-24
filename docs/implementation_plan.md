@@ -3,7 +3,7 @@
 **Plan version:** 1.0
 **Plan date:** 2026-12-20
 **Status:** Active — supersedes all prior plans (see `archive/void_round1/`)
-**Manifest state:** `draft` (reclassified from `released` per QA/QC Round 1, decision 1)
+**Manifest state:** `released` (v1.0.0, decision 8 — owner acceptance 2026-12-23)
 
 ---
 
@@ -18,7 +18,7 @@ simulation across seven backends. Independent QA/QC Round 1
 
 | Area | State | Evidence |
 |---|---|---|
-| Manifest status | `draft` — honest baseline | `simulation_library/manifest.json:3` |
+| Manifest status | `released` (v1.0.0, decision 8) | `simulation_library/manifest.json:3` |
 | Source inventory | 38 sources, citation metadata complete | `simulation_library/references/sources.json` |
 | Catalog records | 11 records: 7 `verified-runtime`, 4 `verified-source` | `simulation_library/catalogs/records.json` |
 | Example fixtures | 7 backends, 1 fixture each | `simulation_library/examples/` |
@@ -69,7 +69,7 @@ The owner dispositions all findings before merge.
 | 2 — Validation infrastructure | Full JSON Schema, harnesses, validation schema | **Complete** (11 of 11 items) | jsonschema validator passes, all validation.json schema-valid |
 | 3 — Evidence hardening | Golden fixtures, provenance, troubleshooting | **Complete** (infrastructure); golden output baselines pending backend runtimes | SHA-256 pinned fixtures, PROVENANCE.md per example |
 | 4 — Retrieval and indexing | Object index, symbol aliases, cross-interface | **Complete** (6 of 6 items) | Object index covers all backends, retrieval answers class-level queries |
-| 5 — Release | Independent review, owner acceptance, tag | **In progress** — Round 2 findings remediated; correctness coding complete; awaiting owner acceptance | QA/QC PASS + architect PASS + owner acceptance |
+| 5 — Release | Independent review, owner acceptance, tag | **Complete** — owner acceptance (decision 8), merged to `main`, tagged `v1.0.0` | QA/QC PASS + architect PASS + owner acceptance |
 
 ## 5. Phase 0 — Triage (complete)
 
@@ -163,10 +163,10 @@ All 13 data files pass full Draft 2020-12 validation.
 | 5.2 | Architect review Round 2 | D-02 | `docs/audits/round2_architect_audit.md` | **Complete** — all findings remediated (`e58bda3`, `69701ab`) |
 | 5.3 | Remediate Round 2 findings | R2-01…R2-13, AR2-01…AR2-09 | Various files | **Done** (`e58bda3`, `69701ab`) |
 | 5.3a | Correctness coding (tool hardening) | R2-05 class, E1-E3 automation, D-30 | `repo_utils.py`, `test_enforcement.py`, `verify_all.py`, `.pre-commit-config.yaml` | **Done** (`ff02119`, `0b5dc18`, GLM5.3-Flash) |
-| 5.4 | Complete owner decision log | D-08 | Section 11 below | **Done** (7 decisions) |
-| 5.5 | Merge to `main`, delete phase branch | — | Clean git history | Pending — after acceptance |
-| 5.6 | Tag release v1.0.0 | — | Git tag on acceptance commit | Pending — after acceptance |
-| 5.7 | Add CI/CD or pre-commit hooks | D-30 | `.github/workflows/` or `.pre-commit-config.yaml` (beyond benchmark parity) | Optional |
+| 5.4 | Complete owner decision log | D-08 | Section 11 below | **Done** (8 decisions) |
+| 5.5 | Merge to `main`, delete phase branch | — | Clean git history | **Done** — owner acceptance (decision 8) |
+| 5.6 | Tag release v1.0.0 | — | Git tag on acceptance commit | **Done** — owner acceptance (decision 8) |
+| 5.7 | Add CI/CD or pre-commit hooks | D-30 | `.pre-commit-config.yaml` | **Done** (`0b5dc18`, GLM5.3-Flash) |
 
 **Exit gate:** Independent QA/QC PASS. Architect review PASS. Owner acceptance
 recorded as a numbered decision. Release tagged.
@@ -182,6 +182,7 @@ recorded as a numbered decision. Release tagged.
 | 5 | 2026-12-23 | Accept Phase 1 exit gate. CHANGELOG and release record to be completed as final Phase 1 deliverables. | Owner accepted Phase 1 exit. Governance foundation established: three roles named, phase gates documented, two independent reviews completed (QA/QC + architect). |
 | 6 | 2026-12-23 | Keep Simscape artifact waiver (N-05). Do not vendor .slx/.mat binaries. SHA-256 pins + explicit waiver_reason is the final disposition. | Owner decision on Phase 3.1. Architect confirmed Observed-working is defensible under disclosure. Binary artifacts available from owner on request; SHA-256 pins allow verification. |
 | 7 | 2026-12-23 | Confirm Round 2 QA/QC was performed by **DeepSeek V4.1 Flash** (Mistral-hosted) via the Mistral Vibe CLI. The CLI transport is orthogonal to model identity. Resolves R2-11: the three-role model is satisfied — Owner (Jason Cheers), Architect (Qwen3.8-Flash), Coder (Mistral Vibe), QA/QC (DeepSeek V4.1 Flash), all distinct models. | R2-11 governance finding. The Round 2 report's reviewer line self-identified as "Mistral Vibe (agent)" — the CLI, not the model. Owner corrected the attribution. No same-agent conflict exists. |
+| 8 | 2026-12-23 | **Accept release v1.0.0.** Merge to `main`, tag `v1.0.0`. Manifest `status` reclassified `draft` → `released`. Skill will be tested in the NCM development pipeline. | All Phase 0-5 exit gates met. QA/QC Rounds 1-2 and architect Rounds 1-2 complete; all findings remediated. Correctness coding delivered by GLM5.3-Flash. All 7 verification gates pass via `verify_all.py`. |
 
 ## 12. Plan change log
 
@@ -189,6 +190,7 @@ recorded as a numbered decision. Release tagged.
 |---|---|---|
 | 1.0 | 2026-12-20 | Initial governed plan. Supersedes void plan (archived at `archive/void_round1/implementation_plan.void.md`). Incorporates all QA/QC Round 1 findings (30 register defects + 9 new findings). Establishes phase gates, owner decision log, evidence levels, and three-role governance model. |
 | 1.1 | 2026-12-23 | Round 2 remediation complete (R2-01…R2-13, AR2-01…AR2-09). Correctness coding delivered by GLM5.3-Flash (repo_utils, test_enforcement, verify_all, pre-commit). Decision 7 recorded: Round 2 QA/QC model attribution corrected to DeepSeek V4.1 Flash, resolving R2-11. Phase 5 states updated. |
+| 1.2 | 2026-12-23 | **v1.0.0 released.** Decision 8: owner acceptance. Manifest `status` `draft` → `released`. Merged to `main`, tagged `v1.0.0`. All Phase 0-5 exit gates met. |
 
 ## 13. Risks and mitigations
 

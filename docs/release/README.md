@@ -1,8 +1,8 @@
 # Release Record — Power Systems Simulation Library
 
-**Status:** `draft` — not yet released. This document defines the release
-criteria and current state. A version tag will be applied only after all
-phase gates are met and the owner accepts the release.
+**Status:** `released` — v1.0.0. Owner acceptance recorded (decision 8,
+2026-12-23). All phase gates met. Independent QA/QC (Rounds 1-2) and
+architect review (Rounds 1-2) complete. All findings remediated.
 
 ---
 

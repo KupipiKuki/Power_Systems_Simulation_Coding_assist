@@ -85,4 +85,20 @@ All dates are backed by `git log`. Decision numbers refer to
   31/32 checks pass; 13 new findings (R2-01 through R2-13).
 - Architect Round 2 report received (`3f9c986`): PASS WITH FINDINGS — NOT READY.
   9 new findings (AR2-01 through AR2-09).
-- Round 2 findings remediation in progress.
+- Round 2 findings remediated (`e58bda3`, `69701ab`): all R2-01…R2-13 and
+  AR2-01…AR2-09 resolved.
+- Correctness coding by GLM5.3-Flash (`ff02119`, `0b5dc18`): shared
+  `repo_utils.py`, automated `test_enforcement.py` (8/8), unified
+  `verify_all.py` (7/7 gates), `.pre-commit-config.yaml`.
+- Follow-up fixes (`dfac385`): `.gitignore` for `__pycache__/`, docstring
+  typo fix in `compare_interfaces.py`.
+- R2-11 resolved (`783b906`, decision 7): Round 2 QA/QC model attribution
+  corrected to DeepSeek V4.1 Flash (Mistral-hosted, via Mistral Vibe CLI).
+  Three-role model satisfied — all four roles distinct.
+
+## v1.0.0 — Release (2026-12-23)
+
+- Owner acceptance recorded (decision 8). Manifest `status` reclassified
+  `draft` → `released`.
+- All verification gates pass: `verify_all.py` 7/7.
+- Merged to `main`, tagged `v1.0.0`.
