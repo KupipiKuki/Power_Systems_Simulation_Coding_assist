@@ -41,13 +41,13 @@
       "bytes": 65754,
       "sha256": "9c4b21c04449b682852022d5c8275f2fec657effe41cbfaa6481e7c2b245fa25",
       "in_repo": false,
-      "waiver_reason": "Binary MATLAB model file not vendored per repository policy. SHA-256 pin allows verification against owner-held artifact. Remediation planned in Phase 3 (N-05)."
+      "waiver_reason": "Binary MATLAB model file not vendored per repository policy. SHA-256 pin allows verification against owner-held artifact. Final disposition: explicit waiver recorded (N-05, decision 6)."
     },
     "simscape_rc_results.mat": {
       "bytes": 13125,
       "sha256": "6774e6a12ea1b8acef9eadc998bbc502fdf6b381e2ffccde6b26eceec30d85a0",
       "in_repo": false,
-      "waiver_reason": "Binary MATLAB data file not vendored per repository policy. SHA-256 pin allows verification against owner-held artifact. Remediation planned in Phase 3 (N-05)."
+      "waiver_reason": "Binary MATLAB data file not vendored per repository policy. SHA-256 pin allows verification against owner-held artifact. Final disposition: explicit waiver recorded (N-05, decision 6)."
     }
   },
   "remaining_gaps": [

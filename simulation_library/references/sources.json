@@ -311,7 +311,7 @@
     },
     {
       "id": "simscape-converters",
-      "title": "PS-Simulink Converter - Convert physical signal to Simulink signal",
+      "title": "PS-Simulink Converter - Convert physical signal into Simulink output signal",
       "publisher": "MathWorks",
       "url": "https://www.mathworks.com/help/simscape/ref/pssimulinkconverter.html",
       "version_scope": "R2026b online documentation",
@@ -326,7 +326,7 @@
     },
     {
       "id": "simscape-simulinkps-converter",
-      "title": "Simulink-PS Converter - Convert Simulink signal to physical signal",
+      "title": "Simulink-PS Converter - Convert Simulink input signal into physical signal",
       "publisher": "MathWorks",
       "url": "https://www.mathworks.com/help/simscape/ref/simulinkpsconverter.html",
       "version_scope": "R2026b online documentation",

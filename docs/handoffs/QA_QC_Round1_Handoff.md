@@ -116,7 +116,7 @@ find /c/Git/OpenDSS_AltDSS_Coding_Assist -type f -not -path '*/.git/*' | wc -l
 
 # 11. Negative test: checker is NOT full JSON Schema (D-05)
 grep -n "full JSON Schema 2020-12" simulation_library/schemas/README.md
-# Expected: Line 5 contains the disclaimer sentence
+# Expected: Line 25 contains the disclaimer sentence
 
 # 12. Verify no .gitattributes in fixture directories (D-15)
 ls simulation_library/examples/fixtures/.gitattributes 2>&1

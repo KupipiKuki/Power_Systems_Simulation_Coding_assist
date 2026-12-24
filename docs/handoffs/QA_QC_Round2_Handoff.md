@@ -10,7 +10,7 @@
 - **Date:** [YYYY-MM-DD]
 - **Repo:** `Power_Systems_Simulation_Coding_assist`
 - **Branch under review:** `codex/power-systems-simulation-0.1.0`
-- **Review boundary:** HEAD @ `e1c71ac` (Phase 4 complete)
+- **Review boundary:** HEAD @ `c356b27` (Phase 4 complete + Round 2 handoffs)
 - **Base for comparison:** `c76b224` (pre-remediation state, 34 files)
 - **Prior reviews:**
   - QA/QC Round 1 (DeepSeek): `docs/handoffs/QA_QC_Round1_Report.md` — FAIL on release claim

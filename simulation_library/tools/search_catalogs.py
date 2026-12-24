@@ -87,7 +87,7 @@ def cmd_check() -> int:
                 errors.append(f"TOOL_SOURCES[{tool!r}] references unknown source {sid!r}")
         # Check that at least one record uses this tool (warn, not error)
         if tool not in record_tools:
-            print(f"  note: TOOL_SOURCES has {tool!r} but no records use it", file=sys.stderr)
+            print(f"  note: TOOL_SOURCES has {tool!r} but no records use it")
 
     # 4. Observed-working records must have validation_run
     for record in records:

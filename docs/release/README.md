@@ -68,8 +68,10 @@ exists. It does not mean all checks passed. One record (ParaEMT) is
   not available on the development host.
 - **No CI/CD or pre-commit hooks** (D-30): beyond benchmark parity (reference
   repo also has none).
-- **Line-ending drift** (AR-06): `.gitattributes` protects `examples/` directory.
-  Broader normalization pending.
+- **Line-ending drift** (AR-06, R2-07): At HEAD, 64 files LF-only, 6 CRLF-only,
+  2 mixed (`AGENTS.md`, `simulation_library/schemas/source.schema.json`).
+  `.gitattributes` covers only `examples/`; the two mixed files are outside any
+  normalization policy. No repo-wide policy exists.
 
 ### Resolved in Phases 2-4 (no longer gaps)
 - ~~No troubleshooting catalog~~ → 8 entries in `references/troubleshooting.json`

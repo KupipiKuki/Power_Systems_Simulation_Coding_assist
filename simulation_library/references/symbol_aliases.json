@@ -48,14 +48,6 @@
       "record_ids": ["simscape.rc-network-required-blocks", "simscape.rc-pilot-workflow"],
       "source_ids": ["simscape-electrical-reference"],
       "notes": "The Electrical Reference block's port is programmatically named 'V' (voltage is zero at this node), not 'Ground' or 'gnd'."
-    },
-    {
-      "alias": "vT",
-      "canonical": "vT",
-      "context": "Controlled Voltage Source — physical signal input port",
-      "record_ids": ["simscape.rc-pilot-workflow"],
-      "source_ids": ["simscape-controlled-voltage-source"],
-      "notes": "No alias — the programmatic name 'vT' matches the display. Included for completeness as this port is commonly confused with conserving ports 'p'/'n'."
     }
   ]
 }
