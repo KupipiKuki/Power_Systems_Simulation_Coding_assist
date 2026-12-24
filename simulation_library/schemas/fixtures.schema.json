@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fixtures.schema.json",
+  "title": "Fixtures catalog",
+  "description": "Schema for fixtures.json. Catalogs regression fixtures with SHA-256 pinned inputs and links to validation records. Added in Phase 3.6 per D-09.",
+  "type": "object",
+  "required": ["schema_version", "fixtures"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fixture_id", "tool", "input_files", "validation_record", "expected_status"],
+        "properties": {
+          "fixture_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]+$"
+          },
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "input_files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path relative to simulation_library/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "SHA-256 of the repository blob (not working-tree bytes)."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "validation_record": {
+            "type": "string",
+            "description": "Path to validation.json relative to simulation_library/"
+          },
+          "expected_status": {
+            "type": "string",
+            "enum": ["passed", "partial", "failed", "not-run"],
+            "description": "Expected validation status. Must match the validation record."
+          },
+          "backend_required": {
+            "type": "boolean",
+            "description": "true if a backend runtime is needed to re-run this fixture."
+          },
+          "upstream_checkout_required": {
+            "type": "boolean",
+            "description": "true if this fixture requires an upstream repository checkout."
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

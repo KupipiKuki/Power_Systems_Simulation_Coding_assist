@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "validation.schema.json",
+  "title": "Simulation example validation record",
+  "description": "Governs all examples/*/validation.json files. Enforces a closed status vocabulary and evidence level. Backend-specific result fields are permitted as additional properties. Added in Phase 2 per QA/QC Round 1 finding N-04.",
+  "type": "object",
+  "required": ["schema_version", "status", "evidence_level", "review_date"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0",
+      "description": "Validation record schema version. Bump on breaking changes. 1.1.0 adds required review_date (AR-02)."
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date when this validation record was last reviewed or attested. Required for all records (AR-02)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["passed", "partial", "failed", "not-run"],
+      "description": "Closed vocabulary. passed = all checks within tolerance. partial = some checks passed, some failed or unresolved. failed = checks failed. not-run = not executed."
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": ["Official-current", "Official-versioned", "Observed-working", "Observed-export", "Example-only", "Inferred", "Unverified"],
+      "description": "Evidence level per docs/implementation_plan.md section 2. Observed-working requires a reproducible run with environment record."
+    },
+    "status_reason": {
+      "type": "string",
+      "description": "Required when status is partial or failed. Explains what passed and what did not."
+    },
+    "environment": {
+      "type": "object",
+      "description": "Runtime environment. Recommended for Observed-working claims.",
+      "properties": {
+        "interpreter": { "type": "string" },
+        "platform": { "type": "string" },
+        "backend_version": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "object",
+      "description": "Pinned artifacts with SHA-256. CRITICAL: every artifact listed here MUST exist in the repository. Evidence that cites a file the package does not contain is not evidence (N-05).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["bytes", "sha256"],
+        "properties": {
+          "bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "in_repo": {
+            "type": "boolean",
+            "description": "true if the artifact file exists in the repository. false if external/upstream. When false, a waiver_reason is required."
+          },
+          "waiver_reason": {
+            "type": "string",
+            "description": "Required when in_repo is false. Explains why the artifact is not vendored."
+          }
+        }
+      }
+    },
+    "remaining_gaps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Known limitations of this validation record."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "enum": ["partial", "failed"] } }
+      },
+      "then": {
+        "required": ["status_reason"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "evidence_level": { "const": "Observed-working" } }
+      },
+      "then": {
+        "required": ["environment"]
+      }
+    }
+  ]
+}

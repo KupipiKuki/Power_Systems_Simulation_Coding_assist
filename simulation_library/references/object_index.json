@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "objects": [
+    {
+      "tool": "dpsim",
+      "description": "DPsim power-system EMT and dynamic phasor simulation",
+      "record_ids": [
+        "dpsim.emt-rc"
+      ],
+      "example_ids": [
+        "dpsim.emt-rc"
+      ],
+      "source_ids": [
+        "dpsim-130",
+        "dpsim-130-python"
+      ],
+      "troubleshooting_ids": [
+        "dpsim-output-dir-must-be-fresh"
+      ],
+      "fixture_id": "dpsim-rc",
+      "validation_status": "passed"
+    },
+    {
+      "tool": "meep",
+      "description": "Meep FDTD electromagnetic field simulation",
+      "record_ids": [
+        "meep.flux-normalization"
+      ],
+      "example_ids": [
+        "meep.flux-normalization"
+      ],
+      "source_ids": [
+        "meep-129",
+        "meep-136",
+        "meep-docs"
+      ],
+      "troubleshooting_ids": [
+        "meep-version-source-gap"
+      ],
+      "fixture_id": "meep-vacuum",
+      "validation_status": "passed"
+    },
+    {
+      "tool": "mufem",
+      "description": "mufem finite-element multiphysics simulation",
+      "record_ids": [
+        "mufem.electrostatics"
+      ],
+      "example_ids": [
+        "mufem.electrostatics"
+      ],
+      "source_ids": [
+        "mufem-0863",
+        "mufem-docs",
+        "mufem-e4f953c",
+        "mufem-source"
+      ],
+      "troubleshooting_ids": [],
+      "fixture_id": "mufem-charged-cube",
+      "validation_status": "passed"
+    },
+    {
+      "tool": "openems",
+      "description": "openEMS FDTD electromagnetic field simulation",
+      "record_ids": [
+        "openems.patch-regression"
+      ],
+      "example_ids": [
+        "openems.patch-regression"
+      ],
+      "source_ids": [
+        "openems-037",
+        "openems-docs"
+      ],
+      "troubleshooting_ids": [
+        "openems-tutorial-sha-mismatch"
+      ],
+      "fixture_id": "openems-patch",
+      "validation_status": "passed"
+    },
+    {
+      "tool": "paraemt",
+      "description": "ParaEMT parallel EMT simulation",
+      "record_ids": [
+        "paraemt.serial-two-area"
+      ],
+      "example_ids": [
+        "paraemt.serial-two-area"
+      ],
+      "source_ids": [
+        "paraemt-d79d735",
+        "paraemt-source"
+      ],
+      "troubleshooting_ids": [
+        "paraemt-near-trip-accuracy"
+      ],
+      "fixture_id": "paraemt-two-area",
+      "validation_status": "partial"
+    },
+    {
+      "tool": "pyspice",
+      "description": "PySpice circuit simulation via SPICE backends",
+      "record_ids": [
+        "pyspice.ngspice-rc"
+      ],
+      "example_ids": [
+        "pyspice.ngspice-rc"
+      ],
+      "source_ids": [
+        "ngspice-45",
+        "pyspice-15"
+      ],
+      "troubleshooting_ids": [
+        "ngspice-spinit-not-found",
+        "pyspice-ngspice-version-warning"
+      ],
+      "fixture_id": "pyspice-rc",
+      "validation_status": "passed"
+    },
+    {
+      "tool": "simscape-electrical",
+      "description": "Simscape Electrical physical network modeling (MATLAB/Simulink)",
+      "record_ids": [
+        "simscape.addconnection",
+        "simscape.foundation-electrical-rc-components",
+        "simscape.rc-network-required-blocks",
+        "simscape.rc-pilot-workflow"
+      ],
+      "example_ids": [
+        "simscape.rc-pilot-workflow"
+      ],
+      "source_ids": [
+        "simscape-addconnection",
+        "simscape-capacitor",
+        "simscape-controlled-voltage-source",
+        "simscape-converters",
+        "simscape-electrical-network-setup",
+        "simscape-electrical-reference",
+        "simscape-resistor",
+        "simscape-simulinkps-converter",
+        "simscape-solver-configuration",
+        "simscape-voltage-sensor",
+        "simulink-programmatic-modeling",
+        "simulink-to-workspace"
+      ],
+      "troubleshooting_ids": [
+        "sha-pin-line-ending-drift",
+        "simscape-pssimulink-port-name"
+      ],
+      "fixture_id": "simscape-rc",
+      "validation_status": "passed"
+    },
+    {
+      "tool": "simulink",
+      "description": "Simulink block diagram modeling and simulation",
+      "record_ids": [
+        "simulink.sim-output-logging"
+      ],
+      "example_ids": [],
+      "source_ids": [
+        "simulink-logged-output",
+        "simulink-to-workspace"
+      ],
+      "troubleshooting_ids": []
+    }
+  ]
+}

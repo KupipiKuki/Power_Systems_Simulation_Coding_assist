@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "object_index.schema.json",
+  "title": "Thin object index",
+  "description": "Schema for object_index.json. Thin index: one record per tool/backend pointing to catalogs, records, examples, and validation. NOT a second property catalog — property data lives only in records.json. Added in Phase 4.1 per D-12.",
+  "type": "object",
+  "required": ["schema_version", "objects"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "record_ids", "example_ids", "source_ids"],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Tool/backend identifier matching records.json tool enum."
+          },
+          "description": {
+            "type": "string",
+            "description": "Brief description of what this tool covers."
+          },
+          "record_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "IDs of records in catalogs/records.json for this tool."
+          },
+          "example_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "IDs of example records for this tool."
+          },
+          "source_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "IDs of sources in references/sources.json for this tool."
+          },
+          "fixture_id": {
+            "type": "string",
+            "description": "Fixture ID in references/fixtures.json, if applicable."
+          },
+          "validation_status": {
+            "type": "string",
+            "enum": ["passed", "partial", "failed", "not-run"],
+            "description": "Validation status from the fixture's validation.json."
+          },
+          "troubleshooting_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "IDs of troubleshooting entries affecting this tool."
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

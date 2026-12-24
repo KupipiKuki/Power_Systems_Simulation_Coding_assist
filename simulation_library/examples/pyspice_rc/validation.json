@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.1.0",
+  "review_date": "2026-12-19",
+  "status": "passed",
+  "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "CPython 3.14.4, Ubuntu WSL x64",
+    "platform": "Ubuntu WSL x64",
+    "backend_version": "PySpice 1.5 with libngspice0 45.2+ds-1"
+  },
+  "version": "PySpice 1.5 with libngspice0 45.2+ds-1",
+  "samples": 619,
+  "max_error_V": 5.520986269158534e-06,
+  "tolerance_V": 0.002,
+  "warnings": [
+    "PySpice identified ngspice 45 as unsupported",
+    "ngspice did not find spinit in the disposable environment"
+  ],
+  "scope": "Observed behavior for the original RC fixture only"
+}

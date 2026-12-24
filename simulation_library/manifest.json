@@ -1,9 +1,11 @@
 {
   "name": "power_systems_simulation_library",
-  "status": "simscape-rc-validated",
+  "status": "released",
   "schema_version": "0.1.0",
   "source_check_date": "2026-12-17",
   "plan": "docs/implementation_plan.md",
+  "io_evidence_guide": "docs/workflows/simulation_io_evidence.md",
+
   "source_inventory": "references/sources.json",
   "targets": {
     "mathworks": {
@@ -13,48 +15,67 @@
         "Simscape",
         "Simscape Electrical"
       ],
-      "tested_versions": ["MATLAB 26.1.0.3251617 (R2026a) Update 2 with Simulink and Simscape"],
+      "tested_versions": [
+        "MATLAB 26.1.0.3251617 (R2026a) Update 2 with Simulink and Simscape"
+      ],
       "version_scope": "Pilot targets MATLAB/Simulink/Simscape R2025a or later because simscape.addConnection was introduced in R2025a; current online sources consulted were R2026b. The RC pilot passed on R2026a Update 2."
     },
     "dpsim": {
-      "tested_versions": [],
-      "version_scope": "Release not yet selected"
+      "tested_versions": [
+        "DPsim 1.3.0 on Windows x64"
+      ],
+      "version_scope": "Single-phase EMT RC fixture; dynamic phasor use is documented separately."
     },
     "paraemt": {
-      "tested_versions": [],
-      "version_scope": "Repository revision not yet selected"
+      "tested_versions": [
+        "d79d735a4a587d56c5b88187d1a499195b6b2b84 on Windows x64 Python 3.11.18"
+      ],
+      "version_scope": "Serial two-area execution and agreement away from the generator trip; near-event sensitivity remains open."
     },
     "pyspice": {
-      "tested_versions": [],
-      "version_scope": "Release and backend not yet selected"
+      "tested_versions": [
+        "PySpice 1.5 / ngspice 45.2 on Ubuntu WSL"
+      ],
+      "version_scope": "RC fixture passed with backend compatibility and startup warnings."
     },
     "meep": {
-      "tested_versions": [],
-      "version_scope": "Release not yet selected"
+      "tested_versions": [
+        "Meep 1.29.0 on Ubuntu WSL"
+      ],
+      "version_scope": "One-dimensional vacuum flux balance at two resolutions."
     },
     "openems": {
-      "tested_versions": [],
-      "version_scope": "Release not yet selected"
+      "tested_versions": [
+        "openEMS 0.37.0 / CSXCAD 0.7.0 on Windows x64"
+      ],
+      "version_scope": "Input reflection comparison for the bundled patch example."
     },
     "mufem": {
-      "tested_versions": [],
-      "version_scope": "Release not yet selected"
+      "tested_versions": [
+        "mufem 0.8.63 on Windows x64"
+      ],
+      "version_scope": "Pinned upstream charged-cube run and field export."
     }
   },
   "validation": {
-    "source_inventory": "Official MathWorks API/component/solver/logging sources added; accessed 2026-12-17",
-    "package_checker": "passed with WinPython 3.14.7; see pilot validation report",
-    "catalog": "5 schema-compatible records; package and citation lookup verified",
-    "runtime": "Owner verification passed on MATLAB R2026a Update 2. Saved waveform independently checked against the analytic reference.",
-    "examples": "Simscape RC transient observed working; see examples/simscape_rc/validation.json"
+    "source_inventory": "38 sources with citation metadata; accessed 2026-12-17 through 2026-12-23; architect-verified",
+    "package_checker": "passed (38 sources, 11 records); see docs/handoffs/QA_QC_Round2_Report.md",
+    "catalog": "38 sources, 11 records, 8 troubleshooting entries, 7 fixtures, 8 object index entries, 7 symbol aliases; citation retrieval and validation-file checks passed.",
+    "schema_validation": "13/13 files pass full JSON Schema Draft 2020-12 (validate_catalogs.py); subset checker (check_package.py) also passes.",
+    "runtime": "See docs/backend_validation.md for per-backend observations and reproduction instructions. Backend runtimes not installed on development host; validation records attested from original run environments.",
+    "examples": "One scoped runtime fixture per backend. ParaEMT near-trip waveform comparison did not meet target (status: partial). All 7 validation records schema-valid (v1.1.0)."
   },
   "known_gaps": [
-    "The Simscape RC run established behavior on R2026a Update 2. Other intended MATLAB releases remain open.",
-    "DPsim, ParaEMT, PySpice, Meep, openEMS and mufem target versions/environments and examples remain open.",
-    "No cross-tool workflow is implemented."
+    "Simscape RC artifacts (.slx, .mat) pinned by SHA-256 but not vendored; explicit waiver recorded (decision 6).",
+    "ParaEMT refined-step voltage traces differed near the generator trip (77.5% peak delta). Validation status: partial. No pointwise transient-accuracy claim in that interval.",
+    "The PySpice/ngspice fixture passed with backend compatibility warnings (recorded in validation record).",
+    "The mufem replay confirms execution and energy output; mesh convergence remains open.",
+    "Feeder-to-EMT operating-point mapping is documented and has not been executed as a full transfer.",
+    "Golden output baselines pending backend runtimes; fixtures infrastructure (SHA pins + harness) in place.",
+    "Two examples (paraemt_two_area, mufem_charged_cube) require upstream checkout; run_upstream.py wrappers provide verification and reproduction guidance."
   ],
   "next_actions": [
-    "Replay the Simscape RC fixture on additional intended releases when those environments are available.",
-    "Continue DPsim and ParaEMT pilots after pinning target releases/revisions and environments."
-  ]
+    "Extend only with separately pinned validation evidence. Treat public examples as regression fixtures when qualifying NCM specialists."
+  ],
+  "library_version": "0.1.0"
 }

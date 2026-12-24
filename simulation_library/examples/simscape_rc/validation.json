@@ -1,7 +1,13 @@
 {
-  "status": "run-successful",
+  "schema_version": "1.1.0",
   "review_date": "2026-12-19",
+  "status": "passed",
   "evidence_level": "Observed-working",
+  "environment": {
+    "interpreter": "MATLAB 26.1.0.3251617 (R2026a) Update 2",
+    "platform": "Windows x64",
+    "backend_version": "Simulink + Simscape (R2026a Update 2)"
+  },
   "target_application_validation": "Owner executed the RC model in MATLAB R2026a Update 2. The saved waveforms were independently checked against the analytic reference.",
   "source_edit": "The PS-Simulink Converter uses physical-signal input port \"input\".",
   "source_sha256": "a55662f505b05eb4f3dea28f05d2f7a9513203d94405e767bbd17077dd915666",
@@ -33,14 +39,19 @@
   "artifacts": {
     "simscape_rc_pilot.slx": {
       "bytes": 65754,
-      "sha256": "9c4b21c04449b682852022d5c8275f2fec657effe41cbfaa6481e7c2b245fa25"
+      "sha256": "9c4b21c04449b682852022d5c8275f2fec657effe41cbfaa6481e7c2b245fa25",
+      "in_repo": false,
+      "waiver_reason": "Binary MATLAB model file not vendored per repository policy. SHA-256 pin allows verification against owner-held artifact. Final disposition: explicit waiver recorded (N-05, decision 6)."
     },
     "simscape_rc_results.mat": {
       "bytes": 13125,
-      "sha256": "6774e6a12ea1b8acef9eadc998bbc502fdf6b381e2ffccde6b26eceec30d85a0"
+      "sha256": "6774e6a12ea1b8acef9eadc998bbc502fdf6b381e2ffccde6b26eceec30d85a0",
+      "in_repo": false,
+      "waiver_reason": "Binary MATLAB data file not vendored per repository policy. SHA-256 pin allows verification against owner-held artifact. Final disposition: explicit waiver recorded (N-05, decision 6)."
     }
   },
   "remaining_gaps": [
-    "Replay on other intended MATLAB releases before extending the observed-working claim."
+    "Replay on other intended MATLAB releases before extending the observed-working claim.",
+    "Pinned artifacts (.slx, .mat) are not vendored in the repository (N-05). SHA-256 pins allow verification against owner-held copies."
   ]
 }

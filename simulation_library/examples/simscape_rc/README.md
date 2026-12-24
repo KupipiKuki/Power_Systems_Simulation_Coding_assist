@@ -2,7 +2,7 @@
 
 ## Scope and release
 
-`run_simscape_rc.m` creates and simulates a first-order series-R/shunt-C circuit using Simscape Foundation Electrical blocks in a Simulink model. The example uses `simscape.addConnection`, introduced in R2025a, so the minimum intended release is MATLAB/Simulink/Simscape R2025a. The source pages consulted are the current R2026b online documentation as of 2026-12-17; the target installation release is not known. The script detects required installed products and licenses and refuses to overwrite its model or result files.
+`run_simscape_rc.m` creates and simulates a first-order series-R/shunt-C circuit using Simscape Foundation Electrical blocks in a Simulink model. The example uses `simscape.addConnection`, introduced in R2025a, so the minimum intended release is MATLAB/Simulink/Simscape R2025a. The source pages consulted are the current R2026b online documentation as of 2026-12-17; the observed target run used MATLAB R2026a Update 2. The script detects required installed products and licenses and refuses to overwrite its model or result files.
 
 The example does not use historical Specialized Power Systems blocks. It uses `fl_lib` Foundation blocks, the `nesl_utility` converter and Solver Configuration blocks, and Simulink Step/To Workspace blocks. The source and component path/port/parameter details are linked through `simulation_library/references/sources.json` and `catalogs/records.json`.
 

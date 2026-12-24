@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "fixtures": [
+    {
+      "fixture_id": "dpsim-rc",
+      "tool": "dpsim",
+      "input_files": [
+        {
+          "path": "examples/dpsim_rc/run_rc.py",
+          "sha256": "f131dabf114a440864d4fc2fb87576d191af25daecf56ee4d07c05a499b597a0"
+        },
+        {
+          "path": "examples/dpsim_rc/requirements.txt",
+          "sha256": "04c9bffdfb2ae121e80b2c5009800a21bd4e83ec0fba53d28a4f86d1a8bd55a8"
+        }
+      ],
+      "validation_record": "examples/dpsim_rc/validation.json",
+      "expected_status": "passed",
+      "backend_required": true,
+      "upstream_checkout_required": false
+    },
+    {
+      "fixture_id": "pyspice-rc",
+      "tool": "pyspice",
+      "input_files": [
+        {
+          "path": "examples/pyspice_rc/run_rc.py",
+          "sha256": "d2b65b7b202984133996970f9c26704ed8219a59c273f186b367788947850b5e"
+        },
+        {
+          "path": "examples/pyspice_rc/requirements.txt",
+          "sha256": "602744771333cd2817513cc881236ad2fdd66a37e38a2d445111381e5bb00fc5"
+        }
+      ],
+      "validation_record": "examples/pyspice_rc/validation.json",
+      "expected_status": "passed",
+      "backend_required": true,
+      "upstream_checkout_required": false
+    },
+    {
+      "fixture_id": "meep-vacuum",
+      "tool": "meep",
+      "input_files": [
+        {
+          "path": "examples/meep_vacuum/run_flux.py",
+          "sha256": "80d29d4870ce2d4f5d95ea8e1d8c4660cf77fa6a5ccc6f35365a935b76a998e6"
+        }
+      ],
+      "validation_record": "examples/meep_vacuum/validation.json",
+      "expected_status": "passed",
+      "backend_required": true,
+      "upstream_checkout_required": false
+    },
+    {
+      "fixture_id": "openems-patch",
+      "tool": "openems",
+      "input_files": [
+        {
+          "path": "examples/openems_patch/run_patch.py",
+          "sha256": "139754bde3fad7609c912ff754b12db4de29a35dfe26f7fab205194f997f1403"
+        }
+      ],
+      "validation_record": "examples/openems_patch/validation.json",
+      "expected_status": "passed",
+      "backend_required": true,
+      "upstream_checkout_required": false
+    },
+    {
+      "fixture_id": "paraemt-two-area",
+      "tool": "paraemt",
+      "input_files": [
+        {
+          "path": "examples/paraemt_two_area/run_upstream.py",
+          "sha256": "12cb28b8fe23ea717a1576c8ac22463c5bbf0554ed0e86632d04825019caf1df"
+        }
+      ],
+      "validation_record": "examples/paraemt_two_area/validation.json",
+      "expected_status": "partial",
+      "backend_required": true,
+      "upstream_checkout_required": true
+    },
+    {
+      "fixture_id": "mufem-charged-cube",
+      "tool": "mufem",
+      "input_files": [
+        {
+          "path": "examples/mufem_charged_cube/run_upstream.py",
+          "sha256": "3c70d403f8011250c55efd3e2c648df51ada52a390cc54ec07bd2c9c4ebb9fab"
+        }
+      ],
+      "validation_record": "examples/mufem_charged_cube/validation.json",
+      "expected_status": "passed",
+      "backend_required": true,
+      "upstream_checkout_required": true
+    },
+    {
+      "fixture_id": "simscape-rc",
+      "tool": "simscape-electrical",
+      "input_files": [
+        {
+          "path": "examples/simscape_rc/run_simscape_rc.m",
+          "sha256": "a55662f505b05eb4f3dea28f05d2f7a9513203d94405e767bbd17077dd915666"
+        }
+      ],
+      "validation_record": "examples/simscape_rc/validation.json",
+      "expected_status": "passed",
+      "backend_required": true,
+      "upstream_checkout_required": false
+    }
+  ]
+}

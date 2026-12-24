@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "aliases": [
+    {
+      "alias": "PS",
+      "canonical": "input",
+      "context": "PS-Simulink Converter block — physical signal input port (receives physical signal from the physical network)",
+      "record_ids": ["simscape.rc-pilot-workflow"],
+      "source_ids": ["simscape-converters"],
+      "notes": "The block's display label shows 'PS' but the programmatic port name is 'input'. Using 'PS' in simscape.addConnection() fails. Runtime-verified in the simscape_rc pilot: addConnection(VcSensor, 'V', OutputConverter, 'input'). The label-vs-name distinction is documented on the simscape.addConnection page; the dedicated converter reference page shows the display label in its ports table. See troubleshooting entry: simscape-pssimulink-port-name."
+    },
+    {
+      "alias": "Simulink-PS",
+      "canonical": "output",
+      "context": "Simulink-PS Converter block — physical signal output port (sends physical signal to the physical network)",
+      "record_ids": ["simscape.rc-pilot-workflow"],
+      "source_ids": ["simscape-simulinkps-converter"],
+      "notes": "The block's display label shows 'Simulink-PS' but the programmatic port name is 'output'. Runtime-verified in the simscape_rc pilot: addConnection(InputConverter, 'output', Source, 'vT'). Same label-vs-name distinction as the PS-Simulink Converter."
+    },
+    {
+      "alias": "Port_1",
+      "canonical": "port",
+      "context": "Solver Configuration block — physical network connection port",
+      "record_ids": ["simscape.rc-network-required-blocks", "simscape.rc-pilot-workflow"],
+      "source_ids": ["simscape-solver-configuration"],
+      "notes": "The Ports table shows display name 'Port_1' but the programmatic port name is 'port'. MathWorks' own addConnection example uses '\"port\"'. Verified by architect Round 1."
+    },
+    {
+      "alias": "+",
+      "canonical": "p",
+      "context": "Foundation Electrical blocks (Resistor, Capacitor, Voltage Source, Voltage Sensor) — positive conserving port",
+      "record_ids": ["simscape.foundation-electrical-rc-components", "simscape.rc-pilot-workflow"],
+      "source_ids": ["simscape-resistor", "simscape-capacitor"],
+      "notes": "Port labels show '+' and '−' but programmatic names are 'p' and 'n'. The addConnection documentation explicitly states: 'port names are p and n ... different than the port labels.'"
+    },
+    {
+      "alias": "−",
+      "canonical": "n",
+      "context": "Foundation Electrical blocks (Resistor, Capacitor, Voltage Source, Voltage Sensor) — negative conserving port",
+      "record_ids": ["simscape.foundation-electrical-rc-components", "simscape.rc-pilot-workflow"],
+      "source_ids": ["simscape-resistor", "simscape-capacitor"],
+      "notes": "See '+' alias note. Programmatic name is 'n', not '−'."
+    },
+    {
+      "alias": "Ground",
+      "canonical": "V",
+      "context": "Electrical Reference block — conserving port",
+      "record_ids": ["simscape.rc-network-required-blocks", "simscape.rc-pilot-workflow"],
+      "source_ids": ["simscape-electrical-reference"],
+      "notes": "The Electrical Reference block's port is programmatically named 'V' (voltage is zero at this node), not 'Ground' or 'gnd'."
+    }
+  ]
+}
