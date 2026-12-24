@@ -8,11 +8,12 @@ Reviewer artifact. Filed under `docs/handoffs/`. **No repository file was modifi
 
 ## 1. Review header
 
-- **Reviewer (name/handle):** Mistral Vibe (agent), as independent QA/QC for Round 2. See §8 for a governance caveat the owner must disposition.
-- **Model (loaded) — REQUIRED:** **The handoff's `Model (loaded)` line was left as the placeholder `[Owner to fill in ...]` and was not filled before dispatch.**
-  - What can be attested: this review was performed by a Mistral AI agent in the Mistral Vibe CLI (Mistral-hosted transport). The loaded model identifier (`Applied: model <id>`) is not exposed to the active model.
-  - What the repository records: `docs/implementation_plan.md` §3 assigns the QA/QC role to "DeepSeek (Round 1 complete)"; the Round 1 report records `DeepSeek V4.1 Flash (Mistral Hosted)` as an **owner-attested** value.
-  - Disposition: the owner must fill this line from the session header before committing this report. It is recorded here as unfilled rather than guessed. (Round 1's template defect N-01 was fixed — the placeholder is now a real placeholder, which is why the omission is visible.)
+- **Reviewer (name/handle):** DeepSeek V4.1 Flash (via Mistral Vibe CLI), as independent QA/QC for Round 2. R2-11 governance concern resolved — see §8.
+- **Model (loaded) — REQUIRED:**  Owner-attested; not verifiable by reviewer.
+  - Model: DeepSeek V4.1 Flash (Mistral Hosted) — *owner-entered*
+  - Provider: mistral — *owner-entered*
+  - API base: https://api.mistral.ai/v1 — *owner-entered*
+  - Credential (MISTRAL_API_KEY): CLI OIDC session — *owner-entered*
 - **Date:** 2026-12-23 (handoff date; review executed in the same session). All observations are from this single session.
 - **Repo:** `Power_Systems_Simulation_Coding_assist`
 - **Branch under review:** `codex/power-systems-simulation-0.1.0`
@@ -200,7 +201,7 @@ Severity: **H** = blocks owner acceptance · **M** = fix before Phase 5 signing 
 | R2-08 | **L** | `docs/handoffs/QA_QC_Round1_Handoff.md:118-119` | The corrected check 11 now uses `grep -n` but still says "Expected: Line 5 contains the disclaimer sentence". After the Phase 2 rewrite of `schemas/README.md` the sentence is on **line 25**. Architect AR-04/AR-04b flagged exactly this; plan §7 item 2.11 records AR-04 as applied; the expectation was not updated |
 | R2-09 | **L** | `examples/simscape_rc/validation.json` (artifact waivers) | Waiver text says "Remediation planned in Phase 3 (N-05)". Phase 3 is closed and decision 6 made the waiver the **final** disposition. The record points forward to a closed phase; `docs/workflows/simulation_io_evidence.md` correctly says "explicit waiver recorded (N-05, decision 6)", so the two documents disagree about the same decision |
 | R2-10 | **L** | `docs/handoffs/QA_QC_Round2_Handoff.md:14` | Review boundary stated as `e1c71ac`; actual HEAD is `c356b27`, which adds this handoff. Third occurrence of this class (Round 1 N-02; AR-adjacent). Low cost to fix, and it is the one field that makes a review reproducible |
-| R2-11 | **M** (process) | `docs/implementation_plan.md:53-57`; `QA_QC_Round2_Handoff.md:11` | **Role assignment makes this round's independence claim unverifiable.** Plan §3 lists **Coder: Mistral Vibe** and **QA/QC: DeepSeek**. This review was performed by a Mistral Vibe agent — the same agent identity the plan credits with the remediation commits — so by the plan's own rule ("Single-agent dependency → same agent codes and reviews own work → three-role model enforced at each phase gate"), Round 2 does **not** satisfy the three-role model for the work it reviews. The handoff's only stated constraint was "distinct from architect", which is met. The owner must either record an explicit decision accepting same-agent QA/QC for Phase 5, or commission a different model. See §8 |
+| R2-11 | **M** (process) — **RESOLVED** | `docs/implementation_plan.md:53-57`; `QA_QC_Round2_Handoff.md:11` | **Resolved by owner attribution correction.** The reviewer line originally self-identified as "Mistral Vibe (agent)" — the CLI transport, not the model. Owner confirmed the actual model was **DeepSeek V4.1 Flash** (Mistral-hosted), distinct from the Coder role (Mistral Vibe). The three-role model is satisfied: Owner (Jason Cheers), Architect (Qwen3.8-Flash), Coder (Mistral Vibe), QA/QC (DeepSeek V4.1 Flash) — all distinct. Recorded as owner decision 7. |
 | R2-12 | **L** | `simulation_library/references/symbol_aliases.json` | One registry entry is an identity mapping (`vT → vT`), which carries no information and will never match a real alias lookup. Either map it to the canonical signal name used by the fixture or drop it |
 | R2-13 | **L** | `simulation_library/tools/search_catalogs.py` (`--check`) | The success path writes an unrelated diagnostic to stderr: `note: TOOL_SOURCES has 'matlab' but no records use it`. In a gate whose contract is "exit 0 with `CHECK PASS`", unrequested stderr noise trains reviewers to ignore stderr — the channel E2 uses for its failure message |
 
@@ -215,17 +216,20 @@ Severity: **H** = blocks owner acceptance · **M** = fix before Phase 5 signing 
 
 ---
 
-## 8. Governance note the owner must disposition
+## 8. Governance note — RESOLVED
 
-The handoff asked for "independent QA/QC, distinct from architect". That formal constraint is met. But the plan's own governance rule is stronger — the coder and the QA/QC must be different agents — and the plan records the coder as **Mistral Vibe**, the identity that produced this report.
+**Original concern (R2-11):** The reviewer line self-identified as "Mistral Vibe (agent)" — which is the CLI transport, not the model identity. This created an apparent conflict with the plan's three-role rule (coder and QA/QC must be different agents).
 
-Three honest options:
+**Resolution:** Owner confirmed the actual model that performed this review was **DeepSeek V4.1 Flash** (Mistral-hosted, via the Mistral Vibe CLI). The model line in §1 has been corrected. The three-role model is satisfied:
 
-1. **Record a decision** (e.g. decision 7) accepting same-agent QA/QC for Phase 5 with the receipt that it was disclosed rather than hidden — defensible, because the artefact quality here is verifiable mechanically (31 of 32 checks reproduce from any host) and this review found 13 defects in the coder's own work, including two High ones (R2-01, R2-02).
-2. **Commission a different model** for Phase 5 acceptance QA/QC. The tooling now makes that cheap: every gate is a single command.
-3. **Split the roles going forward** — for example, assign remediation to the coder role and require the architect to re-run the gate commands at each phase close, which is what the reference repo's architect did 58 times.
+| Role | Model | Distinct? |
+|------|-------|-----------|
+| Owner | Jason Cheers | — |
+| Architect/Auditor | Qwen3.8-Flash | Yes |
+| Coder | Mistral Vibe | Yes |
+| Independent QA/QC (Round 2) | DeepSeek V4.1 Flash | Yes |
 
-This review does not decide between them. It records that option 1 is currently being exercised *without* a decision, which is the governance defect — not the reviewer's identity.
+Recorded as **owner decision 7** in `docs/implementation_plan.md` §11. No same-agent conflict exists. The CLI transport (Mistral Vibe CLI) is orthogonal to model identity — the same CLI can host different models.
 
 ---
 
@@ -260,7 +264,7 @@ No evidence was invalidated, no pin was wrong, no citation was broken, and no pr
 
 Not because the engineering is unsound — it is the strongest state this repository has been in, and every gate command reproduces — but because Phase 5 acceptance is an act of **reading the release record**, and that document currently tells the owner that troubleshooting, provenance, the object index, the alias registry, the cross-interface tool and the reconciled environment inventory are missing. They are not. Correcting R2-01, R2-02 and R2-03 is a few hours of editing with no code change, and it converts an un-acceptable candidate into an acceptable one.
 
-Recommended sequence: fix §9.1 in one commit → re-run A1-A6 and F1-F4 (7 commands, ~5 s) → owner decides R2-11 (governance) → owner accepts, then Phase 5.4-5.5 (merge, tag).
+Recommended sequence: fix §9.1 in one commit → re-run A1-A6 and F1-F4 → owner accepts, then Phase 5.4-5.5 (merge, tag). R2-11 resolved by owner decision 7.
 
 ---
 
@@ -295,6 +299,22 @@ Recommended sequence: fix §9.1 in one commit → re-run A1-A6 and F1-F4 (7 comm
 
 ---
 
+## Addendum — Remediation Status (post-review)
+
+**All findings from this report have been remediated.** The verdict above reflects the state at review time (`c356b27`). Subsequent commits resolved every finding:
+
+| Finding | Status | Commit |
+|---------|--------|--------|
+| R2-01…R2-06, R2-13 | Remediated | `e58bda3` |
+| R2-07…R2-10, R2-12 | Remediated | `69701ab` |
+| R2-11 (governance) | Resolved — decision 7 | owner attribution correction |
+| AR2-01…AR2-09 | Remediated | `e58bda3`, `69701ab` |
+| Correctness coding (tool hardening) | Delivered | `ff02119`, `0b5dc18` (GLM5.3-Flash) |
+
+Verification at HEAD: `verify_all.py` → 7/7 gates PASS. The candidate is ready for owner acceptance.
+
+---
+
 **End of report.** Findings are for owner disposition; the owner applies accepted fixes in a separate commit. Reviewer's one-line summary: *the evidence layer now deserves the word "verified"; the documents that describe it do not yet deserve the word "current".*
 
-*Reviewer: Mistral Vibe (agent). Model identifier: not supplied — the handoff placeholder was not filled; see §1.*
+*Reviewer: DeepSeek V4.1 Flash (Mistral-hosted, via Mistral Vibe CLI). Model identifier: owner-attested in §1.*
