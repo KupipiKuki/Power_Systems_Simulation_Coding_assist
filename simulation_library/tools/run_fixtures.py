@@ -29,8 +29,34 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-LIBRARY_ROOT = REPO_ROOT / "simulation_library"
+def find_repo_root() -> Path:
+    """Find the git repository root dynamically.
+
+    Works in both the normal repo layout and scratch copies. Uses `git rev-parse`
+    when available, falls back to walking up from __file__.
+    """
+    import subprocess
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, timeout=5,
+            cwd=str(Path(__file__).resolve().parent),
+        )
+        if result.returncode == 0:
+            return Path(result.stdout.strip())
+    except (subprocess.TimeoutExpired, OSError):
+        pass
+    # Fallback: walk up from __file__ looking for .git
+    current = Path(__file__).resolve().parent
+    for parent in [current, *current.parents]:
+        if (parent / ".git").exists():
+            return parent
+    # Last resort: assume standard layout (tools/ -> simulation_library/ -> repo_root)
+    return Path(__file__).resolve().parent.parent.parent
+
+
+REPO_ROOT = find_repo_root()
+LIBRARY_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = LIBRARY_ROOT / "references" / "fixtures.json"
 
 

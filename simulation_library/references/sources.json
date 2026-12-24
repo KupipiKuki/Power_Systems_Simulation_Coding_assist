@@ -483,9 +483,9 @@
     },
     {
       "id": "meep-129",
-      "title": "Meep 1.29.0 distribution",
-      "publisher": "Meep project",
-      "url": "https://pypi.org/project/pymeep/1.29.0/",
+      "title": "Meep 1.29.0 release tag",
+      "publisher": "Meep project (NanoComp)",
+      "url": "https://github.com/NanoComp/meep/releases/tag/v1.29.0",
       "version_scope": "1.29.0",
       "accessed": "2026-12-23",
       "topics": [

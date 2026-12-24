@@ -28,8 +28,11 @@ def check():
  source_doc=load(ROOT/'references'/'sources.json')
  catalog=load(ROOT/'catalogs'/'records.json')
  troubleshooting_doc=load(ROOT/'references'/'troubleshooting.json')
+ fixtures_doc=load(ROOT/'references'/'fixtures.json')
+ aliases_doc=load(ROOT/'references'/'symbol_aliases.json')
+ objidx_doc=load(ROOT/'references'/'object_index.json')
  manifest=load(ROOT/'manifest.json')
- if not all(obj(x) for x in (src_schema,rec_schema,val_schema,ts_schema,source_doc,catalog,troubleshooting_doc,manifest)):
+ if not all(obj(x) for x in (src_schema,rec_schema,val_schema,ts_schema,source_doc,catalog,troubleshooting_doc,fixtures_doc,aliases_doc,objidx_doc,manifest)):
   return errors,0,0
 
  # Ensure schemas themselves are readable and carry the supported contract markers.
@@ -182,6 +185,55 @@ def check():
    errors.append(f'{tlabel}.evidence {t["evidence"]!r} outside enum')
   for sid in t.get('source_ids',[]):
    if sid not in ids:errors.append(f'{tlabel} references unknown source {sid}')
+
+ # Validate symbol_aliases.json referential integrity (AR2-04)
+ record_ids_set={r.get('id') for r in records if obj(r)}
+ if obj(aliases_doc):
+  aliases=aliases_doc.get('aliases',[])
+  if not isinstance(aliases,list):
+   errors.append('symbol_aliases.json: aliases must be array')
+   aliases=[]
+  for i,a in enumerate(aliases):
+   alabel=f'symbol_aliases[{i}]'
+   if not obj(a):errors.append(f'{alabel} must be object');continue
+   for req in ('alias','canonical','context','record_ids','source_ids'):
+    if req not in a:errors.append(f'{alabel} missing {req}')
+   for rid in a.get('record_ids',[]):
+    if rid not in record_ids_set:
+     errors.append(f'{alabel} references unknown record {rid}')
+   for sid in a.get('source_ids',[]):
+    if sid not in ids:
+     errors.append(f'{alabel} references unknown source {sid}')
+
+ # Validate object_index.json referential integrity (AR2-04)
+ fixture_ids_set=set()
+ if obj(fixtures_doc):
+  fixture_ids_set={f.get('fixture_id') for f in fixtures_doc.get('fixtures',[]) if obj(f)}
+ if obj(objidx_doc):
+  objects=objidx_doc.get('objects',[])
+  if not isinstance(objects,list):
+   errors.append('object_index.json: objects must be array')
+   objects=[]
+  for i,o in enumerate(objects):
+   olabel=f'object_index[{i}]'
+   if not obj(o):errors.append(f'{olabel} must be object');continue
+   for req in ('tool','record_ids','example_ids','source_ids'):
+    if req not in o:errors.append(f'{olabel} missing {req}')
+   for rid in o.get('record_ids',[]):
+    if rid not in record_ids_set:
+     errors.append(f'{olabel} references unknown record {rid}')
+   for rid in o.get('example_ids',[]):
+    if rid not in record_ids_set:
+     errors.append(f'{olabel} references unknown example record {rid}')
+   for sid in o.get('source_ids',[]):
+    if sid not in ids:
+     errors.append(f'{olabel} references unknown source {sid}')
+   fid=o.get('fixture_id')
+   if fid and fid not in fixture_ids_set:
+    errors.append(f'{olabel} references unknown fixture {fid}')
+   for tid in o.get('troubleshooting_ids',[]):
+    if tid not in ts_ids:
+     errors.append(f'{olabel} references unknown troubleshooting entry {tid}')
 
  if not isinstance(manifest.get('targets'),dict) or not manifest['targets']:
   errors.append('manifest.targets must be non-empty object')

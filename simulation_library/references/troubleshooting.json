@@ -17,7 +17,7 @@
       "title": "ngspice cannot find spinit in disposable environment",
       "symptom": "ngspice emits a warning that it cannot find the spinit file when running in a disposable or minimal environment.",
       "cause": "The spinit file is part of the ngspice installation and provides default settings. In minimal or containerized environments, it may not be on the expected search path.",
-      "safe_fix": "For fixture runs, the warning is benign if results match analytic expectations. For production use, ensure the ngspice data directory is on the search path or set the SPFICE_ASCII_RAWFILE environment variable. Record the warning in the validation record.",
+      "safe_fix": "For fixture runs, the warning is benign if results match analytic expectations. For production use, ensure the ngspice data directory is on the search path or set the SPICE_SCRIPTS environment variable to point to the directory containing spinit. Record the warning in the validation record.",
       "evidence": "Observed-working",
       "source_ids": ["ngspice-45"],
       "affected_tools": ["pyspice"],

@@ -58,18 +58,21 @@
     }
   },
   "validation": {
-    "source_inventory": "Official MathWorks API/component/solver/logging sources added; accessed 2026-12-17",
-    "package_checker": "passed with WinPython 3.14.7; see pilot validation report",
-    "catalog": "35 sources and 11 records; citation retrieval and observed-working validation-file checks passed.",
-    "runtime": "See docs/backend_validation.md for per-backend observations and reproduction instructions.",
-    "examples": "One scoped runtime fixture per backend. The ParaEMT near-trip waveform comparison did not meet the 2% target."
+    "source_inventory": "38 sources with citation metadata; accessed 2026-12-17 through 2026-12-23; architect-verified",
+    "package_checker": "passed (38 sources, 11 records); see docs/handoffs/QA_QC_Round2_Report.md",
+    "catalog": "38 sources, 11 records, 8 troubleshooting entries, 7 fixtures, 8 object index entries, 7 symbol aliases; citation retrieval and validation-file checks passed.",
+    "schema_validation": "13/13 files pass full JSON Schema Draft 2020-12 (validate_catalogs.py); subset checker (check_package.py) also passes.",
+    "runtime": "See docs/backend_validation.md for per-backend observations and reproduction instructions. Backend runtimes not installed on development host; validation records attested from original run environments.",
+    "examples": "One scoped runtime fixture per backend. ParaEMT near-trip waveform comparison did not meet target (status: partial). All 7 validation records schema-valid (v1.1.0)."
   },
   "known_gaps": [
-    "Only MATLAB R2026a Update 2 has target run evidence for the Simscape RC fixture.",
-    "ParaEMT refined-step voltage traces differed near the generator trip. No pointwise transient-accuracy claim is made in that interval.",
-    "The PySpice/ngspice fixture passed with backend compatibility warnings.",
+    "Simscape RC artifacts (.slx, .mat) pinned by SHA-256 but not vendored; explicit waiver recorded (decision 6).",
+    "ParaEMT refined-step voltage traces differed near the generator trip (77.5% peak delta). Validation status: partial. No pointwise transient-accuracy claim in that interval.",
+    "The PySpice/ngspice fixture passed with backend compatibility warnings (recorded in validation record).",
     "The mufem replay confirms execution and energy output; mesh convergence remains open.",
-    "Feeder-to-EMT operating-point mapping is documented and has not been executed as a full transfer."
+    "Feeder-to-EMT operating-point mapping is documented and has not been executed as a full transfer.",
+    "Golden output baselines pending backend runtimes; fixtures infrastructure (SHA pins + harness) in place.",
+    "Two examples (paraemt_two_area, mufem_charged_cube) require upstream checkout; run_upstream.py wrappers provide verification and reproduction guidance."
   ],
   "next_actions": [
     "Extend only with separately pinned validation evidence. Treat public examples as regression fixtures when qualifying NCM specialists."

@@ -4,18 +4,18 @@
     {
       "alias": "PS",
       "canonical": "input",
-      "context": "PS-Simulink Converter block — physical signal output port",
+      "context": "PS-Simulink Converter block — physical signal input port (receives physical signal from the physical network)",
       "record_ids": ["simscape.rc-pilot-workflow"],
       "source_ids": ["simscape-converters"],
-      "notes": "The block's display label shows 'PS' but the programmatic port name is 'input'. Using 'PS' in simscape.addConnection() fails. Verified against R2026b documentation by architect Round 1. See troubleshooting entry: simscape-pssimulink-port-name."
+      "notes": "The block's display label shows 'PS' but the programmatic port name is 'input'. Using 'PS' in simscape.addConnection() fails. Runtime-verified in the simscape_rc pilot: addConnection(VcSensor, 'V', OutputConverter, 'input'). The label-vs-name distinction is documented on the simscape.addConnection page; the dedicated converter reference page shows the display label in its ports table. See troubleshooting entry: simscape-pssimulink-port-name."
     },
     {
       "alias": "Simulink-PS",
       "canonical": "output",
-      "context": "Simulink-PS Converter block — Simulink signal input port",
+      "context": "Simulink-PS Converter block — physical signal output port (sends physical signal to the physical network)",
       "record_ids": ["simscape.rc-pilot-workflow"],
       "source_ids": ["simscape-simulinkps-converter"],
-      "notes": "The block's display label shows 'Simulink-PS' but the programmatic port name is 'output'. Same label-vs-name distinction as the PS-Simulink Converter."
+      "notes": "The block's display label shows 'Simulink-PS' but the programmatic port name is 'output'. Runtime-verified in the simscape_rc pilot: addConnection(InputConverter, 'output', Source, 'vT'). Same label-vs-name distinction as the PS-Simulink Converter."
     },
     {
       "alias": "Port_1",
